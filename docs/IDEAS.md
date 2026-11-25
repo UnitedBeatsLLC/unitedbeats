@@ -38,3 +38,5 @@ Every company idea in one place, with its status. Authoritative for *what exists
 - Music/media engine as proof-of-hierarchy: run United Beats' own content arm *on* ShiftBeat as the public case study — the company as its own first tenant.
 
 *Add new ideas here with a status and a decider; promote to a repo only on Robert's direction.*
+| HyperBeat | Fitness dance: hour psytrance sets, simfile generation, no pad faults | BUILDING - v0.1.0 shipped 2026-11-24 (`hyperbeat/`) |
+| DANCE | Kinect-style psytrance TV multiplayer for friends | BUILDING - v0.1.0 shipped 2026-11-24 (`dance/`) |

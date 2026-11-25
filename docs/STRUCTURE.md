@@ -41,3 +41,5 @@ The same projects are also direct submodules of `robertpelloni/workspace` (`unit
 | GTM execution plan | `unitedbeats_hypernexus_gtm/PLAN.md` + `TODO.md` |
 | Historical source docs (verbatim, dated) | `docs/sources/` in this repo |
 | Presentation/print assets | Indexed in `docs/PRESENTATIONS.md`; PDFs originate in the muse.ai UnitedBeats thread |
+
+Games line: `masterbeat/` (piano BMS), `hyperbeat/` (fitness dance, engines: fcdm/planet-fitness/stepmania/itgmania/SM5/arrowvortex/ddc/ffr), `dance/` (TV camera multiplayer, no engines - pose core in-repo). Each is also a direct workspace submodule.
