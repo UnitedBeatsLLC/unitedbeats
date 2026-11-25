@@ -22,3 +22,6 @@
 [submodule "websites/bobsgameweb"]
 	path = websites/bobsgameweb
 	url = https://github.com/robertpelloni/bobsgameweb.git
+[submodule "masterbeat"]
+	path = masterbeat
+	url = https://github.com/UnitedBeatsLLC/masterbeat.git

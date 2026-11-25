@@ -23,6 +23,7 @@ Every company idea in one place, with its status. Authoritative for *what exists
 | AI Money Machine / marketing_agent | Content + outbound top-of-funnel feeding all lines | BUILDING (internal brand only, per Gemini triage) |
 | Gods'-eye-view course | $20k premium cohort (strategy doc Tier 1) | PARKED in current plan |
 | Rhythm-game arm (bobmani et al.) | Brand/community; unified music-game platform someday | PARKED — hygiene until playable demos |
+| MasterBeat | IIDX-inspired piano BMS game (7K+scratch) above the engine repos (beatoraja/KSM/SuperSaber/etc.) | BUILDING — v0.1.0 playable web core shipped 2026-11-24 (`masterbeat/` submodule) |
 
 ## Reviewer proposals (not adopted — Robert decides)
 

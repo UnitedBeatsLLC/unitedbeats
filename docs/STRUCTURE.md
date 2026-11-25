@@ -9,6 +9,7 @@ unitedbeats/                                UnitedBeatsLLC/unitedbeats (this rep
 ├── shiftbeat/                              UnitedBeatsLLC/shiftbeat (service business)
 │   └── ironbeat/                           robertpelloni/ironbeat (our agentic hierarchy / platform)
 │       └── HyperNexus/                     HyperNexusLLC/HyperNexus (governance engine)
+├── masterbeat/                             UnitedBeatsLLC/masterbeat (IIDX-inspired piano BMS game; engines beatoraja/ksm-v2/supersaber/etc. nested under its engines/)
 ├── ironbeat/                               direct reference (same repo as shiftbeat/ironbeat)
 ├── HyperNexus/                             direct reference (same repo as shiftbeat/ironbeat/HyperNexus)
 ├── unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm (30-day GTM plan)
