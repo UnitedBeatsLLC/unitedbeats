@@ -21,6 +21,8 @@ unitedbeats/                                UnitedBeatsLLC/unitedbeats (this rep
 
 The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `shiftbeat/`, `ironbeat/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
 
+**Frontend placement:** the app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone — reserved, stack Robert-confirm). ShiftBeat carries service/delivery assets only, no frontend; HyperNexus is the backend governance engine the IronBeat backend routes through.
+
 ## Rules that keep this sane
 
 1. **One authoritative pin per repo per parent.** The nested pin (e.g. `shiftbeat/ironbeat`) and the direct pin (`unitedbeats/ironbeat`) must record the same commit; if they differ, bump the stale one in the same session that notices — drift between the two paths is the known hazard (all three AI lanes flagged it 2026-11-24).
