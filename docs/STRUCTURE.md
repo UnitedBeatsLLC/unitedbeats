@@ -1,0 +1,40 @@
+# Repository Structure & Submodule Map v1.0.0
+
+Authoritative map of how United Beats LLC's repos nest, as of 2026-11-24 (Robert-directed restructure superseding the 2026-11-24 core-only layout).
+
+## Nesting (the hierarchy, as code)
+
+```
+unitedbeats/                                UnitedBeatsLLC/unitedbeats (this repo — docs hub + umbrella)
+├── shiftbeat/                              UnitedBeatsLLC/shiftbeat (service business)
+│   └── ironbeat/                           robertpelloni/ironbeat (our agentic hierarchy / platform)
+│       └── HyperNexus/                     HyperNexusLLC/HyperNexus (governance engine)
+├── ironbeat/                               direct reference (same repo as shiftbeat/ironbeat)
+├── HyperNexus/                             direct reference (same repo as shiftbeat/ironbeat/HyperNexus)
+├── unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm (30-day GTM plan)
+└── websites/
+    ├── unitedbeats_site/                   UnitedBeatsLLC/unitedbeats_site (unitedbeats.org/.net/.site)
+    ├── aimoneymachine_site/                robertpelloni/aimoneymachine_site
+    ├── fwber/                              robertpelloni/fwber (fwber.online dating SaaS)
+    └── bobsgameweb/                        robertpelloni/bobsgameweb (bobsgame.com)
+```
+
+The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `shiftbeat/`, `ironbeat/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
+
+## Rules that keep this sane
+
+1. **One authoritative pin per repo per parent.** The nested pin (e.g. `shiftbeat/ironbeat`) and the direct pin (`unitedbeats/ironbeat`) must record the same commit; if they differ, bump the stale one in the same session that notices — drift between the two paths is the known hazard (all three AI lanes flagged it 2026-11-24).
+2. **Edit at the source, bump upward.** Change a project in its own repo, push it, then bump the pin in each parent (IronBeat → ShiftBeat → unitedbeats → workspace), one commit per parent.
+3. **Clone shallow when you only need one level:** `git clone --recurse-submodules --depth 1 …`, or clone without `--recurse-submodules` and init only the path you need (`git submodule update --init shiftbeat`).
+4. **HyperNexus is heavy.** Its pin in `ironbeat/HyperNexus` tracks `HyperNexusLLC/HyperNexus` on GitHub; the workspace checkout additionally carries GitLab remotes — do not rewrite either remote set from a docs session.
+
+## Where the documents live
+
+| Kind | Location |
+|---|---|
+| Authoritative business/structure/ideas docs (versioned) | `docs/` in this repo |
+| Service offer + hierarchy model | `shiftbeat/docs/` |
+| Platform architecture + build plan | `ironbeat/ARCHITECTURE.md`, `ironbeat/PLAN.md` |
+| GTM execution plan | `unitedbeats_hypernexus_gtm/PLAN.md` + `TODO.md` |
+| Historical source docs (verbatim, dated) | `docs/sources/` in this repo |
+| Presentation/print assets | Indexed in `docs/PRESENTATIONS.md`; PDFs originate in the muse.ai UnitedBeats thread |

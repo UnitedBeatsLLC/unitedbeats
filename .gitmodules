@@ -1,5 +1,5 @@
 [submodule "unitedbeats_site"]
-	path = unitedbeats_site
+	path = websites/unitedbeats_site
 	url = https://github.com/UnitedBeatsLLC/unitedbeats_site.git
 [submodule "unitedbeats_hypernexus_gtm"]
 	path = unitedbeats_hypernexus_gtm
@@ -7,3 +7,18 @@
 [submodule "ironbeat"]
 	path = ironbeat
 	url = https://github.com/robertpelloni/ironbeat.git
+[submodule "shiftbeat"]
+	path = shiftbeat
+	url = https://github.com/UnitedBeatsLLC/shiftbeat.git
+[submodule "HyperNexus"]
+	path = HyperNexus
+	url = https://github.com/HyperNexusLLC/HyperNexus.git
+[submodule "websites/aimoneymachine_site"]
+	path = websites/aimoneymachine_site
+	url = https://github.com/robertpelloni/aimoneymachine_site.git
+[submodule "websites/fwber"]
+	path = websites/fwber
+	url = https://github.com/robertpelloni/fwber.git
+[submodule "websites/bobsgameweb"]
+	path = websites/bobsgameweb
+	url = https://github.com/robertpelloni/bobsgameweb.git

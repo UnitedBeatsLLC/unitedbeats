@@ -1,0 +1,29 @@
+# Presentations & Sales Assets — Index v1.0.0
+
+Presentation and print assets for United Beats LLC, indexed in one place. **Current reality (2026-11-24):** the sales/print assets were authored in the muse.ai **UnitedBeats** thread (Bobbi lane) and the PDFs live in that thread's Library; they are not yet files in any repo. This index is the canonical list — importing the PDFs into `shiftbeat/docs/assets/` is an open task (see `shiftbeat/TODO.md`).
+
+## Assets on record (muse.ai UnitedBeats thread, Bobbi lane)
+
+| Asset | Contents (per Bobbi's 2026-11-24 thread summary) |
+|---|---|
+| Demo Printout ("ShiftBeat — Initial Demo Printout", Nov 24) | The demo-edition leave-behind set |
+| Print Pack v3 (12 pp.) | Tier sheet p.4 · demo + second-meeting playbook p.8 · pamphlet p.7 (trust line added; no tier prices on pamphlet) |
+| Pavement Binder v4 (32 pp.) | Complete demo edition; print map p.2 |
+| Print Packet, revised (20 pp.) | Office set; demo one-pagers pp.9–11, 17, 18 |
+| Tier sheet | ShiftBeat tiers (approved pricing in `shiftbeat/README.md`) |
+| Snapshot template + intake worksheet | Client snapshot + intake; Lum's final 10-question intake list was the open ask back to his Muse |
+| Shadow Week leave-behind (×5) | One per print-map slot; matches `shiftbeat/docs/SERVICE.md` delivery shape |
+
+Supporting decks/plans that *are* in repos:
+
+| Asset | Location |
+|---|---|
+| HyperNexus 30-day GTM plan + outbound scripts | `unitedbeats_hypernexus_gtm/PLAN.md` (Appendices: demo scripts, DM scripts A/B/C) |
+| Business plan & reviewer reconciliation | `docs/sources/UNITED_BEATS_BUSINESS_PLAN_2026-11-23.md` |
+| Portfolio umbrella analyses v3–v7 + rating | `docs/sources/UNITED_BEATS_UMBRELLA_v*.md`, `UNITED_BEATS_RATING_v3.md` |
+| Strategy & revenue prioritization (2026-10-25) | `docs/sources/UNITED_BEATS_STRATEGY_2026-10-25.md` |
+
+## Rules
+
+- No external use of any price-bearing asset until Robert confirms the prices on it (GTM guardrail). The pamphlet deliberately carries no tier prices.
+- When a PDF is imported, record here: file path, source thread/date, and the doc version it matches. Text-canonical versions live in `shiftbeat/docs/`; PDFs are renderings, not sources.

@@ -1,46 +1,42 @@
-# United Beats LLC
+# United Beats LLC — Umbrella & Authoritative Docs Hub
 
-Umbrella repository for United Beats LLC — consolidating the company's projects in one place.
+**Version:** [1.0.0](VERSION.md) · **Entity:** United Beats LLC (Michigan #900307241) · **Repo:** `UnitedBeatsLLC/unitedbeats` (private)
 
-## Projects (git submodules)
+This repo is the one place for United Beats LLC: the overall business, every project, our ideas, and the presentation/sales assets — as nicely written, versioned, authoritative documents, with the code repos nested as submodules in the same hierarchy the business uses.
 
-| Project | Path | Repo | Description |
-|---|---|---|---|
-| UnitedBeats Site | `unitedbeats_site/` | [UnitedBeatsLLC/unitedbeats_site](https://github.com/UnitedBeatsLLC/unitedbeats_site) | Official portal at unitedbeats.org / .net / .site — celestial visual engine, Operations Hub, soul registry |
-| HyperNexus GTM | `unitedbeats_hypernexus_gtm/` | [robertpelloni/unitedbeats_hypernexus_gtm](https://github.com/robertpelloni/unitedbeats_hypernexus_gtm) | 30-day B2B marketing & go-to-market plan for HyperNexus |
-| IronBeat | `ironbeat/` | [robertpelloni/ironbeat](https://github.com/robertpelloni/ironbeat) | Whitelabel agentic platform owned by United Beats LLC |
+## Start here — the authoritative documents (`docs/`, all v1.0.0)
 
-## Getting started
+| Document | What it settles |
+|---|---|
+| [docs/BUSINESS.md](docs/BUSINESS.md) | The overall business: idea, hierarchy, offers on record, GTM, Robert-only decisions |
+| [docs/STRUCTURE.md](docs/STRUCTURE.md) | How the repos nest and cross-reference; pin-bump rules |
+| [docs/IDEAS.md](docs/IDEAS.md) | Every idea with a status and a decider, incl. reviewer proposals |
+| [docs/PRESENTATIONS.md](docs/PRESENTATIONS.md) | Index of muse.ai-thread presentation/print assets + in-repo decks |
+| [docs/sources/](docs/sources/) | Historical planning docs, archived verbatim (business plan, strategy, umbrella v3–v7, rating) |
 
-Clone with all submodules:
+## The hierarchy (submodules)
+
+```
+shiftbeat/        SERVICE — UnitedBeatsLLC/shiftbeat: getting clients onto agentic hierarchies
+└── ironbeat/       PLATFORM — robertpelloni/ironbeat: our own agentic hierarchy, whitelabel & model-agnostic
+    └── HyperNexus/   ENGINE — HyperNexusLLC/HyperNexus: router, shared memory, scoped MCP gateway
+ironbeat/           direct reference (same repo, for easy access)
+HyperNexus/         direct reference (same repo)
+unitedbeats_hypernexus_gtm/   30-day B2B go-to-market plan + scripts
+websites/
+├── unitedbeats_site/     unitedbeats.org/.net/.site
+├── aimoneymachine_site/  aimoneymachine.site funnel
+├── fwber/                fwber.online
+└── bobsgameweb/          bobsgame.com
+```
+
+RealEstateCRM stays an independent repo (pilot-ready vertical) — referenced in the docs, deliberately not nested. Every project above is also a direct submodule of `robertpelloni/workspace`, where this repo itself sits as `unitedbeats/`.
+
+## Working here
 
 ```bash
 git clone --recurse-submodules https://github.com/UnitedBeatsLLC/unitedbeats.git
-cd unitedbeats
+# or, lighter: git clone <url> && git submodule update --init shiftbeat   # only what you need
 ```
 
-If you already cloned without `--recurse-submodules`:
-
-```bash
-git submodule update --init --recursive
-```
-
-## Working with submodules
-
-Update all submodules to their latest remote commits:
-
-```bash
-git submodule update --remote --merge
-git add -A
-git commit -m "chore: bump submodules"
-git push
-```
-
-Edit a project in its own directory (e.g. `ironbeat/`), commit and push there first, then commit the updated submodule pointer in this repo.
-
-## Related (not in this repo)
-
-- **HyperNexus** — governance/control-plane engine under IronBeat; kept in its own repo.
-- **RealEstateCRM** — product under the United Beats LLC technology umbrella; kept in its own repo.
-
-This repo is also included as a submodule (`unitedbeats/`) in the [robertpelloni/workspace](https://github.com/robertpelloni/workspace) monorepo.
+Edit a project in its own repo and push, then bump its pin upward (project → parent → here → workspace) in the same session. Docs in `docs/` are versioned: bump the doc version + this repo's [VERSION.md](VERSION.md)/[CHANGELOG.md](CHANGELOG.md) together. Session handoffs go in [HANDOFF.md](HANDOFF.md).
