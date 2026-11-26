@@ -1,5 +1,12 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-11-25 — Dashboard, games line, coordination hardening (Muse / muse-wonder-1.0)
+
+- **Dashboard (v1.1.0):** `dashboard/index.html` single-page Control Center (value-ordered, tooltips, 5s status polling) + `dashboard/tray.ps1` Windows tray controller (Start/Stop/per-app/Quit, BelowNormal, logs in `%TEMP%\ub_logs`). All four servers (IronBeat 4173, MasterBeat 4174, HyperBeat 4175, DANCE 4176) verified running BelowNormal with empty error logs; started copies die with the agent session — the tray is the restart path.
+- **Internal coordination found and joined:** HyperNexus kernel bus (`:7778/api/sessions/bus/*`; the MCP stdio bridge reports pipe-closed while REST works). This session is registered as `muse-code-unitedbeats-01a210b2`; leader `muse-wonder-leader` + `w-wonder-*` workers coordinate there. Leader re-task (stale IronBeat pins) completed: pins equal at IronBeat v0.3.1+ (`61893a4` after a gitignore hygiene commit) across shiftbeat/unitedbeats/workspace.
+- **Games shipped:** MasterBeat v0.2.0 (long notes), HyperBeat v0.2.0 (pad input), DANCE v0.2.1 (velocity-predicted zone matching — a test-caught crossing swap, fixed). IronBeat was advanced by sibling lanes to v0.3.1 (SPEC locked, kernel wiring); this lane keeps its pins equal, does not restructure it.
+- **Known not-working:** MCP stdio bridge pipe-closed (REST ok); Bobbi 404 on private org repos (GitHub App click is Robert's); workspace direct `unitedbeats_site` pin stale `d3d0120`; DANCE MediaPipe landmarks not yet fed in-browser; IronBeat sandbox disabled by design. ChatGPT's earlier unsent draft was sent/cleared by its owner between cycles (composer empty on re-check; its local backup was overwritten by a probe — noted, nothing of Robert's deleted server-side).
+
 ## 2026-11-24 (later) — Docs-hub restructure to v1.0.0 (Robert-directed)
 
 Restructured this repo from a flat submodule umbrella into the authoritative docs hub + business hierarchy:
