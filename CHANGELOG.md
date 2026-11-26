@@ -10,3 +10,8 @@
 ## 0.1.0 — 2026-11-24 (initial umbrella)
 
 - Repo created (private, UnitedBeatsLLC) with README; `unitedbeats_site`, `unitedbeats_hypernexus_gtm`, `ironbeat` added as submodules; added as `unitedbeats/` submodule to `robertpelloni/workspace`. Coordinated with muse.ai/Gemini/ChatGPT lanes via Edge CDP 9222 — core-only scope endorsed, pin-drift hazard flagged (workspace's direct unitedbeats_site pin already stale).
+
+## 1.1.0 - 2026-11-25 (dashboard + games line)
+
+- Added `dashboard/`: single-page Control Center (value-ordered cards, tooltips, live status polling) + `tray.ps1` Windows tray controller (start/stop/quit, BelowNormal, file logs).
+- Subprojects added since 1.0.0: masterbeat (v0.2.0 long notes), hyperbeat (v0.2.0 pad input), dance (v0.2.1 zone splitting).

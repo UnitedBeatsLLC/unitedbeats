@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United Beats - Control Center</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#0e0e16;color:#eee}
+  header{padding:1.2rem 1.5rem 0} h1{margin:0;letter-spacing:.1em} h1 span{color:#e879f9}
+  .sub{color:#9a94b5} section{padding:.8rem 1.5rem} h2{color:#c9c2e8;font-size:1rem;text-transform:uppercase;letter-spacing:.12em}
+  .grid{display:flex;flex-wrap:wrap;gap:.8rem}
+  .card{background:#171726;border:1px solid #2c2c44;border-radius:.7rem;padding:.9rem;width:300px}
+  .card h3{margin:.1rem 0}.card p{color:#b9b4d0;font-size:.88rem;min-height:2.4em}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+  a.btn,button.btn{background:#e879f9;color:#14101f;border:0;border-radius:.45rem;padding:.5rem .8rem;font-weight:700;text-decoration:none;cursor:pointer;font-size:.9rem}
+  a.ghost{background:#262640;color:#eee}
+  .tip{border-bottom:1px dotted #8f8fb5;cursor:help}
+  .st{font-size:.78rem;padding:.15rem .5rem;border-radius:1rem;background:#2a2a3e}
+  .st.ok{background:#14532d}.st.off{background:#3f2a2a}.st.na{background:#2a2a3e}
+  footer{padding:1rem 1.5rem;color:#8f8fb5;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>UNITED <span>BEATS</span> - CONTROL CENTER</h1>
+  <div class="sub">One page for every subproject, ordered by value. Hover anything underlined for an explanation. Start/stop servers from the tray icon (<span class="tip" title="Run dashboard\tray.ps1 - it lives in the Windows system tray: right-click for Start All, per-game entries, and Quit (stops every server it started).">tray.ps1</span>) or the buttons below.</div>
+</header>
+
+<section><h2>Revenue line - services &amp; platform</h2><div class="grid">
+  <div class="card"><h3>ShiftBeat <span class="st na" data-health="shiftbeat">service</span></h3>
+    <p>The service business: installs agentic hierarchies for clients, live in 14 days. <span class="tip" title="Pricing on record (Robert-approved Nov 22): $150 consult, $500/$950/$1,900 setup, $59/$99 seat/mo. Pilot ready, gated on first signature (Robert's call).">Pricing &amp; pilot</span></p>
+    <div class="row"><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/shiftbeat" target="_blank">Repo</a></div></div>
+  <div class="card"><h3>IronBeat <span class="st" data-health="http://localhost:4173/api/health">checking</span></h3>
+    <p>Our own agentic hierarchy - the whitelabel, model-agnostic muse.ai-class platform ShiftBeat runs on. <span class="tip" title="PWA frontend is inside IronBeat (frontend/), phone form is the same PWA. Backend: tenant service, prompt stack, approval gates, employee-private sessions. Stack locked: TormentNexus kernel + Node API (docs/SPEC.md).">How it fits</span></p>
+    <div class="row"><a class="btn" href="http://localhost:4173" data-open="ironbeat">Open app</a><a class="btn ghost" href="https://github.com/robertpelloni/ironbeat" target="_blank">Repo</a></div></div>
+  <div class="card"><h3>HyperNexus kernel <span class="st" data-health="http://localhost:7778/health">checking</span></h3>
+    <p>The governance engine under IronBeat: router, memory, scoped MCP gateway. <span class="tip" title="Go kernel on :7778 (v1.0.84). Health endpoint returns ok/uptime. The MCP stdio bridge has been seen down (pipe closed) while REST stays up - REST is the reliable check.">Ops note</span></p>
+    <div class="row"><a class="btn ghost" href="http://localhost:7778/health" target="_blank">Health JSON</a><a class="btn ghost" href="https://github.com/HyperNexusLLC/HyperNexus" target="_blank">Repo</a></div></div>
+</div></section>
+
+<section><h2>Games - playable now</h2><div class="grid">
+  <div class="card"><h3>MasterBeat <span class="st" data-health="http://localhost:4174/">checking</span></h3>
+    <p>IIDX-inspired piano BMS: 7 keys + scratch, EX judgement, long notes, your own .bms files. <span class="tip" title="Keys: Shift scratch, S D F Space J K L. PGREAT 25ms to POOR 200ms; clear at 80 gauge. Engines (beatoraja/KSM/SuperSaber) are submodules under masterbeat/engines.">How to play</span></p>
+    <div class="row"><a class="btn" href="http://localhost:4174" data-open="masterbeat">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/masterbeat" target="_blank">Repo</a></div></div>
+  <div class="card"><h3>HyperBeat <span class="st" data-health="http://localhost:4175/">checking</span></h3>
+    <p>Fitness dance: generate an hour psytrance set, export .sm, dance pad supported. <span class="tip" title="Design rules: simfile generation is the product; 200Hz fixed-step sim with live FPS; inputs queue losslessly so a pad hit can never be dropped by a busy frame. Arrows/WASD or any gamepad/dance pad.">Why no pad faults</span></p>
+    <div class="row"><a class="btn" href="http://localhost:4175" data-open="hyperbeat">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/hyperbeat" target="_blank">Repo</a></div></div>
+  <div class="card"><h3>DANCE <span class="st" data-health="http://localhost:4176/">checking</span></h3>
+    <p>Kinect-style TV multiplayer, psytrance only: 1-4 friends, six moves, no fail state. <span class="tip" title="Mirror mode (Q/W/E/R/T/Y) needs no camera and scores through the same pose core as the camera path. MediaPipe multi-pose feeds window.__dancePersons; slots stay stable when dancers cross.">Camera &amp; players</span></p>
+    <div class="row"><a class="btn" href="http://localhost:4176" data-open="dance">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/dance" target="_blank">Repo</a></div></div>
+</div></section>
+
+<section><h2>Company &amp; docs</h2><div class="grid">
+  <div class="card"><h3>Docs hub <span class="st na">authoritative</span></h3>
+    <p>Business, structure, ideas, presentations - versioned, one source of truth. <span class="tip" title="docs/BUSINESS.md (the business), STRUCTURE.md (submodule map + pin rules), IDEAS.md (idea register), PRESENTATIONS.md (muse.ai sales assets index). Sources archived in docs/sources/.">What's inside</span></p>
+    <div class="row"><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/unitedbeats/tree/main/docs" target="_blank">Open docs</a></div></div>
+  <div class="card"><h3>Websites <span class="st na">grouped</span></h3>
+    <p>unitedbeats.org hub plus funnel/product sites, under websites/. <span class="tip" title="websites/unitedbeats_site (unitedbeats.org/.net/.site), aimoneymachine_site, fwber, bobsgameweb. Note: workspace's direct unitedbeats_site pin is stale (Robert to bump after path grep) - the umbrella pin is current.">Known pin note</span></p>
+    <div class="row"><a class="btn ghost" href="https://unitedbeats.org" target="_blank">unitedbeats.org</a></div></div>
+  <div class="card"><h3>Coordination <span class="st na">lanes</span></h3>
+    <p>muse.ai (Bobbi), Gemini, ChatGPT on Edge CDP 9222; leader + w sessions on the kernel bus. <span class="tip" title="This dashboard's session registered as muse-code-unitedbeats-01a210b2. Robert-reserved: pricing, prospects, credentials, signatures, legal. Known blocker: private org repos 404 to Bobbi until added to the Muse GitHub App selection.">Who decides what</span></p>
+    <div class="row"><a class="btn ghost" href="http://localhost:7778/api/sessions/bus/sessions" target="_blank">Bus sessions JSON</a></div></div>
+</div></section>
+
+<footer>Status dots poll every 5s. Servers run <b>below-normal priority</b> when started from the tray. Anything started by hand: <code>node &lt;project&gt;/game/server.js</code> (IronBeat: <code>npm --prefix ironbeat/backend start</code>).</footer>
+<script>
+async function poll(){
+  for(const el of document.querySelectorAll('[data-health^="http"]')){
+    try{ const r=await fetch(el.dataset.health,{mode:'cors'}); el.textContent=r.ok?'running':'error '+r.status; el.className='st '+(r.ok?'ok':'off'); }
+    catch{ el.textContent='stopped'; el.className='st off'; }
+  }
+}
+poll(); setInterval(poll,5000);
+</script>
+</body>
+</html>
