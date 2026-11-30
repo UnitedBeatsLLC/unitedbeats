@@ -1,0 +1,25 @@
+name: pins
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  pin-equality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Init only the submodules the check reads (depth 1)
+        run: git submodule update --init --depth 1 unitedcore ironbeat
+      - name: Verify nested pins equal direct pins (STRUCTURE.md rule 1)
+        run: node tools/check-pins.mjs
+      - name: Verify authoritative docs exist
+        run: |
+          for f in docs/BUSINESS.md docs/STRUCTURE.md docs/IDEAS.md docs/PRESENTATIONS.md dashboard/index.html; do
+            test -f "$f" || { echo "MISSING $f"; exit 1; }
+          done
+          echo "docs OK"
+
+
