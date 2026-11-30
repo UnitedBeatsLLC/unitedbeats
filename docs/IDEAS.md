@@ -6,7 +6,7 @@ Every company idea in one place, with its status. Authoritative for *what exists
 
 | Idea | One line | Status |
 |---|---|---|
-| Agentic hierarchies as a service | Sell org-chart-shaped agent teams, not chatbots (`shiftbeat/docs/HIERARCHY.md`) | READY — ShiftBeat pilot gated on first signature |
+| Agentic hierarchies as a service | Sell org-chart-shaped agent teams, not chatbots (`unitedcore/docs/HIERARCHY.md`) | READY — ShiftBeat pilot gated on first signature |
 | Whitelabel everything | Every client runs the platform under their own brand/domain/persona (IronBeat) | SEED — platform scaffold, stack Robert-confirm |
 | Model-agnostic forever | Any LLM provider per tenant; never sell a model name | LIVE as policy |
 | Multi-model council | Parallel model calls + reconciliation as a per-tenant runtime option (IronBeat architecture) | SEED |
@@ -40,3 +40,4 @@ Every company idea in one place, with its status. Authoritative for *what exists
 *Add new ideas here with a status and a decider; promote to a repo only on Robert's direction.*
 | HyperBeat | Fitness dance: hour psytrance sets, simfile generation, no pad faults | BUILDING - v0.1.0 shipped 2026-11-24 (`hyperbeat/`) |
 | DANCE | Kinect-style psytrance TV multiplayer for friends | BUILDING - v0.1.0 shipped 2026-11-24 (`dance/`) |
+

@@ -1,6 +1,6 @@
 # Presentations & Sales Assets — Index v1.0.0
 
-Presentation and print assets for United Beats LLC, indexed in one place. **Current reality (2026-11-24):** the sales/print assets were authored in the muse.ai **UnitedBeats** thread (Bobbi lane) and the PDFs live in that thread's Library; they are not yet files in any repo. This index is the canonical list — importing the PDFs into `shiftbeat/docs/assets/` is an open task (see `shiftbeat/TODO.md`).
+Presentation and print assets for United Beats LLC, indexed in one place. **Current reality (2026-11-24):** the sales/print assets were authored in the muse.ai **UnitedBeats** thread (Bobbi lane) and the PDFs live in that thread's Library; they are not yet files in any repo. This index is the canonical list — importing the PDFs into `unitedcore/docs/assets/` is an open task (see `unitedcore/TODO.md`).
 
 ## Assets on record (muse.ai UnitedBeats thread, Bobbi lane)
 
@@ -10,9 +10,9 @@ Presentation and print assets for United Beats LLC, indexed in one place. **Curr
 | Print Pack v3 (12 pp.) | Tier sheet p.4 · demo + second-meeting playbook p.8 · pamphlet p.7 (trust line added; no tier prices on pamphlet) |
 | Pavement Binder v4 (32 pp.) | Complete demo edition; print map p.2 |
 | Print Packet, revised (20 pp.) | Office set; demo one-pagers pp.9–11, 17, 18 |
-| Tier sheet | ShiftBeat tiers (approved pricing in `shiftbeat/README.md`) |
+| Tier sheet | ShiftBeat tiers (approved pricing in `unitedcore/README.md`) |
 | Snapshot template + intake worksheet | Client snapshot + intake; Lum's final 10-question intake list was the open ask back to his Muse |
-| Shadow Week leave-behind (×5) | One per print-map slot; matches `shiftbeat/docs/SERVICE.md` delivery shape |
+| Shadow Week leave-behind (×5) | One per print-map slot; matches `unitedcore/docs/SERVICE.md` delivery shape |
 
 Supporting decks/plans that *are* in repos:
 
@@ -26,4 +26,5 @@ Supporting decks/plans that *are* in repos:
 ## Rules
 
 - No external use of any price-bearing asset until Robert confirms the prices on it (GTM guardrail). The pamphlet deliberately carries no tier prices.
-- When a PDF is imported, record here: file path, source thread/date, and the doc version it matches. Text-canonical versions live in `shiftbeat/docs/`; PDFs are renderings, not sources.
+- When a PDF is imported, record here: file path, source thread/date, and the doc version it matches. Text-canonical versions live in `unitedcore/docs/`; PDFs are renderings, not sources.
+

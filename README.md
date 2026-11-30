@@ -17,7 +17,7 @@ This repo is the one place for United Beats LLC: the overall business, every pro
 ## The hierarchy (submodules)
 
 ```
-shiftbeat/        SERVICE — UnitedBeatsLLC/shiftbeat: getting clients onto agentic hierarchies
+unitedcore/        SERVICE — UnitedBeatsLLC/unitedcore: getting clients onto agentic hierarchies
 └── ironbeat/       PLATFORM — robertpelloni/ironbeat: our own agentic hierarchy, whitelabel & model-agnostic
     └── HyperNexus/   ENGINE — HyperNexusLLC/HyperNexus: router, shared memory, scoped MCP gateway
 ironbeat/           direct reference (same repo, for easy access)
@@ -40,3 +40,4 @@ git clone --recurse-submodules https://github.com/UnitedBeatsLLC/unitedbeats.git
 ```
 
 Edit a project in its own repo and push, then bump its pin upward (project → parent → here → workspace) in the same session. Docs in `docs/` are versioned: bump the doc version + this repo's [VERSION.md](VERSION.md)/[CHANGELOG.md](CHANGELOG.md) together. Session handoffs go in [HANDOFF.md](HANDOFF.md).
+

@@ -6,12 +6,12 @@ Authoritative map of how United Beats LLC's repos nest, as of 2026-11-24 (Robert
 
 ```
 unitedbeats/                                UnitedBeatsLLC/unitedbeats (this repo — docs hub + umbrella)
-├── shiftbeat/                              UnitedBeatsLLC/shiftbeat (service business)
+├── unitedcore/                              UnitedBeatsLLC/unitedcore (service business)
 │   └── ironbeat/                           robertpelloni/ironbeat (our agentic hierarchy / platform)
 │       └── HyperNexus/                     HyperNexusLLC/HyperNexus (governance engine)
 ├── masterbeat/                             UnitedBeatsLLC/masterbeat (IIDX-inspired piano BMS game; engines beatoraja/ksm-v2/supersaber/etc. nested under its engines/)
-├── ironbeat/                               direct reference (same repo as shiftbeat/ironbeat)
-├── HyperNexus/                             direct reference (same repo as shiftbeat/ironbeat/HyperNexus)
+├── ironbeat/                               direct reference (same repo as unitedcore/ironbeat)
+├── HyperNexus/                             direct reference (same repo as unitedcore/ironbeat/HyperNexus)
 ├── unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm (30-day GTM plan)
 └── websites/
     ├── unitedbeats_site/                   UnitedBeatsLLC/unitedbeats_site (unitedbeats.org/.net/.site)
@@ -20,13 +20,13 @@ unitedbeats/                                UnitedBeatsLLC/unitedbeats (this rep
     └── bobsgameweb/                        robertpelloni/bobsgameweb (bobsgame.com)
 ```
 
-The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `shiftbeat/`, `ironbeat/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
+The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `unitedcore/`, `ironbeat/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
 
 **Frontend placement:** the app frontend lives inside IronBeat (`ironbeat/frontend/` web, `ironbeat/apps/` phone — reserved, stack Robert-confirm). ShiftBeat carries service/delivery assets only, no frontend; HyperNexus is the backend governance engine the IronBeat backend routes through.
 
 ## Rules that keep this sane
 
-1. **One authoritative pin per repo per parent.** The nested pin (e.g. `shiftbeat/ironbeat`) and the direct pin (`unitedbeats/ironbeat`) must record the same commit; if they differ, bump the stale one in the same session that notices — drift between the two paths is the known hazard (all three AI lanes flagged it 2026-11-24).
+1. **One authoritative pin per repo per parent.** The nested pin (e.g. `unitedcore/ironbeat`) and the direct pin (`unitedbeats/ironbeat`) must record the same commit; if they differ, bump the stale one in the same session that notices — drift between the two paths is the known hazard (all three AI lanes flagged it 2026-11-24).
 2. **Edit at the source, bump upward.** Change a project in its own repo, push it, then bump the pin in each parent (IronBeat → ShiftBeat → unitedbeats → workspace), one commit per parent.
 3. **Clone shallow when you only need one level:** `git clone --recurse-submodules --depth 1 …`, or clone without `--recurse-submodules` and init only the path you need (`git submodule update --init shiftbeat`).
 4. **HyperNexus is heavy.** Its pin in `ironbeat/HyperNexus` tracks `HyperNexusLLC/HyperNexus` on GitHub; the workspace checkout additionally carries GitLab remotes — do not rewrite either remote set from a docs session.
@@ -36,10 +36,13 @@ The same projects are also direct submodules of `robertpelloni/workspace` (`unit
 | Kind | Location |
 |---|---|
 | Authoritative business/structure/ideas docs (versioned) | `docs/` in this repo |
-| Service offer + hierarchy model | `shiftbeat/docs/` |
+| Service offer + hierarchy model | `unitedcore/docs/` |
 | Platform architecture + build plan | `ironbeat/ARCHITECTURE.md`, `ironbeat/PLAN.md` |
 | GTM execution plan | `unitedbeats_hypernexus_gtm/PLAN.md` + `TODO.md` |
 | Historical source docs (verbatim, dated) | `docs/sources/` in this repo |
 | Presentation/print assets | Indexed in `docs/PRESENTATIONS.md`; PDFs originate in the muse.ai UnitedBeats thread |
 
 Games line: `masterbeat/` (piano BMS), `hyperbeat/` (fitness dance, engines: fcdm/planet-fitness/stepmania/itgmania/SM5/arrowvortex/ddc/ffr), `dance/` (TV camera multiplayer, no engines - pose core in-repo). Each is also a direct workspace submodule.
+
+
+> **Rename (2026-11-30, sibling lane, Bobbi-noted):** the service repo formerly `shiftbeat` is now **UnitedCore** (`UnitedBeatsLLC/unitedcore`, workspace `unitedcore/`). The client-facing service brand remains **ShiftBeat**; only the repo/project name changed. All `unitedcore/` references in this doc supersede the old `shiftbeat/` paths.

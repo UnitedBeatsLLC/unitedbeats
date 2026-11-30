@@ -15,3 +15,9 @@
 
 - Added `dashboard/`: single-page Control Center (value-ordered cards, tooltips, live status polling) + `tray.ps1` Windows tray controller (start/stop/quit, BelowNormal, file logs).
 - Subprojects added since 1.0.0: masterbeat (v0.2.0 long notes), hyperbeat (v0.2.0 pad input), dance (v0.2.1 zone splitting).
+
+## 1.2.0 - 2026-11-30 (UnitedCore rename absorbed)
+
+- Docs updated for the shiftbeat -> UnitedCore repo rename (service brand ShiftBeat unchanged); STRUCTURE.md records the rename with date/source.
+- Added tools/check-pins.mjs + pins CI (private-submodule auth via UB_SUBMODULE_TOKEN pending Robert).
+- Fixed IronBeat pin drift the checker caught (direct pin to c3655a2, UnitedCore 22eb81c).
