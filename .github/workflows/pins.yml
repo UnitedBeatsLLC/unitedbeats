@@ -12,7 +12,19 @@ jobs:
         with:
           node-version: '22'
       - name: Init only the submodules the check reads (depth 1)
-        run: git submodule update --init --depth 1 unitedcore ironbeat
+        env:
+          UB_TOKEN: ${{ secrets.UB_SUBMODULE_TOKEN }}
+        run: |
+          # unitedcore + ironbeat are PRIVATE repos; the default GITHUB_TOKEN
+          # only reads this repo. Add a fine-grained, read-only PAT covering
+          # UnitedBeatsLLC/unitedcore + robertpelloni/ironbeat as the repo
+          # secret UB_SUBMODULE_TOKEN and this step goes green.
+          TOKEN="${UB_TOKEN:-${{ github.token }}}"
+          git config --global url."https://oauth2:${TOKEN}@github.com/".insteadOf "https://github.com/"
+          if ! git submodule update --init --depth 1 unitedcore ironbeat; then
+            echo "::error::Private submodule clone failed. Add repo secret UB_SUBMODULE_TOKEN (fine-grained PAT, read-only: unitedcore + ironbeat)."
+            exit 1
+          fi
       - name: Verify nested pins equal direct pins (STRUCTURE.md rule 1)
         run: node tools/check-pins.mjs
       - name: Verify authoritative docs exist
@@ -21,5 +33,3 @@ jobs:
             test -f "$f" || { echo "MISSING $f"; exit 1; }
           done
           echo "docs OK"
-
-
