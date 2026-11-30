@@ -7,9 +7,9 @@
 [submodule "ironbeat"]
 	path = ironbeat
 	url = https://github.com/robertpelloni/ironbeat.git
-[submodule "shiftbeat"]
-	path = shiftbeat
-	url = https://github.com/UnitedBeatsLLC/shiftbeat.git
+[submodule "unitedcore"]
+	path = unitedcore
+	url = https://github.com/UnitedBeatsLLC/unitedcore.git
 [submodule "HyperNexus"]
 	path = HyperNexus
 	url = https://github.com/HyperNexusLLC/HyperNexus.git
