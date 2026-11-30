@@ -1,5 +1,15 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-11-27 — Deep-dive analysis, cross-model consensus (pi / deepseek-v4-pro)
+
+Full analysis in `.hypernexus/DEEP_DIVE_ANALYSIS_2026-11-27.md`. Key findings:
+
+- **Versioning integrity broken (top engineering risk):** every submodule checkout is at its v0.1.0 seed commit, while the git log advertises ironbeat v0.3.2 / masterbeat v0.4.0 / dance v0.3.0 / hyperbeat v0.4.0, and the workspace direct copies are far ahead (IronBeat **v0.9.0** — real Node backend + PWA + 37 tests — vs pinned v0.1.0). A fresh `git clone --recurse-submodules` gives seed-only code. Next agent: push the workspace commits and bump the umbrella + nested + workspace pins **equal** per `docs/STRUCTURE.md`.
+- **ChatGPT consensus (live, gpt-6.2-sol):** close the first ShiftBeat pilot (Excel Legacy/Hank) with a one-page order form + deadline + fallback; prove Mercury payout path alongside; publish one price book; make IronBeat reproducible; verify MCP stdio independent of REST; import sales PDFs into `shiftbeat/docs/assets/`.
+- **Council (Gemini retired):** ChatGPT (gpt-6.2-sol, live) + DeepSeek (this session, deepseek-v4-pro) + FreeLLM (NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b`, live). All three converge: close the Hank/Excel Legacy pilot first, sync submodule pins to workspace HEAD (Nemotron: "delivery fraud risk"), unblock Mercury payouts, import sales PDFs, fix MCP stdio, fix the false-green CDP 9222 dashboard card. New gaps from Nemotron: no pilot MSA template, no onboarding runbook, no observability stack, no umbrella release process, tray has no health/restart/log-rotation, "playable demo" undefined. Gemini's prior consensus stays on record in `docs/IDEAS.md`.
+- **muse.ai CDP 9222 down:** msedge is running without `--remote-debugging-port=9222` (start with `msedge --remote-debugging-port=9222 --user-data-dir=<profile>`). HyperNexus kernel + bus up on :7778 (153 sessions). Game servers 4173–4176 and LiteLLM :4000 down.
+- **Runtime:** kernel v1.0.84 UP on :7778 (357 L2 memories). intercom broker failed to start (no session messaging).
+
 ## 2026-11-25 — Dashboard, games line, coordination hardening (Muse / muse-wonder-1.0)
 
 - **Dashboard (v1.1.0):** `dashboard/index.html` single-page Control Center (value-ordered, tooltips, 5s status polling) + `dashboard/tray.ps1` Windows tray controller (Start/Stop/per-app/Quit, BelowNormal, logs in `%TEMP%\ub_logs`). All four servers (IronBeat 4173, MasterBeat 4174, HyperBeat 4175, DANCE 4176) verified running BelowNormal with empty error logs; started copies die with the agent session — the tray is the restart path.
