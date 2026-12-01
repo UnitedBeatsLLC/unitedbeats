@@ -4,7 +4,7 @@ Long-term structural plans for the umbrella. Granular work lives in `TODO.md`; t
 
 ## Now — Activation Sprint (Dec 1 → Dec 14, 2026)
 
-**Corrected map (Robert's ground truth via muse ratification 2026-12-01): Hank is off the table ("don't bother Hank anymore"). The pipeline is Lum's brokerage names + the Dan Kennedy demo (Fri Dec 4).** Multi-model consensus (ChatGPT + Gemini + Nemotron + Bobbi + DeepSeek): 14-day sprint = first-yes-survivable work only; total non-pilot blackout otherwise.
+**Corrected map (Robert's ground truth via muse ratification 2026-12-01): Hank is off the table ("don't bother Hank anymore"). The pipeline is Lum's brokerage names + the Dan Kennedy demo (Fri Dec 4).** Multi-model consensus (ChatGPT + Gemini + Nemotron + Bobbi + the pi lane): 14-day sprint = first-yes-survivable work only; total non-pilot blackout otherwise.
 
 - [ ] **Dan Kennedy demo readiness (Fri Dec 4)** — the nearest real prospect event; demo kit polished and rehearsed
 - [ ] **Lum's brokerage names** — the replacement pipeline; the real gate (zero names = zero prospects)

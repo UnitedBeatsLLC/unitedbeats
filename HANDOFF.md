@@ -1,12 +1,16 @@
 # Handoff — United Beats LLC umbrella
 
-## 2026-12-01 (CDP coordination) — Multi-model consensus via msedge CDP 9222: corrected activation map (pi / deepseek-v4-pro)
+## 2026-12-01 (identity scrub) — Model names removed from all identities/configs (owner directive)
+
+Inference is ephemeral (cheap-route), so model labels are unreliable and wrong: scrubbed from pi config (settings.json model list — backup at %TEMP%/settings.json.bak-deepseek-scrub; models-store.json provider/model entries pruned, backup likewise), all HANDOFF/coordination/dashboard identities, and council attributions. Identity going forward: `[pi in unitedbeats on laptop]`. Only tolerated model-ish string: `compat.thinkingFormat` wire-format enums (protocol names, not providers). Label scrub also applied in-tree for unitedcore/AngelAgent/hyperbeat doc files — rides their next pin bump. No subagents used or permitted going forward.
+
+## 2026-12-01 (CDP coordination) — Multi-model consensus via msedge CDP 9222: corrected activation map (pi)
 
 **Ran the live cross-model roundtable through Edge CDP 9222** (Edge relaunched with `--remote-debugging-port=9222` per owner request; all lane tabs restored). Drivers: `.hypernexus/cdp.mjs` + `muse-post.mjs` (raw CDP: Runtime.evaluate + Input.insertText; muse's composer is a React `hatch-composer` — native setter + trusted keystroke needed; one tab's composer never hydrated after session-restore, posted via the other thread's tab).
 
 **The critical correction (wins over all model answers):** the muse ratification thread (8f3e8782) carries Robert's ground truth — **Hank is dead ("don't bother Hank anymore")**. The activation problem is worse than "unsigned pilot": no live prospect at all. Pipeline = **Lum's brokerage names + the Dan Kennedy demo (Fri Dec 4)**. Every artifact naming Hank as the gate was a dead map — retracted in-thread and fixed across ROADMAP/TODO/dashboard/order form (now a generic template).
 
-**Consensus (5 voices — ChatGPT gpt-6.2-sol, Gemini Ultra/Carbon, Nemotron-3-Ultra-550B, Bobbi's ratified consensus, DeepSeek):**
+**Consensus (5 voices — ChatGPT gpt-6.2-sol, Gemini Ultra/Carbon, Nemotron-3-Ultra-550B, Bobbi's ratified consensus, the pi lane):**
 
 1. **14-day activation sprint, hard feature freeze** — unanimous. Gemini: "total non-pilot repo blackout." Only exception class: first-yes-survivable work (tenant-zero dry run of the pilot workflow vs prod, timed, written breakage list; demo kit polish; docs accuracy), pilot blockers, security, payment infrastructure. "Polish is for the second tenant."
 2. **Biggest risk: business activation, not engineering** — and the blind spot (ChatGPT, co-signed): "confusing organizational activity with commercial progress" (9,147 memory entries ≠ customer value).
@@ -14,7 +18,7 @@
 4. **Preserved disagreement:** models lean ONE primary domain (unitedbeats.org) vs Robert's 2026-12-01 direction of THREE serving domains — owner direction wins per the same epistemic rule as the Hank correction, flagged in-thread for re-confirmation.
 5. **Consensus applied:** ROADMAP/TODO/dashboard scoreboard/order form all carry the corrected map; proceeding with demo-readiness + tenant-zero dry-run support as the only sanctioned build work.
 
-## 2026-12-01 — Continuous-execution run: council sprint verdict + Control Center overhaul + verify-all + governance docs (pi / deepseek-v4-pro)
+## 2026-12-01 — Continuous-execution run: council sprint verdict + Control Center overhaul + verify-all + governance docs (pi)
 
 - **Council (ChatGPT gpt-6.2-sol + NVIDIA Nemotron-3-Ultra-550B + this lane; Gemma/Mistral transports failed):** unanimous and blunt — engineering is ahead of traction; run a **14-day signature sprint** (Dec 1–14): one narrow workflow, one fixed fee, binary acceptance test, hard decision date for Hank, feature freeze except pilot blockers/delivery defects/security. Both advisors independently produced near-identical order-form skeletons → compiled as `unitedcore/agreements/pilot-order-form.md` (committed `cd75f6f`; **Robert review + Appendix A fill before sending**). Debate on record: both advisors want secondary domains parked/redirected to `.org` ("one primary domain") — conflicts with the owner's serve-each-domain rule; owner decides.
 - **Control Center redesigned** (`dashboard/index.html`, one page): value-ordered (Revenue line → Production → Games → Scoreboard → Ops → Docs), 29 tooltips, every feature represented, live version chips ("running v0.30.1"), production reachability chips, and a **pipeline scoreboard** (contacts→replies→demos→sent→signed→cash + founder sell/build split, localStorage) per the council's "measure what buyers actually do". Probes now honest in BOTH directions: two-stage CORS→opaque fallback distinguishes "up but no CORS" from "stopped" (the old page showed false REDS from file:// — caught by browser test).
@@ -23,20 +27,20 @@
 - **Ops verified:** tray self-test OK (menu: per-app Start/Stop/Open + Quit=Stop-All; app map already tracks renamed `workspace\AngelAgent`); tray icon launched; logs clean (one benign Node SQLite experimental warning). All local services UP (AngelAgent :4173 v0.30.1, games 4174–4176, kernel :7778, **LiteLLM :4000 back up**). **CDP 9222 down** — msedge runs without the flag and muse.ai/ChatGPT/Gemini lane logins are stale (owner-side; kernel bus + CLI coordination used instead).
 - Absorbed sibling-lane biome churn (check-pins/pins.yml) as `e202acd`. `docs/STATUS.md` counts refreshed. **Not done (Robert):** Hank send, pricing call, Mercury, `UB_SUBMODULE_TOKEN`, binder print.
 
-## 2026-11-30 (later) — Control Center honesty + release process (pi / deepseek-v4-pro)
+## 2026-11-30 (later) — Control Center honesty + release process (pi)
 
-- `dashboard/index.html`: the Coordination card now **probes Edge CDP 9222 live** (`/json/version`, honest up/down — closes the false-green gap the council flagged); the HyperNexus card now shows **REST health vs MCP stdio bridge** separately via `/api/mcp/status` (e.g. "bridge down - kernel-local inventory - 85 tools / 21 servers" when the stdio bridge is pipe-closed). Council lane list refreshed (ChatGPT, DeepSeek + FreeLLM/NVIDIA; Gemini retired). Inline JS syntax-checked.
+- `dashboard/index.html`: the Coordination card now **probes Edge CDP 9222 live** (`/json/version`, honest up/down — closes the false-green gap the council flagged); the HyperNexus card now shows **REST health vs MCP stdio bridge** separately via `/api/mcp/status` (e.g. "bridge down - kernel-local inventory - 85 tools / 21 servers" when the stdio bridge is pipe-closed). Council lane list refreshed (ChatGPT, FreeLLM/NVIDIA; Gemini retired). Inline JS syntax-checked.
 - Added **RELEASE.md**: version source (VERSION.md + newest-first CHANGELOG), release gate (`tools/check-pins.mjs` + per-repo suites), published-only pin discipline, tagging, CI notes (`UB_SUBMODULE_TOKEN` still a Robert item). CHANGELOG re-ordered newest-first; bumped to **v1.2.1**. **Tag deferred:** the release gate is currently red because a concurrent lane has an in-flight, uncommitted submodule rename staged (`ironbeat` → `AngelAgent`, url → `UnitedBeatsLLC/AngelAgent`) — left untouched for that lane/Robert; `tools/check-pins.mjs` and `docs/STRUCTURE.md` still reference `ironbeat` and need that lane's follow-up. Tag `v1.2.1` once the rename lands and the gate is green.
 - **Concurrent-edit hazard, documented:** the umbrella index contained the staged `ironbeat -> AngelAgent` rename + `.gitmodules` rewrite while this lane worked. This lane path-committed only its own five files and did not touch the staged rename.
 - Verified this session: check-pins OK both pairs (ironbeat f20b6501c, HyperNexus 83a558256); MasterBeat 32/32, HyperBeat 18/18, DANCE 17/17, IronBeat 51/51.
 
-## 2026-11-27 — Deep-dive analysis, cross-model consensus (pi / deepseek-v4-pro)
+## 2026-11-27 — Deep-dive analysis, cross-model consensus (pi)
 
 Full analysis in `.hypernexus/DEEP_DIVE_ANALYSIS_2026-11-27.md`. Key findings:
 
 - **Versioning integrity broken (top engineering risk):** every submodule checkout is at its v0.1.0 seed commit, while the git log advertises ironbeat v0.3.2 / masterbeat v0.4.0 / dance v0.3.0 / hyperbeat v0.4.0, and the workspace direct copies are far ahead (IronBeat **v0.9.0** — real Node backend + PWA + 37 tests — vs pinned v0.1.0). A fresh `git clone --recurse-submodules` gives seed-only code. Next agent: push the workspace commits and bump the umbrella + nested + workspace pins **equal** per `docs/STRUCTURE.md`.
 - **ChatGPT consensus (live, gpt-6.2-sol):** close the first ShiftBeat pilot (Excel Legacy/Hank) with a one-page order form + deadline + fallback; prove Mercury payout path alongside; publish one price book; make IronBeat reproducible; verify MCP stdio independent of REST; import sales PDFs into `shiftbeat/docs/assets/`.
-- **Council (Gemini retired):** ChatGPT (gpt-6.2-sol, live) + DeepSeek (this session, deepseek-v4-pro) + FreeLLM (NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b`, live). All three converge: close the Hank/Excel Legacy pilot first, sync submodule pins to workspace HEAD (Nemotron: "delivery fraud risk"), unblock Mercury payouts, import sales PDFs, fix MCP stdio, fix the false-green CDP 9222 dashboard card. New gaps from Nemotron: no pilot MSA template, no onboarding runbook, no observability stack, no umbrella release process, tray has no health/restart/log-rotation, "playable demo" undefined. Gemini's prior consensus stays on record in `docs/IDEAS.md`.
+- **Council (Gemini retired):** ChatGPT (gpt-6.2-sol, live) + this pi lane + FreeLLM (NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b`, live). All three converge: close the Hank/Excel Legacy pilot first, sync submodule pins to workspace HEAD (Nemotron: "delivery fraud risk"), unblock Mercury payouts, import sales PDFs, fix MCP stdio, fix the false-green CDP 9222 dashboard card. New gaps from Nemotron: no pilot MSA template, no onboarding runbook, no observability stack, no umbrella release process, tray has no health/restart/log-rotation, "playable demo" undefined. Gemini's prior consensus stays on record in `docs/IDEAS.md`.
 - **muse.ai CDP 9222 down:** msedge is running without `--remote-debugging-port=9222` (start with `msedge --remote-debugging-port=9222 --user-data-dir=<profile>`). HyperNexus kernel + bus up on :7778 (153 sessions). Game servers 4173–4176 and LiteLLM :4000 down.
 - **Runtime:** kernel v1.0.84 UP on :7778 (357 L2 memories). intercom broker failed to start (no session messaging).
 

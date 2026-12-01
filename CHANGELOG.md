@@ -8,7 +8,7 @@
 
 ## 1.2.1 - 2026-11-30 (Control Center honesty + release process)
 
-- Dashboard `Coordination` card now **probes Edge CDP 9222 live** (`/json/version`) — no more false green; council lane list updated (ChatGPT, DeepSeek + FreeLLM/NVIDIA; Gemini retired).
+- Dashboard `Coordination` card now **probes Edge CDP 9222 live** (`/json/version`) — no more false green; council lane list updated (ChatGPT, FreeLLM/NVIDIA; Gemini retired).
 - HyperNexus card now distinguishes **REST health vs the MCP stdio bridge** (`/api/mcp/status`): shows "bridge down - kernel-local inventory" honestly when the stdio bridge is pipe-closed, plus live tool/server counts and an MCP status link.
 - Tooltips refreshed to current reality (kernel version read at poll time; IronBeat VM sandbox noted).
 - Added **RELEASE.md** (version source, release gate with `tools/check-pins.mjs`, pin discipline, tagging, CI notes) — the umbrella release process the cross-model council flagged as missing.
