@@ -1,5 +1,19 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-01 (CDP coordination) — Multi-model consensus via msedge CDP 9222: corrected activation map (pi / deepseek-v4-pro)
+
+**Ran the live cross-model roundtable through Edge CDP 9222** (Edge relaunched with `--remote-debugging-port=9222` per owner request; all lane tabs restored). Drivers: `.hypernexus/cdp.mjs` + `muse-post.mjs` (raw CDP: Runtime.evaluate + Input.insertText; muse's composer is a React `hatch-composer` — native setter + trusted keystroke needed; one tab's composer never hydrated after session-restore, posted via the other thread's tab).
+
+**The critical correction (wins over all model answers):** the muse ratification thread (8f3e8782) carries Robert's ground truth — **Hank is dead ("don't bother Hank anymore")**. The activation problem is worse than "unsigned pilot": no live prospect at all. Pipeline = **Lum's brokerage names + the Dan Kennedy demo (Fri Dec 4)**. Every artifact naming Hank as the gate was a dead map — retracted in-thread and fixed across ROADMAP/TODO/dashboard/order form (now a generic template).
+
+**Consensus (5 voices — ChatGPT gpt-6.2-sol, Gemini Ultra/Carbon, Nemotron-3-Ultra-550B, Bobbi's ratified consensus, DeepSeek):**
+
+1. **14-day activation sprint, hard feature freeze** — unanimous. Gemini: "total non-pilot repo blackout." Only exception class: first-yes-survivable work (tenant-zero dry run of the pilot workflow vs prod, timed, written breakage list; demo kit polish; docs accuracy), pilot blockers, security, payment infrastructure. "Polish is for the second tenant."
+2. **Biggest risk: business activation, not engineering** — and the blind spot (ChatGPT, co-signed): "confusing organizational activity with commercial progress" (9,147 memory entries ≠ customer value).
+3. **Owner queue = ONE doc:** Dan Kennedy demo readiness + Lum's brokerage names + T1 keys + ContentPlanner login decision + pricing-as-confirmation of Lum's Nov 24 tiers (not a fresh ruling).
+4. **Preserved disagreement:** models lean ONE primary domain (unitedbeats.org) vs Robert's 2026-12-01 direction of THREE serving domains — owner direction wins per the same epistemic rule as the Hank correction, flagged in-thread for re-confirmation.
+5. **Consensus applied:** ROADMAP/TODO/dashboard scoreboard/order form all carry the corrected map; proceeding with demo-readiness + tenant-zero dry-run support as the only sanctioned build work.
+
 ## 2026-12-01 — Continuous-execution run: council sprint verdict + Control Center overhaul + verify-all + governance docs (pi / deepseek-v4-pro)
 
 - **Council (ChatGPT gpt-6.2-sol + NVIDIA Nemotron-3-Ultra-550B + this lane; Gemma/Mistral transports failed):** unanimous and blunt — engineering is ahead of traction; run a **14-day signature sprint** (Dec 1–14): one narrow workflow, one fixed fee, binary acceptance test, hard decision date for Hank, feature freeze except pilot blockers/delivery defects/security. Both advisors independently produced near-identical order-form skeletons → compiled as `unitedcore/agreements/pilot-order-form.md` (committed `cd75f6f`; **Robert review + Appendix A fill before sending**). Debate on record: both advisors want secondary domains parked/redirected to `.org` ("one primary domain") — conflicts with the owner's serve-each-domain rule; owner decides.
