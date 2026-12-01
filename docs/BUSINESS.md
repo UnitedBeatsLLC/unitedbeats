@@ -5,14 +5,14 @@
 
 ## The idea in one paragraph
 
-United Beats LLC sells **governed AI operations**: we put a business on an *agentic hierarchy* — scoped AI agents arranged like an org chart, under human approval, with shared memory across phone, office PCs, and contractor lanes — and we keep it running. One shared engine (HyperNexus) and one whitelabel platform (IronBeat) power every offer; the client-facing service that installs and operates the hierarchy is ShiftBeat. Around that core sit vertical products (RealEstateCRM first), a public website/media funnel, and a games/music brand arm that feeds audience, not the B2B deck.
+United Beats LLC sells **governed AI operations**: we put a business on an *agentic hierarchy* — scoped AI agents arranged like an org chart, under human approval, with shared memory across phone, office PCs, and contractor lanes — and we keep it running. One shared engine (HyperNexus) and one whitelabel platform (AngelAgent) power every offer; the client-facing service that installs and operates the hierarchy is ShiftBeat. Around that core sit vertical products (RealEstateCRM first), a public website/media funnel, and a games/music brand arm that feeds audience, not the B2B deck.
 
 ## The hierarchy (product structure)
 
 ```
 United Beats LLC
 ├── ShiftBeat            SERVICE — installs & operates agentic hierarchies for clients ("live in 14 days")
-│   └── IronBeat         PLATFORM — whitelabel, model-agnostic agentic platform each hierarchy runs on
+│   └── AngelAgent         PLATFORM — whitelabel, model-agnostic agentic platform each hierarchy runs on
 │       └── HyperNexus   ENGINE — cross-device router, shared L2 memory, role-scoped MCP gateway
 │                            (open-core: MDMAtk/TormentNexus, AGPL-3.0)
 ├── RealEstateCRM        VERTICAL — lead/CRM stack; supervised pilot READY (Excel Legacy, gated on signature)
@@ -26,10 +26,10 @@ Each level is a git submodule of the level above, and each is *also* a direct su
 
 | Offer | What the buyer gets | Pricing status |
 |---|---|---|
-| ShiftBeat | A live agentic hierarchy for their SMB in 14 days, run on IronBeat under their brand | **Robert-approved 2026-11-22:** $150 consult; $500/$950/$1,900 setup; $59/$99 seat/mo. Executive tier + one $5,000-figure conflict = Robert/Lum open |
+| ShiftBeat | A live agentic hierarchy for their SMB in 14 days, run on AngelAgent under their brand | **Robert-approved 2026-11-22:** $150 consult; $500/$950/$1,900 setup; $59/$99 seat/mo. Executive tier + one $5,000-figure conflict = Robert/Lum open |
 | HyperNexus Managed Operations Hub | Phone→PC→scoped-contractor command, turnkey rollout for 10–100-person firms | Robert-confirm: $1,500 setup + $500/mo (flagship tier; two higher/lower tiers in source plan) |
 | HyperNexus self-serve | Router + memory + multi-harness plugins for dev teams | Robert-confirm: $1.99 mo-1 then $5/seat/mo — hypernexus.site |
-| IronBeat | The platform itself, whitelabeled per tenant | No separate price — it is what ShiftBeat runs on |
+| AngelAgent | The platform itself, whitelabeled per tenant | No separate price — it is what ShiftBeat runs on |
 
 Guardrail for every offer: sell the outcome and the platform, never a third-party model name; "Scoped Contractor & Partner Lanes", never "minions", in public copy.
 

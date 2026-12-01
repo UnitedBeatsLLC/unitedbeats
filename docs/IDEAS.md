@@ -7,9 +7,9 @@ Every company idea in one place, with its status. Authoritative for *what exists
 | Idea | One line | Status |
 |---|---|---|
 | Agentic hierarchies as a service | Sell org-chart-shaped agent teams, not chatbots (`unitedcore/docs/HIERARCHY.md`) | READY — ShiftBeat pilot gated on first signature |
-| Whitelabel everything | Every client runs the platform under their own brand/domain/persona (IronBeat) | SEED — platform scaffold, stack Robert-confirm |
+| Whitelabel everything | Every client runs the platform under their own brand/domain/persona (AngelAgent) | SEED — platform scaffold, stack Robert-confirm |
 | Model-agnostic forever | Any LLM provider per tenant; never sell a model name | LIVE as policy |
-| Multi-model council | Parallel model calls + reconciliation as a per-tenant runtime option (IronBeat architecture) | SEED |
+| Multi-model council | Parallel model calls + reconciliation as a per-tenant runtime option (AngelAgent architecture) | SEED |
 | Scoped contractor lanes | External humans/agents admitted with narrow expiring scopes | LIVE in HyperNexus pattern |
 | Shadow Week | Agents work supervised for a week before going live (ShiftBeat delivery) | READY as offer design |
 
@@ -33,7 +33,7 @@ Every company idea in one place, with its status. Authoritative for *what exists
 
 ## Wild / future
 
-- Tenant marketplace: businesses publish scoped role-agent templates for other tenants (IronBeat P-phase after pilot).
+- Tenant marketplace: businesses publish scoped role-agent templates for other tenants (AngelAgent P-phase after pilot).
 - Course-ification: package the ShiftBeat delivery method as a course for agency owners (gods-eye-view slot).
 - Music/media engine as proof-of-hierarchy: run United Beats' own content arm *on* ShiftBeat as the public case study — the company as its own first tenant.
 

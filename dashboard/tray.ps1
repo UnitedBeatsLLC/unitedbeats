@@ -11,7 +11,7 @@ $LogDir = Join-Path $env:TEMP 'ub_logs'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 
 $Apps = @(
-  @{ Name = 'IronBeat backend'; Port = 4173; File = 'node'; Args = @('backend\src\server.js'); Work = (Join-Path $Workspace 'ironbeat') },
+  @{ Name = 'AngelAgent backend'; Port = 4173; File = 'node'; Args = @('backend\src\server.js'); Work = (Join-Path $Workspace 'AngelAgent') },
   @{ Name = 'MasterBeat game';  Port = 4174; File = 'node'; Args = @('game\server.js');    Work = (Join-Path $Workspace 'masterbeat') },
   @{ Name = 'HyperBeat game';   Port = 4175; File = 'node'; Args = @('game\server.js');    Work = (Join-Path $Workspace 'hyperbeat') },
   @{ Name = 'DANCE game';       Port = 4176; File = 'node'; Args = @('game\server.js');    Work = (Join-Path $Workspace 'dance') }

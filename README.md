@@ -18,9 +18,9 @@ This repo is the one place for United Beats LLC: the overall business, every pro
 
 ```
 unitedcore/        SERVICE — UnitedBeatsLLC/unitedcore: getting clients onto agentic hierarchies
-└── ironbeat/       PLATFORM — robertpelloni/ironbeat: our own agentic hierarchy, whitelabel & model-agnostic
+└── AngelAgent/       PLATFORM — UnitedBeatsLLC/AngelAgent: our own agentic hierarchy, whitelabel & model-agnostic
     └── HyperNexus/   ENGINE — HyperNexusLLC/HyperNexus: router, shared memory, scoped MCP gateway
-ironbeat/           direct reference (same repo, for easy access)
+AngelAgent/           direct reference (same repo, for easy access)
 HyperNexus/         direct reference (same repo)
 unitedbeats_hypernexus_gtm/   30-day B2B go-to-market plan + scripts
 websites/

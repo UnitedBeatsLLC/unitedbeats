@@ -20,7 +20,7 @@ Plus, when touching the corresponding code:
 node --test --prefix masterbeat/game        # or: cd masterbeat/game && npm test
 cd hyperbeat/game && npm test
 cd dance/game && npm test
-npm --prefix ../ironbeat run verify          # from workspace: cd ironbeat && npm run verify
+npm --prefix ../AngelAgent run verify          # from workspace: cd AngelAgent && npm run verify
 ```
 
 Current verified state is recorded in `docs/STATUS.md` (audit file); refresh it when a release changes test counts or pins.
@@ -29,7 +29,7 @@ Current verified state is recorded in `docs/STATUS.md` (audit file); refresh it 
 
 1. **One authoritative pin per repo per parent** — nested and direct gitlinks must record the same commit (`tools/check-pins.mjs` enforces the pairs it knows).
 2. **Published-only pins** — never record a submodule commit that is not on its remote (`git branch -r --contains HEAD` in the submodule). A recursive clone must be able to fetch every pin.
-3. **Edit at the source, bump upward** — project repo → its parents (IronBeat → UnitedCore → unitedbeats → workspace), one commit per parent.
+3. **Edit at the source, bump upward** — project repo → its parents (AngelAgent → UnitedCore → unitedbeats → workspace), one commit per parent.
 
 ## Tagging & publishing
 
@@ -45,7 +45,7 @@ git push origin main v1.2.1
 ## CI
 
 - **Pins CI** (`.github/workflows/`): runs `tools/check-pins.mjs` on push/PR. Private submodules need the `UB_SUBMODULE_TOKEN` repo secret (Robert item) — until then the workflow may skip private clones; local gate is authoritative.
-- Per-repo suites run in their own repos' CI (games: Node 22 test suites; IronBeat: `tools/verify.mjs backend`).
+- Per-repo suites run in their own repos' CI (games: Node 22 test suites; AngelAgent: `tools/verify.mjs backend`).
 
 ## What a release does NOT contain
 

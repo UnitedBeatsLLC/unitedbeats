@@ -2,7 +2,7 @@
 // Pin-equality check (docs/STRUCTURE.md rule 1): the nested pin and the direct
 // pin for the same repo must record the same commit, or the two checkout paths
 // silently test different code. Run from the unitedbeats repo root; requires
-// shiftbeat/ and ironbeat/ submodules initialized (depth 1 is enough).
+// shiftbeat/ and AngelAgent/ submodules initialized (depth 1 is enough).
 // Exit 0 = equal, 1 = drift (with a human-readable diff), 2 = setup error.
 import { execFileSync } from 'node:child_process';
 
@@ -15,14 +15,14 @@ function gitlink(cwd, path) {
 }
 
 const pairs = [
-  { repo: 'ironbeat', direct: gitlink('.', 'ironbeat'), nested: gitlink('unitedcore', 'ironbeat'), nestedWhere: 'unitedcore/ironbeat' },
-  { repo: 'HyperNexus', direct: gitlink('.', 'HyperNexus'), nested: gitlink('ironbeat', 'HyperNexus'), nestedWhere: 'ironbeat/HyperNexus' },
+  { repo: 'AngelAgent', direct: gitlink('.', 'AngelAgent'), nested: gitlink('unitedcore', 'AngelAgent'), nestedWhere: 'unitedcore/AngelAgent' },
+  { repo: 'HyperNexus', direct: gitlink('.', 'HyperNexus'), nested: gitlink('AngelAgent', 'HyperNexus'), nestedWhere: 'AngelAgent/HyperNexus' },
 ];
 
 let failed = false;
 for (const p of pairs) {
   if (!p.direct || !p.nested) {
-    console.error(`SETUP ERROR: could not read ${p.repo} pins (direct=${p.direct}, nested(${p.nestedWhere})=${p.nested}). Init submodules first: git submodule update --init --depth 1 unitedcore ironbeat`);
+    console.error(`SETUP ERROR: could not read ${p.repo} pins (direct=${p.direct}, nested(${p.nestedWhere})=${p.nested}). Init submodules first: git submodule update --init --depth 1 unitedcore AngelAgent`);
     process.exit(2);
   }
   if (p.direct === p.nested) {
