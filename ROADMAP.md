@@ -2,17 +2,19 @@
 
 Long-term structural plans for the umbrella. Granular work lives in `TODO.md`; the business in `docs/BUSINESS.md`; per-project roadmaps in each submodule.
 
-## Now — Signature Sprint (Dec 1 → Dec 14, 2026)
+## Now — Activation Sprint (Dec 1 → Dec 14, 2026)
 
-The window ends with $0 collected. Everything bends toward **one signed pilot and one paid invoice**.
+**Corrected map (Robert's ground truth via muse ratification 2026-12-01): Hank is off the table ("don't bother Hank anymore"). The pipeline is Lum's brokerage names + the Dan Kennedy demo (Fri Dec 4).** Multi-model consensus (ChatGPT + Gemini + Nemotron + Bobbi + DeepSeek): 14-day sprint = first-yes-survivable work only; total non-pilot blackout otherwise.
 
-- [ ] **Hank / Excel Legacy decision** — the one-page order form out (`unitedcore/agreements/pilot-order-form.md`), 5-business-day decision date, fallback prospect queued
-- [ ] Resolve pricing conflict (Executive tier vs $5,000 multi-site) → one price book
+- [ ] **Dan Kennedy demo readiness (Fri Dec 4)** — the nearest real prospect event; demo kit polished and rehearsed
+- [ ] **Lum's brokerage names** — the replacement pipeline; the real gate (zero names = zero prospects)
+- [ ] Owner queue as ONE doc: demo readiness + Lum's names + T1 keys + ContentPlanner login decision + pricing-as-confirmation of Lum's Nov 24 tiers
 - [ ] Mercury payout access cleared; Stripe destination verified (cash can actually land)
 - [ ] Founder cadence: outbound blocks daily; scoreboard (`dashboard/index.html` §4) updated weekly
 
 ## Next — Pilot delivery, repeatable (Dec → Jan)
 
+- [ ] **Tenant-zero dry run** of the pilot workflow against prod — timed, with a written breakage list (the top "first-yes-survivable" work item per consensus)
 - [ ] Pilot 1 runs the full 14-day shape from `unitedcore/onboarding/pilot-onboarding-runbook.md` (consult → setup → Shadow Week → live)
 - [ ] Tenant-isolation proof pack for buyers: "your data never touches tenant B" (row-level security, separate pgvector collections, audit export)
 - [ ] Hosting/deployment path for a clean customer tenant on Hetzner (one repeatable script; the WSL2 VM stack is dev-side)

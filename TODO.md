@@ -2,15 +2,17 @@
 
 Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-project detail: each submodule's `TODO.md`.
 
-## P0 — this week (Robert/Lum actions, agent-prepared)
+## P0 — this week (corrected map: Hank is off the table; Dan Kennedy demo + Lum's names are the gates)
 
-- [ ] Robert: send the pilot order form to Hank (`unitedcore/agreements/pilot-order-form.md`) + book the decision call
-- [ ] Robert/Lum: settle Executive-tier vs $5,000 multi-site → write the price book into `unitedcore/docs/`
+- [ ] Robert: **Dan Kennedy demo readiness for Fri Dec 4** — demo kit rehearsed; nearest real prospect event
+- [ ] Lum: **brokerage names** — the replacement pipeline (zero names = zero prospects)
+- [ ] Robert/Lum: pricing = confirm Lum's Nov 24 tiers against the docs (not a fresh ruling) → price book in `unitedcore/docs/`
 - [ ] Lum: Mercury payout access escalation (blocks all card settlement)
-- [ ] Fill Appendix A of the order form (qualified-lead definition, CRM, sources, the 5 agents)
+- [ ] Owner queue as ONE doc (demo readiness + names + T1 keys + ContentPlanner decision + pricing confirmation)
 
 ## P1 — pilot delivery readiness (code-shaped, unblocked)
 
+- [ ] **Tenant-zero dry run** of the pilot workflow against prod — timed, written breakage list (consensus #1: first-yes-survivable work)
 - [ ] Tenant-isolation proof pack (Postgres RLS + separate pgvector collections + audit export demo)
 - [ ] Hetzner customer-tenant provisioning script (one repeatable path; dev VM stack is WSL2-side)
 - [ ] Demo "magic link" (read-only live workflow walkthrough for closing calls) — small and disposable, not a product surface
