@@ -1,5 +1,11 @@
 # Changelog — unitedbeats
 
+## 1.3.0 - 2026-12-01 (IronBeat -> AngelAgent rename completed; no-cross-domain-forwards)
+
+- **Structural rename completed across the chain** (sibling lane `chore!` commits + pin refresh): the platform repo `robertpelloni/ironbeat` is now `UnitedBeatsLLC/AngelAgent` — direct + nested pins equal at `e2316d6b7`; `tools/check-pins.mjs` green on both pairs (AngelAgent, HyperNexus).
+- `unitedbeats_site` pin bumped: no-cross-domain-forwards guard deployed (a United Beats domain never 301s to another one; `unitedbeats.net` stopped forwarding to `unitedbeats.org`) + domain serving matrix documented in `DEPLOY.md`.
+- Release tags unblocked and created: `v1.2.1`, `v1.3.0`.
+
 ## 1.2.1 - 2026-11-30 (Control Center honesty + release process)
 
 - Dashboard `Coordination` card now **probes Edge CDP 9222 live** (`/json/version`) — no more false green; council lane list updated (ChatGPT, DeepSeek + FreeLLM/NVIDIA; Gemini retired).
