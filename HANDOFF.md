@@ -1,5 +1,12 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-11-30 (later) — Control Center honesty + release process (pi / deepseek-v4-pro)
+
+- `dashboard/index.html`: the Coordination card now **probes Edge CDP 9222 live** (`/json/version`, honest up/down — closes the false-green gap the council flagged); the HyperNexus card now shows **REST health vs MCP stdio bridge** separately via `/api/mcp/status` (e.g. "bridge down - kernel-local inventory - 85 tools / 21 servers" when the stdio bridge is pipe-closed). Council lane list refreshed (ChatGPT, DeepSeek + FreeLLM/NVIDIA; Gemini retired). Inline JS syntax-checked.
+- Added **RELEASE.md**: version source (VERSION.md + newest-first CHANGELOG), release gate (`tools/check-pins.mjs` + per-repo suites), published-only pin discipline, tagging, CI notes (`UB_SUBMODULE_TOKEN` still a Robert item). CHANGELOG re-ordered newest-first; bumped to **v1.2.1**. **Tag deferred:** the release gate is currently red because a concurrent lane has an in-flight, uncommitted submodule rename staged (`ironbeat` → `AngelAgent`, url → `UnitedBeatsLLC/AngelAgent`) — left untouched for that lane/Robert; `tools/check-pins.mjs` and `docs/STRUCTURE.md` still reference `ironbeat` and need that lane's follow-up. Tag `v1.2.1` once the rename lands and the gate is green.
+- **Concurrent-edit hazard, documented:** the umbrella index contained the staged `ironbeat -> AngelAgent` rename + `.gitmodules` rewrite while this lane worked. This lane path-committed only its own five files and did not touch the staged rename.
+- Verified this session: check-pins OK both pairs (ironbeat f20b6501c, HyperNexus 83a558256); MasterBeat 32/32, HyperBeat 18/18, DANCE 17/17, IronBeat 51/51.
+
 ## 2026-11-27 — Deep-dive analysis, cross-model consensus (pi / deepseek-v4-pro)
 
 Full analysis in `.hypernexus/DEEP_DIVE_ANALYSIS_2026-11-27.md`. Key findings:

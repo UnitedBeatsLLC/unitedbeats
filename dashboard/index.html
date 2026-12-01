@@ -30,11 +30,12 @@
     <p>The service business: installs agentic hierarchies for clients, live in 14 days. <span class="tip" title="Repo renamed shiftbeat -> UnitedCore on 2026-11-30 (service brand remains ShiftBeat). Pricing on record (Robert-approved Nov 22): $150 consult, $500/$950/$1,900 setup, $59/$99 seat/mo. Pilot ready, gated on first signature (Robert's call).">Pricing &amp; pilot</span></p>
     <div class="row"><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/unitedcore" target="_blank">Repo</a></div></div>
   <div class="card"><h3>IronBeat <span class="st" data-health="http://localhost:4173/api/health">checking</span></h3>
-    <p>Our own agentic hierarchy - the whitelabel, model-agnostic muse.ai-class platform ShiftBeat runs on. <span class="tip" title="PWA frontend is inside IronBeat (frontend/), phone form is the same PWA. Backend: tenant service, prompt stack, approval gates, employee-private sessions. Stack locked: TormentNexus kernel + Node API (docs/SPEC.md).">How it fits</span></p>
+    <p>Our own agentic hierarchy - the whitelabel, model-agnostic muse.ai-class platform ShiftBeat runs on. <span class="tip" title="PWA frontend is inside IronBeat (frontend/), phone form is the same PWA. Backend: tenant service, prompt stack, approval gates, employee-private sessions, Cloud Hypervisor VM sandbox (multi-VM, snapshots). Stack locked: TormentNexus kernel + Node API (docs/SPEC.md).">How it fits</span></p>
     <div class="row"><a class="btn" href="http://localhost:4173" data-open="ironbeat">Open app</a><a class="btn ghost" href="https://github.com/robertpelloni/ironbeat" target="_blank">Repo</a></div></div>
   <div class="card"><h3>HyperNexus kernel <span class="st" data-health="http://localhost:7778/health">checking</span></h3>
-    <p>The governance engine under IronBeat: router, memory, scoped MCP gateway. <span class="tip" title="Go kernel on :7778 (v1.0.84). Health endpoint returns ok/uptime. The MCP stdio bridge has been seen down (pipe closed) while REST stays up - REST is the reliable check.">Ops note</span></p>
-    <div class="row"><a class="btn ghost" href="http://localhost:7778/health" target="_blank">Health JSON</a><a class="btn ghost" href="https://github.com/HyperNexusLLC/HyperNexus" target="_blank">Repo</a></div></div>
+    <p>The governance engine under IronBeat: router, memory, scoped MCP gateway. <span class="tip" title="Go kernel on :7778. REST /health is the reliable check; the MCP stdio bridge can report pipe-closed while REST stays up - both are shown live below, separately. REST version comes from /health at poll time.">Ops note</span></p>
+    <div class="row"><a class="btn ghost" href="http://localhost:7778/health" target="_blank">Health JSON</a><a class="btn ghost" href="http://localhost:7778/api/mcp/status" target="_blank">MCP status</a><a class="btn ghost" href="https://github.com/HyperNexusLLC/HyperNexus" target="_blank">Repo</a></div>
+    <div class="row"><span class="st na" id="mcp-bridge">MCP stdio: checking…</span></div></div>
 </div></section>
 
 <section><h2>Games - playable now</h2><div class="grid">
@@ -56,8 +57,8 @@
   <div class="card"><h3>Websites <span class="st na">grouped</span></h3>
     <p>unitedbeats.org hub plus funnel/product sites, under websites/. <span class="tip" title="websites/unitedbeats_site (unitedbeats.org/.net/.site), aimoneymachine_site, fwber, bobsgameweb. Note: workspace's direct unitedbeats_site pin is stale (Robert to bump after path grep) - the umbrella pin is current.">Known pin note</span></p>
     <div class="row"><a class="btn ghost" href="https://unitedbeats.org" target="_blank">unitedbeats.org</a></div></div>
-  <div class="card"><h3>Coordination <span class="st na">lanes</span></h3>
-    <p>muse.ai (Bobbi), Gemini, ChatGPT on Edge CDP 9222; leader + w sessions on the kernel bus. <span class="tip" title="This dashboard's session registered as muse-code-unitedbeats-01a210b2. Robert-reserved: pricing, prospects, credentials, signatures, legal. Known blocker: private org repos 404 to Bobbi until added to the Muse GitHub App selection.">Who decides what</span></p>
+  <div class="card"><h3>Coordination <span class="st" id="cdp-status">checking</span></h3>
+    <p>Council lanes: muse.ai (Bobbi), ChatGPT, DeepSeek + FreeLLM/NVIDIA (Gemini retired). Browser lane rides Edge CDP 9222; session lanes ride the kernel bus. <span class="tip" title="Edge CDP is probed live at http://localhost:9222/json/version - msedge must run with --remote-debugging-port=9222 or this shows down. Robert-reserved: pricing, prospects, credentials, signatures, legal. Known blocker: private org repos 404 to Bobbi until added to the Muse GitHub App selection.">Who decides what</span></p>
     <div class="row"><a class="btn ghost" href="http://localhost:7778/api/sessions/bus/sessions" target="_blank">Bus sessions JSON</a></div></div>
 </div></section>
 
@@ -68,6 +69,20 @@ async function poll(){
     try{ const r=await fetch(el.dataset.health,{mode:'cors'}); el.textContent=r.ok?'running':'error '+r.status; el.className='st '+(r.ok?'ok':'off'); }
     catch{ el.textContent='stopped'; el.className='st off'; }
   }
+  // Edge CDP 9222: real probe (Chromium /json sends CORS *). No false green.
+  const cdp=document.getElementById('cdp-status');
+  try{ const r=await fetch('http://localhost:9222/json/version',{mode:'cors'}); const j=await r.json(); cdp.textContent='CDP up '+(j.Browser||'').split('/')[0]; cdp.className='st ok'; }
+  catch{ cdp.textContent='CDP 9222 down'; cdp.className='st off'; }
+  // HyperNexus MCP stdio bridge, shown separately from REST health (REST can be up while stdio is pipe-closed).
+  const mb=document.getElementById('mcp-bridge');
+  try{
+    const r=await fetch('http://localhost:7778/api/mcp/status',{mode:'cors'}); const j=await r.json();
+    const d=j.data||{}, b=j.bridge||{};
+    const tools=(d.toolCount??'?'), servers=(d.serverCount??'?');
+    if(b.fallback && /upstream unavailable/i.test(b.reason||'')){ mb.textContent='MCP stdio: bridge down - kernel-local inventory - '+tools+' tools / '+servers+' servers'; mb.className='st off'; }
+    else { mb.textContent='MCP stdio: live - '+tools+' tools / '+servers+' servers'; mb.className='st ok'; }
+  }
+  catch{ mb.textContent='MCP: unreachable'; mb.className='st off'; }
 }
 poll(); setInterval(poll,5000);
 </script>
