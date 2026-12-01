@@ -2,87 +2,229 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>United Beats - Control Center</title>
+<title>United Beats — Control Center</title>
 <style>
   body{margin:0;font-family:system-ui,sans-serif;background:#0e0e16;color:#eee}
   header{padding:1.2rem 1.5rem 0} h1{margin:0;letter-spacing:.1em} h1 span{color:#e879f9}
-  .sub{color:#9a94b5} section{padding:.8rem 1.5rem} h2{color:#c9c2e8;font-size:1rem;text-transform:uppercase;letter-spacing:.12em}
+  .sub{color:#9a94b5;max-width:1100px}
+  nav{position:sticky;top:0;z-index:9;background:#0e0e16ee;border-bottom:1px solid #2c2c44;padding:.55rem 1.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+  nav a{color:#c9c2e8;text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  nav a:hover{color:#e879f9}
+  section{padding:.8rem 1.5rem} h2{color:#c9c2e8;font-size:1rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.2rem}
+  .why{color:#8f8fb5;font-size:.82rem;margin:.1rem 0 .7rem;max-width:1050px}
   .grid{display:flex;flex-wrap:wrap;gap:.8rem}
-  .card{background:#171726;border:1px solid #2c2c44;border-radius:.7rem;padding:.9rem;width:300px}
-  .card h3{margin:.1rem 0}.card p{color:#b9b4d0;font-size:.88rem;min-height:2.4em}
-  .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
-  a.btn,button.btn{background:#e879f9;color:#14101f;border:0;border-radius:.45rem;padding:.5rem .8rem;font-weight:700;text-decoration:none;cursor:pointer;font-size:.9rem}
-  a.ghost{background:#262640;color:#eee}
+  .card{background:#171726;border:1px solid #2c2c44;border-radius:.7rem;padding:.95rem;width:330px}
+  .card h3{margin:.1rem 0 .3rem;font-size:1.02rem}.card p{color:#b9b4d0;font-size:.86rem;min-height:1.6em}
+  .feat{margin:.45rem 0 0;padding-left:1.05rem;color:#a7a2c2;font-size:.79rem;line-height:1.55}
+  .feat li{margin:.12rem 0}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  a.btn,button.btn{background:#e879f9;color:#14101f;border:0;border-radius:.45rem;padding:.5rem .85rem;font-weight:700;text-decoration:none;cursor:pointer;font-size:.88rem}
+  a.ghost,button.ghost{background:#262640;color:#eee}
   .tip{border-bottom:1px dotted #8f8fb5;cursor:help}
-  .st{font-size:.78rem;padding:.15rem .5rem;border-radius:1rem;background:#2a2a3e}
-  .st.ok{background:#14532d}.st.off{background:#3f2a2a}.st.na{background:#2a2a3e}
-  footer{padding:1rem 1.5rem;color:#8f8fb5;font-size:.85rem}
+  .st{font-size:.75rem;padding:.15rem .55rem;border-radius:1rem;background:#2a2a3e;white-space:nowrap}
+  .st.ok{background:#14532d}.st.off{background:#3f2a2a}.st.na{background:#2a2a3e}.st.warn{background:#5a4a14}
+  .score{width:100%;border-collapse:collapse;font-size:.85rem;max-width:1050px}
+  .score th,.score td{border:1px solid #2c2c44;padding:.42rem .6rem;text-align:left}
+  .score th{background:#1d1d30;color:#c9c2e8;font-weight:600}
+  .score input{width:82px;background:#12121f;color:#fff;border:1px solid #3a3a58;border-radius:.35rem;padding:.22rem .45rem;font-size:.85rem}
+  footer{padding:1.1rem 1.5rem;color:#8f8fb5;font-size:.82rem;max-width:1100px}
+  code{background:#22223a;padding:.08rem .35rem;border-radius:.3rem;font-size:.82rem}
 </style>
 </head>
 <body>
 <header>
-  <h1>UNITED <span>BEATS</span> - CONTROL CENTER</h1>
-  <div class="sub">One page for every subproject, ordered by value. Hover anything underlined for an explanation. Start/stop servers from the tray icon (<span class="tip" title="Run dashboard\tray.ps1 - it lives in the Windows system tray: right-click for Start All, per-game entries, and Quit (stops every server it started).">tray.ps1</span>) or the buttons below.</div>
+  <h1>UNITED <span>BEATS</span> — CONTROL CENTER</h1>
+  <div class="sub">One page for the whole company, ordered by value: revenue line first, then production, games, the scoreboard that actually matters, ops, and docs.
+  Hover anything <span class="tip" title="Dotted underline = an explanation is attached to this exact element.">underlined</span> for detail.
+  Local servers start from the tray (<span class="tip" title="powershell -ExecutionPolicy Bypass -File dashboard\tray.ps1 — Windows tray icon: Start All / Stop All / per-app Start-Stop-Open / Open Dashboard / Quit (stops every server this tray started, then exits). Servers run at BelowNormal priority with watchable logs in %TEMP%\ub_logs.">tray.ps1</span>) or the buttons on each card.</div>
 </header>
 
-<section><h2>Revenue line - services &amp; platform</h2><div class="grid">
-  <div class="card"><h3>UnitedCore (ShiftBeat service) <span class="st na">service</span></h3>
-    <p>The service business: installs agentic hierarchies for clients, live in 14 days. <span class="tip" title="Repo renamed shiftbeat -> UnitedCore on 2026-11-30 (service brand remains ShiftBeat). Pricing on record (Robert-approved Nov 22): $150 consult, $500/$950/$1,900 setup, $59/$99 seat/mo. Pilot ready, gated on first signature (Robert's call).">Pricing &amp; pilot</span></p>
-    <div class="row"><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/unitedcore" target="_blank">Repo</a></div></div>
-  <div class="card"><h3>IronBeat <span class="st" data-health="http://localhost:4173/api/health">checking</span></h3>
-    <p>Our own agentic hierarchy - the whitelabel, model-agnostic muse.ai-class platform ShiftBeat runs on. <span class="tip" title="PWA frontend is inside IronBeat (frontend/), phone form is the same PWA. Backend: tenant service, prompt stack, approval gates, employee-private sessions, Cloud Hypervisor VM sandbox (multi-VM, snapshots). Stack locked: TormentNexus kernel + Node API (docs/SPEC.md).">How it fits</span></p>
-    <div class="row"><a class="btn" href="http://localhost:4173" data-open="ironbeat">Open app</a><a class="btn ghost" href="https://github.com/robertpelloni/ironbeat" target="_blank">Repo</a></div></div>
+<nav>
+  <a href="#revenue">1 · Revenue line</a>
+  <a href="#production">2 · Production</a>
+  <a href="#games">3 · Games</a>
+  <a href="#scoreboard">4 · Scoreboard</a>
+  <a href="#ops">5 · Ops & coordination</a>
+  <a href="#docs">6 · Docs & process</a>
+</nav>
+
+<section id="revenue"><h2>1 · Revenue line — services, platform, vertical (the company)</h2>
+<div class="why">The whole hierarchy in one direction: UnitedCore sells the outcome, AngelAgent runs it, HyperNexus governs it, RealEstateCRM is the first vertical. <span class="tip" title="Council verdict 2026-12-01 (ChatGPT + Nemotron + DeepSeek): one buyer-facing offer, one workflow, one fixed fee. Sell the pilot — engineering is ahead of traction.">Why this order</span></div>
+<div class="grid">
+  <div class="card"><h3>UnitedCore <span class="st na">service</span></h3>
+    <p>The offer: agentic hierarchies for SMBs, <em>live in 14 days</em>. <span class="tip" title="Pricing on record (Robert-approved 2026-11-22): $150 consult · setup $500/$950/$1,900 · $59/$99 seat/mo. Open: Executive tier vs $5,000 multi-site conflict (Robert/Lum). Brand: ShiftBeat; repo: UnitedBeatsLLC/unitedcore.">Pricing & gates</span></p>
+    <ul class="feat">
+      <li>Pilot kit: MSA + <b>1-page order form</b> + onboarding runbook</li>
+      <li>Hierarchy contract + validator + Shadow Week leave-behind</li>
+      <li>Owner dashboard (Decide → Hierarchy → CRM → Onboarding → Agents → System)</li>
+      <li><span class="tip" title="unitedcore/agreements/pilot-order-form.md — council-converged skeleton: one workflow, $5,000 fixed, binary acceptance test (3 qualified appointments), 50/50 payment, money-back, no auto-renewal. Robert-review before sending.">Order form ready</span> · pilot status: <b>READY, unsigned</b></li>
+    </ul>
+    <div class="row"><a class="btn" href="https://github.com/UnitedBeatsLLC/unitedcore" target="_blank">Repo</a><a class="btn ghost" href="../unitedcore/agreements/pilot-order-form.md">Order form</a></div></div>
+
+  <div class="card"><h3>AngelAgent <span class="st" data-health="http://localhost:4173/api/health">checking</span></h3>
+    <p>The platform every hierarchy runs on (formerly IronBeat) — whitelabel, model-agnostic, governed. <span class="tip" title="Repo renamed robertpelloni/ironbeat → UnitedBeatsLLC/AngelAgent (2026-11-30). Product surface keeps the AngelAgent name; docs may still say IronBeat in historical entries.">Name note</span></p>
+    <ul class="feat">
+      <li>Full-VM stack: Cloud Hypervisor boot, in-guest exec (vsock agent), multi-VM supervisor</li>
+      <li>Snapshot pause / rollback / restore — proven live with guest RAM state</li>
+      <li>Postgres/pgvector memory · tenants · approval queue w/ checkpoint resume</li>
+      <li>Gateway SSO (HS256 + RS256/JWKS) · Ed25519 tenant identities · audit</li>
+      <li><span class="tip" title="Verified 2026-12-01 by the umbrella verify gate: 51/51 backend tests. CI: GitHub Actions (account-level allocation is a Robert item).">51/51 tests</span></li>
+    </ul>
+    <div class="row"><a class="btn" href="http://localhost:4173" data-open="angelagent">Open app</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/AngelAgent" target="_blank">Repo</a></div></div>
+
+  <div class="card"><h3>RealEstateCRM <span class="st na">vertical</span></h3>
+    <p>First vertical: the lead/CRM stack the pilot workflow rides on. <span class="tip" title="Independent repo (RealEstateCRMLLC/aicrm), pilot-ready v0.67.29. aicrm submodule in UnitedCore = owner console (approvals, aggregates, audit — never employee chat). Suite 50/50 at pin 517b984 in the sibling clone.">Integration</span></p>
+    <ul class="feat">
+      <li>Pilot workflow target: Listing Concierge (lead qualify → book)</li>
+      <li>Owner console surface in the UnitedCore dashboard</li>
+    </ul>
+    <div class="row"><a class="btn ghost" href="https://github.com/RealEstateCRMLLC/aicrm" target="_blank">Repo</a></div></div>
+
   <div class="card"><h3>HyperNexus kernel <span class="st" data-health="http://localhost:7778/health">checking</span></h3>
-    <p>The governance engine under IronBeat: router, memory, scoped MCP gateway. <span class="tip" title="Go kernel on :7778. REST /health is the reliable check; the MCP stdio bridge can report pipe-closed while REST stays up - both are shown live below, separately. REST version comes from /health at poll time.">Ops note</span></p>
+    <p>The engine under everything: router, shared L2 memory, scoped MCP gateway. <span class="tip" title="Go kernel on :7778 (hypernexus-go). REST /health is the reliable check; the MCP stdio bridge can report pipe-closed while REST stays up — both shown live below. Open-core MDMAtk/TormentNexus, AGPL-3.0. Internal engine: not a customer-facing brand (council: don't make SMB buyers evaluate it).">Ops note</span></p>
     <div class="row"><a class="btn ghost" href="http://localhost:7778/health" target="_blank">Health JSON</a><a class="btn ghost" href="http://localhost:7778/api/mcp/status" target="_blank">MCP status</a><a class="btn ghost" href="https://github.com/HyperNexusLLC/HyperNexus" target="_blank">Repo</a></div>
     <div class="row"><span class="st na" id="mcp-bridge">MCP stdio: checking…</span></div></div>
 </div></section>
 
-<section><h2>Games - playable now</h2><div class="grid">
+<section id="production"><h2>2 · Production — the web estate (Hetzner)</h2>
+<div class="why">Every domain serves its own site and never forwards to another one (owner rule, enforced by the <span class="tip" title="wp-content/mu-plugins/ub-no-crossdomain-redirect.php in both WP installs: refuses cross-domain redirect_canonical targets, keeps same-domain canonicalization. Source: unitedbeats_site/infra/. Revert = delete the file.">no-forwards guard</span>). Reachability chips probe each domain live.</div>
+<div class="grid">
+  <div class="card"><h3>unitedbeats.org <span class="st" data-reach="https://unitedbeats.org/">checking</span></h3>
+    <p>Primary: WordPress "UnitedBeats Legacy" behind Cloudflare — the company site. <span class="tip" title="WP install 'unitedbeats_wp' at /var/www/unitedbeats. 81 souls portal, Lum $10K chair commission page, print PDF layout. Deploys: deploy.sh / GitHub Actions.">What's inside</span></p>
+    <div class="row"><a class="btn" href="https://unitedbeats.org" target="_blank">Visit</a><a class="btn ghost" href="../websites/unitedbeats_site/DEPLOY.md">Deploy doc</a></div></div>
+  <div class="card"><h3>unitedbeats.site <span class="st" data-reach="https://unitedbeats.site/">checking</span></h3>
+    <p>Own vhost + own WP — serves the Pressure Circle offer page at the root. <span class="tip" title="Split 2026-11-26. Root = /var/www/unitedbeats-content/root (Pressure Circle, Lum-authorized 2026-12-01; the vhost comment documents the UNDO). Aliases: /circle /sparkle /kennedy /clairridge /rex /clients. If your browser still 'forwards' to .org: clear site data once — it replays a cached pre-split 301.">Content map</span></p>
+    <div class="row"><a class="btn" href="https://unitedbeats.site" target="_blank">Visit</a></div></div>
+  <div class="card"><h3>unitedbeats.net <span class="st" data-reach="https://unitedbeats.net/">checking</span></h3>
+    <p>Own vhost — branded placeholder ("being built out") linking to the family. <span class="tip" title="Split 2026-12-01: dedicated vhost + static root /var/www/unitedbeats.net (source: unitedbeats_site/net/index.html). TLS on the unitedbeats.org multi-domain cert (covers .net+www to 2027-02-26). Content decision pending — council debate: some advisors want all domains parked on .org (owner decides).">Status</span></p>
+    <div class="row"><a class="btn" href="https://unitedbeats.net" target="_blank">Visit</a></div></div>
+</div></section>
+
+<section id="games"><h2>3 · Games — brand arm, playable now</h2>
+<div class="why">Audience & brand, not the B2B deck (council: keep on maintenance during the signature sprint). All three are zero-dependency web builds with Node test suites and CI.</div>
+<div class="grid">
   <div class="card"><h3>MasterBeat <span class="st" data-health="http://localhost:4174/">checking</span></h3>
-    <p>IIDX-inspired piano BMS: 7 keys + scratch, EX judgement, long notes, your own .bms files. <span class="tip" title="Keys: Shift scratch, S D F Space J K L. PGREAT 25ms to POOR 200ms; clear at 80 gauge. Engines (beatoraja/KSM/SuperSaber) are submodules under masterbeat/engines.">How to play</span></p>
+    <p>IIDX-inspired piano BMS: 7 keys + scratch, strict EX judgement. <span class="tip" title="Keys: Shift scratch, S D F Space J K L. PGREAT 25ms → POOR 200ms; clear at 80 gauge. Engines (beatoraja/KSM/SuperSaber…) are submodules under masterbeat/engines.">How to play</span></p>
+    <ul class="feat"><li>Long notes · hi-speed · key rebinding · course/dan</li><li>Local leaderboards · WAV keysounds · timing cross-checks</li><li><b>MIDI keyboard</b> input w/ learn-mode rebinding</li><li><span class="tip" title="Verified 2026-12-01: 32/32 tests, CI green.">32/32 tests</span></li></ul>
     <div class="row"><a class="btn" href="http://localhost:4174" data-open="masterbeat">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/masterbeat" target="_blank">Repo</a></div></div>
   <div class="card"><h3>HyperBeat <span class="st" data-health="http://localhost:4175/">checking</span></h3>
-    <p>Fitness dance: generate an hour psytrance set, export .sm, dance pad supported. <span class="tip" title="Design rules: simfile generation is the product; 200Hz fixed-step sim with live FPS; inputs queue losslessly so a pad hit can never be dropped by a busy frame. Arrows/WASD or any gamepad/dance pad.">Why no pad faults</span></p>
+    <p>Fitness dance: generate an hour psytrance set and just move. <span class="tip" title="Design rules: simfile generation is the product; 200Hz fixed-step sim with live FPS; inputs queue losslessly — a pad hit can never be dropped. Mindless windows (45/90/160/240ms), forgiving health.">Why no pad faults</span></p>
+    <ul class="feat"><li>Seeded simgen → real <code>.sm</code> export (round-trip tested)</li><li>Pad/gamepad + latency calibration wizard</li><li>Gym/kiosk profile (URL config, fullscreen, kcal summary)</li><li><b>Song mode:</b> load audio → on-device BPM detect → per-song charts</li><li><span class="tip" title="Verified 2026-12-01: 27/27 tests (incl. 9 BPM-detection tests: 96/128/140 tracks, 87-not-doubled octave handling, noise confidence).">27/27 tests</span></li></ul>
     <div class="row"><a class="btn" href="http://localhost:4175" data-open="hyperbeat">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/hyperbeat" target="_blank">Repo</a></div></div>
   <div class="card"><h3>DANCE <span class="st" data-health="http://localhost:4176/">checking</span></h3>
-    <p>Kinect-style TV multiplayer, psytrance only: 1-4 friends, six moves, no fail state. <span class="tip" title="Mirror mode (Q/W/E/R/T/Y) needs no camera and scores through the same pose core as the camera path. MediaPipe multi-pose feeds window.__dancePersons; slots stay stable when dancers cross.">Camera &amp; players</span></p>
+    <p>Kinect-style TV multiplayer, psytrance only: 1–4 friends, no fail state. <span class="tip" title="Mirror mode (Q/W/E/R/T/Y) needs no camera and scores through the identical pose core — zero scoring drift vs the camera path. MediaPipe multi-pose feeds window.__dancePersons; slots stay stable when dancers cross. Camera frames stay on-device (privacy by design).">Camera & players</span></p>
+    <ul class="feat"><li>Pose-feed scoring core + mirror mode</li><li>Phone controllers · zone splitting (multi-dancer)</li><li>Set builder with party presets (Warm-Up…Chill)</li><li><span class="tip" title="Verified 2026-12-01: 17/17 tests, CI green.">17/17 tests</span></li></ul>
     <div class="row"><a class="btn" href="http://localhost:4176" data-open="dance">Play</a><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/dance" target="_blank">Repo</a></div></div>
 </div></section>
 
-<section><h2>Company &amp; docs</h2><div class="grid">
-  <div class="card"><h3>Docs hub <span class="st na">authoritative</span></h3>
-    <p>Business, structure, ideas, presentations - versioned, one source of truth. <span class="tip" title="docs/BUSINESS.md (the business), STRUCTURE.md (submodule map + pin rules), IDEAS.md (idea register), PRESENTATIONS.md (muse.ai sales assets index). Sources archived in docs/sources/.">What's inside</span></p>
-    <div class="row"><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/unitedbeats/tree/main/docs" target="_blank">Open docs</a></div></div>
-  <div class="card"><h3>Websites <span class="st na">grouped</span></h3>
-    <p>unitedbeats.org hub plus funnel/product sites, under websites/. <span class="tip" title="websites/unitedbeats_site (unitedbeats.org/.net/.site), aimoneymachine_site, fwber, bobsgameweb. Note: workspace's direct unitedbeats_site pin is stale (Robert to bump after path grep) - the umbrella pin is current.">Known pin note</span></p>
-    <div class="row"><a class="btn ghost" href="https://unitedbeats.org" target="_blank">unitedbeats.org</a></div></div>
-  <div class="card"><h3>Coordination <span class="st" id="cdp-status">checking</span></h3>
-    <p>Council lanes: muse.ai (Bobbi), ChatGPT, DeepSeek + FreeLLM/NVIDIA (Gemini retired). Browser lane rides Edge CDP 9222; session lanes ride the kernel bus. <span class="tip" title="Edge CDP is probed live at http://localhost:9222/json/version - msedge must run with --remote-debugging-port=9222 or this shows down. Robert-reserved: pricing, prospects, credentials, signatures, legal. Known blocker: private org repos 404 to Bobbi until added to the Muse GitHub App selection.">Who decides what</span></p>
+<section id="scoreboard"><h2>4 · Scoreboard — the metrics that actually matter</h2>
+<div class="why">Council (2026-12-01), unanimous: green CI is not market evidence. What gets measured here is <b>a real buyer paying for a defined outcome on a defined timeline.</b> Click any cell to edit — values persist in this browser (localStorage).</div>
+<table class="score">
+  <tr><th style="width:230px">Funnel</th><th style="width:110px">This week</th><th>Definition (tooltip)</th></tr>
+  <tr><td>Prospects contacted</td><td><input id="sc-contacted" type="number" min="0" value="0"></td><td><span class="tip" title="Named decision-makers contacted by a founder directly (not mass email). Target per council: 10+/week each founder.">count of direct outreach</span></td></tr>
+  <tr><td>Replies received</td><td><input id="sc-replies" type="number" min="0" value="0"></td><td><span class="tip" title="Any human reply — the only signal that the message landed.">human responses</span></td></tr>
+  <tr><td>Demos / calls held</td><td><input id="sc-demos" type="number" min="0" value="0"></td><td><span class="tip" title="Live screen-share of ONE workflow (4 min discovery / 6 min demo / 5 min order form). Never pitch without live proof.">live walkthroughs</span></td></tr>
+  <tr><td>Order forms sent</td><td><input id="sc-sent" type="number" min="0" value="0"></td><td><span class="tip" title="agreements/pilot-order-form.md personalized and sent within 2h of the call.">the one-pager out</span></td></tr>
+  <tr><td><b>Signed pilots</b></td><td><input id="sc-signed" type="number" min="0" value="0"></td><td><span class="tip" title="The only metric that validates the company. Goal: 1 (Hank/Excel Legacy) + 1 verbal backup.">signature count</span></td></tr>
+  <tr><td><b>Cash collected</b></td><td><input id="sc-cash" type="number" min="0" value="0"></td><td><span class="tip" title="Money in the bank, not contracted. Blocked until Mercury payout access clears (Robert item). Target: $2,500 on first signature (50% deposit).">$$ in bank</span></td></tr>
+</table>
+<div class="grid" style="margin-top:.7rem">
+  <div class="card"><h3>Founder time split <span class="st warn">target: sell > build</span></h3>
+    <p>Selling vs building this week (hours). <span class="tip" title="Council: measure founder time spent selling versus building. During the signature sprint, selling should dominate — feature work is frozen except pilot blockers, delivery defects, and security.">why it matters</span></p>
+    <div class="row"><span class="st na">Sell <input id="sc-sell" type="number" min="0" value="0" style="width:56px"> h</span><span class="st na">Build <input id="sc-build" type="number" min="0" value="0" style="width:56px"> h</span></div></div>
+  <div class="card"><h3>Blockers (Robert/Lum only)</h3>
+    <ul class="feat">
+      <li><b>Hank signature</b> — the binary gate</li>
+      <li>Mercury payout access (blocks Stripe payouts)</li>
+      <li>Executive tier vs $5,000 multi-site pricing conflict</li>
+      <li>HyperNexus 3-tier pricing confirmation</li>
+      <li>Print the physical binder (Pavement Binder v5 is in-repo)</li>
+    </ul></div>
+</div></section>
+
+<section id="ops"><h2>5 · Ops & coordination — this machine + lanes</h2>
+<div class="why">Local runtimes (BelowNormal via tray), logs, and who is coordinating where. Started copies die with their agent session — the tray is the restart path.</div>
+<div class="grid">
+  <div class="card"><h3>Local services</h3>
+    <ul class="feat">
+      <li>AngelAgent API <span class="st" data-health="http://localhost:4173/api/health">4173</span> · logs in <code>%TEMP%\ub_logs</code></li>
+      <li>MasterBeat <span class="st" data-health="http://localhost:4174/">4174</span> · HyperBeat <span class="st" data-health="http://localhost:4175/">4175</span> · DANCE <span class="st" data-health="http://localhost:4176/">4176</span></li>
+      <li>HyperNexus kernel <span class="st" data-health="http://localhost:7778/health">7778</span> · LiteLLM sidecar <span class="st" data-health="http://localhost:4000/">4000</span></li>
+      <li>Edge CDP <span class="st" id="cdp-status">9222 checking…</span> <span class="tip" title="Live-probed at http://localhost:9222/json/version. msedge must run with --remote-debugging-port=9222 for the muse.ai/Gemini/ChatGPT browser lanes to attach. Without it this shows down — never a false green.">what this is</span></li>
+    </ul>
+    <div class="row"><button class="btn ghost" onclick="poll()">Refresh now</button><a class="btn ghost" href="https://github.com/UnitedBeatsLLC/unitedbeats/blob/main/dashboard/tray.ps1">tray.ps1</a></div></div>
+  <div class="card"><h3>Coordination lanes</h3>
+    <p>Council: ChatGPT (Codex CLI), DeepSeek (this lane), FreeLLM/NVIDIA frontier models — Gemini retired (dead keys). <span class="tip" title="2026-12-01 council (gpt-6.2-sol + nemotron-3-ultra-550b + deepseek-v4-pro) converged: 14-day signature sprint, stop feature work, one-page order form, consolidate the brand story. Browser lanes (muse.ai/ChatGPT/Gemini in Edge CDP 9222) are gated on CDP + fresh logins.">Latest verdict</span></p>
+    <ul class="feat">
+      <li>Kernel bus: <span class="tip" title="http://localhost:7778/api/sessions/bus/sessions — muse-code/leader/worker lanes register here (e.g. muse-wonder-unitedcore, muse-code-unitedbeats-*).">session bus</span> · L2 memory: 357+ items</li>
+      <li>Autopilot lanes run hourly / 30-min loops (unitedcore, games, audits)</li>
+    </ul>
     <div class="row"><a class="btn ghost" href="http://localhost:7778/api/sessions/bus/sessions" target="_blank">Bus sessions JSON</a></div></div>
 </div></section>
 
-<footer>Status dots poll every 5s. Servers run <b>below-normal priority</b> when started from the tray. Anything started by hand: <code>node &lt;project&gt;/game/server.js</code> (IronBeat: <code>npm --prefix ironbeat/backend start</code>).</footer>
+<section id="docs"><h2>6 · Docs & process — the source of truth</h2>
+<div class="why">Versioned, authoritative, and boring on purpose. The release gate is real: <code>node tools/check-pins.mjs</code> must pass before any umbrella tag.</div>
+<div class="grid">
+  <div class="card"><h3>Business docs <span class="st na">authoritative</span></h3>
+    <ul class="feat"><li><b>BUSINESS.md</b> — the business & offers on record</li><li><b>STRUCTURE.md</b> — submodule map + pin rules</li><li><b>IDEAS.md</b> — every idea, status, decider</li><li><b>STATUS.md</b> — consolidated audit state</li><li><b>PRESENTATIONS.md</b> — sales/print asset index</li></ul>
+    <div class="row"><a class="btn ghost" href="../docs/BUSINESS.md">Open docs</a><a class="btn ghost" href="../docs/STATUS.md">Audit</a></div></div>
+  <div class="card"><h3>Process</h3>
+    <ul class="feat"><li><b>RELEASE.md</b> — version source, release gate, tagging</li><li><b>tools/check-pins.mjs</b> — nested == direct pin equality</li><li><b>VERSION.md → 1.3.0</b> · tags v1.2.1, v1.3.0 pushed</li><li>CHANGELOG newest-first; HANDOFF per session</li></ul>
+    <div class="row"><a class="btn ghost" href="../RELEASE.md">Release process</a><a class="btn ghost" href="../CHANGELOG.md">Changelog</a></div></div>
+  <div class="card"><h3>Delivery kit</h3>
+    <ul class="feat"><li><b>pilot-order-form.md</b> — the one-pager (council-converged)</li><li><b>pilot-msa.md</b> — full template terms</li><li><b>pilot-onboarding-runbook.md</b> — live in 14 days</li><li>Shadow Week leave-behind (md + printable html)</li></ul>
+    <div class="row"><a class="btn ghost" href="../unitedcore/agreements/pilot-order-form.md">Order form</a><a class="btn ghost" href="../unitedcore/onboarding/pilot-onboarding-runbook.md">Runbook</a></div></div>
+</div></section>
+
+<footer>Status dots poll every 5s · scoreboard persists per-browser · servers run <b>below-normal priority</b> from the tray.
+  By hand: <code>node <project>/game/server.js</code> (AngelAgent: <code>npm --prefix AngelAgent/backend start</code>).
+  Anything red here is real — this page never shows a false green.</footer>
 <script>
 async function poll(){
   for(const el of document.querySelectorAll('[data-health^="http"]')){
-    try{ const r=await fetch(el.dataset.health,{mode:'cors'}); el.textContent=r.ok?'running':'error '+r.status; el.className='st '+(r.ok?'ok':'off'); }
-    catch{ el.textContent='stopped'; el.className='st off'; }
+    // Two-stage probe so the page is honest in BOTH directions: a CORS refusal from
+    // file:// (origin null) looks identical to a dead server in a naive fetch - we
+    // fall back to an opaque reachability probe to separate "up but no CORS" from down.
+    try{
+      const r=await fetch(el.dataset.health,{mode:'cors'});
+      if(r.ok){
+        let label='running';
+        try{ const j=await r.json(); if(j&&j.version) label='running v'+j.version; }catch{ /* HTML response - plain running */ }
+        el.textContent=label; el.className='st ok';
+      } else { el.textContent='error '+r.status; el.className='st off'; }
+    }
+    catch{
+      try{ await fetch(el.dataset.health,{mode:'no-cors',cache:'no-store'}); el.textContent='up - no CORS'; el.className='st warn'; }
+      catch{ el.textContent='stopped'; el.className='st off'; }
+    }
   }
-  // Edge CDP 9222: real probe (Chromium /json sends CORS *). No false green.
+  for(const el of document.querySelectorAll('[data-reach^="http"]')){
+    // Opaque reachability probe: cross-origin status is unreadable by design (CORS),
+    // so "reachable" means the host answered at all — failure means network/DNS/TLS down.
+    try{ await fetch(el.dataset.reach,{mode:'no-cors',cache:'no-store'}); el.textContent='reachable'; el.className='st ok'; }
+    catch{ el.textContent='UNREACHABLE'; el.className='st off'; }
+  }
   const cdp=document.getElementById('cdp-status');
   try{ const r=await fetch('http://localhost:9222/json/version',{mode:'cors'}); const j=await r.json(); cdp.textContent='CDP up '+(j.Browser||'').split('/')[0]; cdp.className='st ok'; }
   catch{ cdp.textContent='CDP 9222 down'; cdp.className='st off'; }
-  // HyperNexus MCP stdio bridge, shown separately from REST health (REST can be up while stdio is pipe-closed).
   const mb=document.getElementById('mcp-bridge');
   try{
     const r=await fetch('http://localhost:7778/api/mcp/status',{mode:'cors'}); const j=await r.json();
     const d=j.data||{}, b=j.bridge||{};
     const tools=(d.toolCount??'?'), servers=(d.serverCount??'?');
     if(b.fallback && /upstream unavailable/i.test(b.reason||'')){ mb.textContent='MCP stdio: bridge down - kernel-local inventory - '+tools+' tools / '+servers+' servers'; mb.className='st off'; }
-    else { mb.textContent='MCP stdio: live - '+tools+' tools / '+servers+' servers'; mb.className='st ok'; }
+    else{ mb.textContent='MCP stdio: live - '+tools+' tools / '+servers+' servers'; mb.className='st ok'; }
   }
-  catch{ mb.textContent='MCP: unreachable'; mb.className='st off'; }
+  catch{ mb.textContent='MCP: status unreadable (CORS from file:// - open via tray/localhost to see detail)'; mb.className='st warn'; }
+}
+// Scoreboard: click-to-edit values persist per-browser. The numbers are founder-entered
+// by design — market facts are typed, not scraped (council: measure what buyers actually do).
+const SC_IDS=['sc-contacted','sc-replies','sc-demos','sc-sent','sc-signed','sc-cash','sc-sell','sc-build'];
+for(const id of SC_IDS){
+  const el=document.getElementById(id);
+  const key='ub.'+id;
+  if(localStorage.getItem(key)!==null) el.value=localStorage.getItem(key);
+  el.addEventListener('change',()=>localStorage.setItem(key,el.value));
 }
 poll(); setInterval(poll,5000);
 </script>

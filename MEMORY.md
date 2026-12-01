@@ -1,0 +1,39 @@
+# United Beats — MEMORY.md (architectural observations & design preferences)
+
+Living notes for every lane and successor model. Newest last. Facts only — decisions live in HANDOFF/CHANGELOG, the business in `docs/BUSINESS.md`.
+
+## Repo & structure
+
+- The umbrella is a **docs hub + consistent pin set**. A release = coherent docs + equal submodule pins, verified by `tools/check-pins.mjs` and `tools/verify-all.mjs`.
+- **One authoritative pin per repo per parent** (nested == direct). Edit at the source, bump upward (child → parent → umbrella → workspace), one commit per parent. Published-only pins: never record an unpublished commit.
+- **Rename history (same pattern each time):** `shiftbeat` → `UnitedCore` (brand ShiftBeat kept), `robertpelloni/ironbeat` → `UnitedBeatsLLC/AngelAgent` (2026-11-30). Renames are `chore!` commits sweeping paths/URLs/docs, keeping brand-vs-repo-name explicit in STRUCTURE.md.
+- Heavy submodules (HyperNexus, fwber, engines/*) are gitlinks — init on demand. Full clones are slow and unnecessary for docs/pin work.
+- Submodule checkouts get **detached** after pin bumps — `git checkout <sha>` in a submodule and then committing lands on a detached HEAD; always `git checkout main && git merge --ff-only <sha>` before pushing a submodule change (cost one silent no-op push on 2026-12-01).
+
+## Platform (AngelAgent)
+
+- Backend-only repo: web/PWA/apps/aicrm are API clients. Stack: TormentNexus/HyperNexus Go kernel (`:7778`) + Node tenant API + LiteLLM sidecar (`:4000`) + full VM per user (Cloud Hypervisor; WSL2 KVM group required for guest boot).
+- Version source is `VERSION.md` → `/api/health` (the dashboard reads the live version from it).
+- Tests are the truth: the backend gate is `npm run verify` (`tools/verify.mjs backend`). Sibling lanes advance it fast (v0.26 → v0.30.1 in one day) — do not restructure their repo; re-equalize pins and verify.
+- MCP stdio bridge can report pipe-closed while kernel REST is healthy — REST is the reliable check; the dashboard shows both separately.
+
+## Domains / production (Hetzner)
+
+- Three serving domains, **never forwards** (owner rule): `.org` WP primary (Cloudflare), `.site` own WP + Pressure Circle root, `.net` own placeholder (2026-12-01). Guard: `ub-no-crossdomain-redirect.php` mu-plugin in both WP installs (blocks only cross-domain `redirect_canonical`, keeps www↔apex).
+- Browser-cached 301s from the pre-split era still send users to `.org` — remedy is a one-time "clear site data", not more server config.
+- nginx pattern for a domain split: backup the shared vhost (`*.bak-<date>-<reason>`), strip the domain from both `server_name` lines and Certbot `if ($host=…)` blocks, add a dedicated vhost. The `unitedbeats.org` cert is multi-domain (covers `.net`+`.site` + www).
+- Deploy discipline: **back up before modifying** live config/content (standing owner rule); `nginx -t` before reload.
+
+## Coordination & automation
+
+- Multi-lane world: muse-code autopilot lanes (hourly + 30-min loops), leader/worker lanes on the kernel bus (`:7778/api/sessions/bus/*`). **Concurrent-edit hazard is real** — before committing, inspect `git status` for other lanes' staged work and use **path-limited commits** (`git commit -- <paths>`) to never sweep their changes.
+- Cross-model council (owner wants consensus on big decisions): ChatGPT (Codex CLI `codex exec`), DeepSeek (this harness family), FreeLLM/NVIDIA NIM frontier models. **Gemini is retired on this machine** (invalid key + revoked OAuth); Gemma via NIM is the closest Google-family voice but can 404. Codex output arrives after hook noise — extract from the bare `codex` marker.
+- CDP 9222 (muse.ai/Gemini/ChatGPT browser lanes) requires msedge relaunched with `--remote-debugging-port=9222` **and** fresh site logins — both owner-side. Kernel bus + CLI are the coordination channels that actually work.
+- Never false-green: probes must distinguish "down" from "up but CORS-blocked" (two-stage fetch: cors, then opaque `no-cors`). Applies to every status UI.
+
+## Business doctrine (council-consensus, 2026-12-01)
+
+- Technical readiness ≠ customer demand. The one metric: **a signed pilot and cash collected.**
+- Sell ONE narrow workflow at ONE fixed price with a binary acceptance test and a money-back line (`unitedcore/agreements/pilot-order-form.md`).
+- Feature work is frozen during the signature sprint except pilot blockers, delivery defects, and security. Games = brand arm on maintenance.
+- Robert-reserved: pricing, prospects/outreach execution, spending, credentials, signatures, legal, launch authorization. Agents prepare; Robert decides and sends.
