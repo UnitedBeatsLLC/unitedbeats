@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Init only the submodules the check reads (depth 1)
         env:
           UB_TOKEN: ${{ secrets.UB_SUBMODULE_TOKEN }}
