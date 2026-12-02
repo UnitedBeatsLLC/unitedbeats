@@ -40,3 +40,16 @@ Guardrail for every offer: sell the outcome and the platform, never a third-part
 ## Open decisions — Robert only
 
 First-pilot signature; Robert's $1 test charge (settlement timing proof; Mercury rail itself live since Nov 29 — pricing was confirmed Nov 22–25, Lum's tiers hold final say by Robert's delegation); launch-order/authorization flags; disposition of the duplicate direct submodule pins in `workspace` (see `HANDOFF.md`). All are logged, none are agent-decidable.
+
+## Product accountability cards (adopted 2026-12-02, consensus decision #6)
+
+Rule (ChatGPT leg, adopted): every component states **customer · buyer · problem · price · measurable objective**. A component that cannot fill all five does not receive significant development resources this month.
+
+| Component | Customer | Buyer | Problem it solves | Price | Measurable objective (December) |
+|---|---|---|---|---|---|
+| ShiftBeat (service) | 10–100-person SMB (first: a brokerage) | Owner / managing broker | Key-person operations overload; leads and follow-ups fall through | Canon: $150 consult; $500/$950/$1,900 setup; $59/$99 seat/mo; Founding Pilot $500+$500/mo | 1 signed pilot + first collected dollar |
+| AngelAgent (platform) | The client's team (via ShiftBeat) | Same buyer, indirectly | Need a governed, model-agnostic agent hierarchy under their brand | Included in ShiftBeat; standalone pricing = Robert-gated | Dec 4 demo runs on the real system (no masked faults); tenant-zero dry run passes end-to-end |
+| HyperNexus (engine) | Internal (ShiftBeat delivery) | — (open-core, not sold directly this month) | Cross-device routing + shared memory + scoped MCP gateway | Robert-confirm: $1,500 setup + $500/mo managed tier (flagship, unconfirmed) | Serves AngelAgent's needs only; no independent feature work |
+| RealEstateCRM (vertical) | Brokers / agents (live: Excel Legacy Realty Group) | Broker-owner | Lead flow, campaigns, contracts, compliance (8 sectors / 16 langs) | $500 setup + $500/mo pilot (owner-approved Nov 16, unsigned) | Serve as the live brokerage demo asset; dry run 29/29 stays green |
+| unitedbeats_site (web) | Prospects entering the funnel | — | Credibility + one clear door offer | — | Conversion-critical fixes only; no redesign |
+| Media/games arm (MasterBeat/HyperBeat/DANCE) | Players (audience, not B2B) | — | Brand/audience feed | — | Keep-green only (32/27/17); zero feature work |
