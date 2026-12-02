@@ -9,7 +9,7 @@ Long-term structural plans for the umbrella. Granular work lives in `TODO.md`; t
 - [ ] **Dan Kennedy demo readiness (Fri Dec 4)** — the nearest real prospect event; demo kit polished and rehearsed
 - [ ] **Lum's brokerage names** — the replacement pipeline; the real gate (zero names = zero prospects)
 - [ ] Owner queue as ONE doc: demo readiness + Lum's names + T1 keys + ContentPlanner login decision + pricing-as-confirmation of Lum's Nov 24 tiers
-- [ ] Mercury payout access cleared; Stripe destination verified (cash can actually land)
+- [x] Mercury rail live (Stripe→Mercury linked Nov 29, automatic payouts); remaining: Robert's $1 test charge to prove settlement timing end-to-end
 - [ ] Founder cadence: outbound blocks daily; scoreboard (`dashboard/index.html` §4) updated weekly
 
 ## Next — Pilot delivery, repeatable (Dec → Jan)

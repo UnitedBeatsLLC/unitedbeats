@@ -26,7 +26,7 @@ Each level is a git submodule of the level above, and each is *also* a direct su
 
 | Offer | What the buyer gets | Pricing status |
 |---|---|---|
-| ShiftBeat | A live agentic hierarchy for their SMB in 14 days, run on AngelAgent under their brand | **Robert-approved 2026-11-22:** $150 consult; $500/$950/$1,900 setup; $59/$99 seat/mo. Executive tier + one $5,000-figure conflict = Robert/Lum open |
+| ShiftBeat | A live agentic hierarchy for their SMB in 14 days, run on AngelAgent under their brand | **Robert-approved 2026-11-22:** $150 consult; $500/$950/$1,900 setup; $59/$99 seat/mo. Executive tier + one $5,000-figure form = **UNAPPROVED, off the ready list** pending a fresh Robert ruling (coordinator fact-check 2026-12-02: no $5k/money-back term exists in any Robert decision; canon stays $150 consult, $500/$950/$1,900 setups, $59/$99 seat/mo, Founding Pilot $500+$500/mo) |
 | HyperNexus Managed Operations Hub | Phone→PC→scoped-contractor command, turnkey rollout for 10–100-person firms | Robert-confirm: $1,500 setup + $500/mo (flagship tier; two higher/lower tiers in source plan) |
 | HyperNexus self-serve | Router + memory + multi-harness plugins for dev teams | Robert-confirm: $1.99 mo-1 then $5/seat/mo — hypernexus.site |
 | AngelAgent | The platform itself, whitelabeled per tenant | No separate price — it is what ShiftBeat runs on |
@@ -39,4 +39,4 @@ Guardrail for every offer: sell the outcome and the platform, never a third-part
 
 ## Open decisions — Robert only
 
-Pricing confirmation before any external use; Executive-tier conflict; Mercury payout access (blocks Stripe payouts); first-pilot signature; launch-order/authorization flags; disposition of the duplicate direct submodule pins in `workspace` (see `HANDOFF.md`). All are logged, none are agent-decidable.
+First-pilot signature; Robert's $1 test charge (settlement timing proof; Mercury rail itself live since Nov 29 — pricing was confirmed Nov 22–25, Lum's tiers hold final say by Robert's delegation); launch-order/authorization flags; disposition of the duplicate direct submodule pins in `workspace` (see `HANDOFF.md`). All are logged, none are agent-decidable.

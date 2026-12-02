@@ -7,7 +7,7 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 - [ ] Robert: **Dan Kennedy demo readiness for Fri Dec 4** — demo kit rehearsed; nearest real prospect event
 - [ ] Lum: **brokerage names** — the replacement pipeline (zero names = zero prospects)
 - [ ] Robert/Lum: pricing = confirm Lum's Nov 24 tiers against the docs (not a fresh ruling) → price book in `unitedcore/docs/`
-- [ ] Lum: Mercury payout access escalation (blocks all card settlement)
+- [ ] Robert: **$1 test charge on a funded card** (the only open rail item — Stripe→Mercury payout link completed Nov 29, payouts work automatically; per coordinator fact-check 2026-12-02)
 - [ ] Owner queue as ONE doc (demo readiness + names + T1 keys + ContentPlanner decision + pricing confirmation)
 
 ## P1 — pilot delivery readiness (code-shaped, unblocked)

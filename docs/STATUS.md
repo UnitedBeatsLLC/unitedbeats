@@ -24,7 +24,7 @@ AngelAgent :4173, MasterBeat :4174, HyperBeat :4175, DANCE :4176 — all HTTP 20
 
 ## What's actually left (consolidated)
 
-**Robert-only:** Executive-tier vs $5,000 pricing conflict (Lum final say) · first-client signature (Hank) · Mercury payout access · HyperNexus 3-tier pricing confirmation · `UB_SUBMODULE_TOKEN` secret for pins CI · AngelAgent personal-repo Actions allocation · Muse GitHub App access for Bobbi's lane · sandbox isolation tech (AngelAgent, by-design disabled) · print the binder (physical) · WSL kvm group for the guest-boot test.
+**Robert-only:** Robert's $1 test charge (settlement timing proof; rail itself live since Nov 29) · first-client signature (nearest gate: Dan Kennedy demo Fri Dec 4; Hank source is dead — do not cite as a live gate) · HyperNexus 3-tier pricing confirmation · `UB_SUBMODULE_TOKEN` secret for pins CI · AngelAgent personal-repo Actions allocation · Muse GitHub App access for Bobbi's lane · sandbox isolation tech (AngelAgent, by-design disabled) · print the binder (physical) · WSL kvm group for the guest-boot test.
 
 **Code-shaped, unblocked:** beatoraja binary timing diff (Java toolchain session) · saber/knob modes (MasterBeat P4, Robert sequencing) · tenant-isolation proof pack + Hetzner tenant provisioning (pilot-delivery readiness) · `.net` content decision. *(Done since the last audit: HyperBeat audio-BPM generation v0.7.0, UnitedCore printable leave-behind, one-page pilot order form.)*
 
