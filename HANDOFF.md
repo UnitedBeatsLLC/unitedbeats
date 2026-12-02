@@ -1,5 +1,14 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-02 (v1.3.1) — Tenant-isolation proof pack + accountability cards (pi lane, mimo-v2.6-pro per owner)
+
+- **Proof pack landed** (CONSENSUS_2026-12-02 build (b)): boundary matrix + 8 adversarial negative tests against the REAL AngelAgent server — auth wall, unknown-tenant rejection, notifyEmployees governance gate, per-tenant rule/workspace/meter/export separation all hold. 3 gap markers (GAP-1 caller-asserted tenant attribution, GAP-2 demo fallback, GAP-5 manifest 500) turn green one fix at a time. AngelAgent 70/70, full gate ALL GREEN.
+- **GAP-5 is a real bug**: /api/workspace/manifest 500s on unknown tenants (missing null-guard siblings have). FIX WITHHELD: server.js carries another lane's uncommitted work (confused-deputy region) — the guard must ride that lane's commit. Exact fix in the matrix.
+- **Pin chain fully bumped**: AngelAgent c33ec8d → unitedcore 84a7d6a → workspace 910bdf9f2 + umbrella 9932f78 (check-pins green both pairs).
+- **muse dispatcher rebuilt** (tools/muse-cdp.mjs): old muse-call.mjs was uncommitted tooling, swept in the workspace extension rename (hypernexus-cdp-muse → hypernexus-muse); product also moved freebuff.com/chat → muse.ai/thread. New tool: tabs/read/post/call via CDP 9222 + Zustand store + composer DOM. Council brief posted to thread 46f358df (owner-requested round despite the post-Dan-Kennedy consensus moratorium — Robert's turn instruction overrides; ONE round only).
+- **In-flight work NOT touched**: workspace/AngelAgent (deploy/tenant-zero.mjs, deploy/interop-proof.mjs, backend edits) and workspace/unitedcore (dashboard edits) belong to the other lane; the label-scrub edits in the umbrella's submodule checkouts were dropped (backed up to %TEMP%/submodule-scrub-backup) as superseded by the owner's corrected model-naming rule.
+- **Next for whoever resumes**: (1) fold council replies from thread 46f358df; (2) GAP-5 guard + GAP-2 explicit-tenant + GAP-1 per-tenant credentials are the isolation fix queue; (3) masked demo faults before Dec 4: MCP stdio pipe-closed message + CORS (kernel-side); (4) demo reliability per consensus build (a).
+
 ## 2026-12-01 (identity scrub) — Model names removed from all identities/configs (owner directive)
 
 Inference is ephemeral (cheap-route), so model labels are unreliable and wrong: scrubbed from pi config (settings.json model list — backup at %TEMP%/settings.json.bak-deepseek-scrub; models-store.json provider/model entries pruned, backup likewise), all HANDOFF/coordination/dashboard identities, and council attributions. Identity going forward: `[pi in unitedbeats on laptop]`. Only tolerated model-ish string: `compat.thinkingFormat` wire-format enums (protocol names, not providers). Label scrub also applied in-tree for unitedcore/AngelAgent/hyperbeat doc files — rides their next pin bump. No subagents used or permitted going forward.
