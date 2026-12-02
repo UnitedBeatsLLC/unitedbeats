@@ -12,7 +12,7 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 
 ## P1 — pilot delivery readiness (code-shaped, unblocked)
 
-- [ ] **Tenant-zero dry run** of the pilot workflow against prod — timed, written breakage list (consensus #1: first-yes-survivable work)
+- [ ] **Tenant-zero dry run** of the pilot workflow against prod — timed, written breakage list (consensus #1: first-yes-survivable work). *Demo-surface probe done 2026-12-02 (unitedbeats.net): root 200 (1.18s cold), `/api/health` 200 (v0.35.0 — deployed is ahead of the v0.34.0 checkout), `/api/auth/status` = gateway-token required; `/login` `/health` `/app` `/console` `/dashboard` all 404 — there is no web entry a demo guest can find (the console is the from-disk `dashboard/index.html`). Breakage list items: (a) no discoverable login/demo entry → the demo-magic-link item below is the fix; (b) root 1.18s cold start — pre-warm before the demo; (c) CORS echo in `server.js:61` reviewed — looks correct (origin echo + Vary), the "masked CORS fault" needs a failing repro before it is called fixed.*
 - [ ] Tenant-isolation proof pack (Postgres RLS + separate pgvector collections + audit export demo)
 - [ ] Hetzner customer-tenant provisioning script (one repeatable path; dev VM stack is WSL2-side)
 - [ ] Demo "magic link" (read-only live workflow walkthrough for closing calls) — small and disposable, not a product surface
