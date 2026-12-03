@@ -44,6 +44,10 @@ business → the moment being handled → the number that improves.**
 - **⚠ GOTCHA (costs 2 minutes if unknown): the app lives under `/aicrm/`** (basePath behind nginx). A demo URL without the prefix 404s — the demo machine bookmark must be the full path.
 - NL orchestration + MCP tools (`list_contacts`, `update_lead_stage`, `create_task`, `summarize_brokerage`…) are the substance behind the "it just did that by itself" moment.
 
+## Verified in PRODUCTION mode (2026-12-03)
+
+The whole demo flow now runs on the production build (not `next dev`): beat-3 NL commands execute in **24–69ms** (vs 3.6s dev). Bug chain found + fixed by rehearsing prod end-to-end: stale-prisma executors (tenant scoping + removed `isLead` field), a **MOCK_TENANT_ID split universe** (UI and NL engine disagreed on the same data — now both session-scoped and verified agreeing: 15 = 15), and an orphaned stale server serving old builds (lesson: kill by PORT, not by npm pid). Reseeded: 15 contacts, 22 pending tasks, 5 properties.
+
 ## ⚠ Verify before Friday (the checklist)
 
 - [x] **Masked faults RESOLVED with evidence (2026-12-02)**: CORS — disproven, 3/3 probes pass on the deployed surface (tools/cors-probe.mjs). MCP stdio pipe-closed — manual repro passes on the rebuilt kernel exe (2026-12-03 01:28 build, initialize handled, exit 0); the demo path never touches stdio anyway (aicrm MCP is HTTP POST /api/mcp). Recovery if any console hiccups: fall back to slides, never debug live.

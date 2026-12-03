@@ -30,12 +30,14 @@ leaks and show you the numbers. It pays for itself in one saved deal.
 ---
 
 ### How this goes (if you say yes today)
+
 1. **Setup week** — we configure to your market, your voice, your rules. (5 business days)
 2. **Acceptance test** — we agree on what "working" means, in writing, before anything goes live.
 3. **Go live** — your AI workforce starts handling real leads. You watch the dashboard.
 4. **Every month after** — you keep the accounts, the data, and the exit. No hostages.
 
 ### What we don't do
+
 Lock-ins · auto-renewals · surprise fees · replacing your agents (we multiply them).
 
 ---
