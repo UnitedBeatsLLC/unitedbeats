@@ -1,0 +1,66 @@
+# Demo Story — Dan Kennedy session, Fri Dec 4
+
+*Prepared for the Thu Dec 3 walkthrough with Robert (the "tutoring session"). This doc is
+the rehearsal artifact: we walk these beats live, kill what's weak, and Friday becomes
+muscle memory. Consensus rule: **show a customer problem solved, not an architectural
+tour.** Truth discipline: anything marked ⚠ is unverified and must be confirmed before Friday.*
+
+## The one-sentence story
+>
+> "A broker loses deals because nobody follows up fast enough — and we show the follow-up
+> happening, booked, and on the owner's dashboard, live, while we watch."
+
+## Audience read (Dan Kennedy room)
+
+Principals who buy **outcomes**, not platforms. They are allergic to "AI" as a buzzword and
+allergic to demos that show menus. What lands: **one painful, expensive moment in their
+business → the moment being handled → the number that improves.**
+
+## The 7 beats (target: 10 minutes, live)
+
+| # | Beat | What they see | What it proves |
+|---|---|---|---|
+| 1 | **The pain** (60s, talk only) | "Your best lead calls at 7pm. Nobody answers until Tuesday. That lead is gone." | We understand their world |
+| 2 | **The moment** (live) | A lead comes in (real form/real data — the brokerage demo asset in RealEstateCRM) | This is real software, not slides |
+| 3 | **The follow-up** (live) | The agent responds instantly in the right voice, qualifies, offers times | Speed + quality they can't staff |
+| 4 | **The booking** (live) | Appointment lands on the agent's calendar / pipeline | The outcome, not the chat |
+| 5 | **The owner's view** (live) | Dashboard: pipeline value, response time, what the AI handled | Control + visibility — the "I could run my office on this" moment |
+| 6 | **The proof** (30s) | "This ran on its own this week — here's the log" (tenant-zero dry-run evidence) | It's not a staged puppet |
+| 7 | **The ask** (60s) | The Founding Pilot offer, in their numbers, one page | A close, not a takeaway |
+
+## The offer at the end (approved 2026-12-02)
+
+- **Founding Pilot: $500 setup + $500/mo** — or the **$5,000 fixed pilot order form**
+  (50% signature / 50% on acceptance-test pass; no recurring, no auto-renewal).
+- One page. Signable. No money-back language (never a Robert decision — keep it out).
+- Consult ($150) as the smallest yes for anyone not ready for the pilot.
+
+## ⚠ Verify before Friday (the checklist)
+
+- [ ] The exact workflow path is rehearsed on the **real system** (masked faults unmasked:
+      MCP stdio pipe-closed message + CORS — consensus items)
+- [ ] RealEstateCRM demo asset ready with believable seeded data (or the tenant-zero dry run's
+      real data) — lead → follow-up → booking verified end-to-end
+- [ ] Dashboard opens clean on the demo machine (1.18s cold root was verified 2026-12-02)
+- [ ] **Fallback slide** ready if the live path hiccups (screenshots of beats 2–5; one
+      recovery procedure in hand)
+- [ ] The one-page offer printed/handout-ready
+- [ ] Nothing on screen shows internal names (lane codenames, repo names, model names)
+
+## Failure drill (5 min in the walkthrough)
+
+The demo must survive: network drop, slow AI response, wrong page open.
+Rule: **never debug live** — switch to the fallback slide, tell the story, move to the ask.
+The story is the product; the screen is the illustration.
+
+## Session agenda (30 min, Thu Dec 3)
+
+1. Pick/kill the one workflow (5) — whatever is most reliably live beats whatever is flashiest
+2. Walk the 7 beats on the real system (15) — Robert marks the weak beats
+3. Failure drill + the ask, out loud (5)
+4. Decisions needed before Friday (5)
+
+## What "good" looks like Friday
+
+A principal says: *"Wait — it just did that by itself?"* — and then hears the price without
+flinching. Everything above exists to engineer those two moments.
