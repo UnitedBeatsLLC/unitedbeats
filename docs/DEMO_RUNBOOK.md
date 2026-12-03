@@ -9,9 +9,13 @@ thing that goes wrong. Target: 10 minutes of setup before guests arrive.*
 1. **Start the CRM (production build, not dev):**
    ```bash
    cd workspace/unitedcore/aicrm
-   npx next build            # ~60s; if it fails, see "recovery"
+   npx next build            # ~60s; if it fails, see "recovery" (step 3)
    npx next start -p 3010    # ready in ~3s
    ```
+   ⚠ **Build once on a quiet machine.** Concurrent builds in this checkout race
+   webpack's cache and corrupt `.next` (seen 2026-12-03: missing route chunks,
+   phantom 500s). If anything about the build output looks odd, archive `.next`
+   and rebuild before trusting it.
    ⚠ **Kill by PORT first if anything already listens there** (a stale orphan will
    silently serve old code — happened during rehearsal):
    ```bash
@@ -52,9 +56,13 @@ thing that goes wrong. Target: 10 minutes of setup before guests arrive.*
 
 1. **Page shows an error** → hard-refresh once (Ctrl+Shift+R). If still: slide, story, move on.
 2. **Server wedged** → kill by port (above), restart `npx next start -p 3010`, re-login. ~15s.
-3. **Build is broken** → `npx next dev -p 3010` (dev mode works, just slower — audiences
+3. **Routes 500 with "Cannot find module … route" or `__webpack_modules__` errors** →
+   **another build was running concurrently** (shared checkout: webpack's cache races and
+   corrupts `.next`). Move `.next` aside (e.g. `.next.broken-<time>`), rebuild ONCE when the
+   machine is quiet. If pressed for time, skip to step 4.
+4. **Build is broken** → `npx next dev -p 3010` (dev mode works, just slower — audiences
    don't know the difference; the NL moment is still sub-4s).
-4. **Machine dead** → slides + one-pager. The story survives without the screen; the
+5. **Machine dead** → slides + one-pager. The story survives without the screen; the
    offer survives without the story. The close is the only part that must happen live.
 
 ## Post-demo (30 min, still warm)
