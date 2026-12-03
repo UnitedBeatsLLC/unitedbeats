@@ -1,5 +1,12 @@
 # Changelog — unitedbeats
 
+## 1.3.3 - 2026-12-03 (aicrm TypeScript debt 58 -> 0; workflow engine migrated)
+
+- **Schema-drift sweep app-wide**: 58 tsc errors -> **0** across 14 files. Highlights: CSV export silently exported nothing (tenantId filtered by session.brokerageId), leads/[id] cross-tenant guard was a dead include, assistant matchProperties had a dangling `tid`, CSV import wrote a pre-split contact shape. All on the current schema now.
+- **Workflow engine migrated to the split trigger/action schema** (WorkflowTrigger.config = condition JSON, WorkflowAction rows = flat fields packed as config) — engine + all 3 routes on the new contract, wire format unchanged for the UI. E2E validated in an isolated checkout: workflow create -> 201, inbound SMS -> trigger matched -> follow-up task created.
+- **Ops finding**: concurrent builds in the shared aicrm checkout race webpack's cache and corrupt `.next` (missing route chunks, phantom 500s, `__webpack_modules__` crashes) — isolated-copy testing proved the code sound; runbook gained the contingency + "build once on a quiet machine".
+- Demo path re-verified after every change (login/summarize/list/tasks/UI all green).
+
 ## 1.3.2 - 2026-12-03 (demo rehearsal: prod-path bug chain killed)
 
 - **aicrm demo rehearsal in production mode** found and fixed a stacked bug chain that would have broken the Dec-4 demo live: basePath fetch 404 (all 20+ client call sites, FetchBasePathShim), API shape mismatch, React key crash on object tags, join-object tags rendering JSON, **Prisma schema drift in the NL executors** (tenant scoping + removed isLead field — summarize/list commands 500d in prod), and a **MOCK_TENANT_ID split universe** (UI vs engine disagreed on the same data; contacts route now session-scoped, verified UI 15 == engine 15).

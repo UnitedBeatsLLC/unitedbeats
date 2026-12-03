@@ -1,13 +1,21 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-03 (v1.3.3) — aicrm tsc debt 58 -> 0 + workflow engine migrated (pi lane)
+
+- **Schema-drift sweep app-wide** (14 files): CSV export silently exported nothing (tenantId filtered by session.brokerageId), leads/[id] cross-tenant guard was a dead include (cross-tenant read possible), assistant matchProperties had a dangling `tid`, CSV import wrote a pre-split contact shape, campaigns/social/communications on dead fields. Repo tsc is now **0 errors** (was 58).
+- **Workflow engine migrated**: the WorkflowTrigger/WorkflowAction split IS the design — trigger.config = condition JSON, action rows = flat fields packed as config ({type, ...fields} wire <-> {type, config} rows). Engine + 3 routes rewired, wire format unchanged for the UI. Fixed a `status is not defined` ReferenceError in create (caught by e2e). **E2E validated in an isolated checkout**: create -> 201, inbound SMS -> trigger matched -> follow-up task created (24 -> 25).
+- **Ops finding (demo-critical)**: concurrent builds in the shared aicrm checkout race webpack's cache and corrupt `.next` (missing route chunks, phantom 500s, `__webpack_modules__` crashes — the `.next.broken*` archives are this disease). Isolated-copy testing proves code sound. Runbook updated: build once on a quiet machine; recovery = archive `.next` + rebuild, or fall back to `next dev`.
+- Demo chain re-verified after every change. Next: tutoring session (walk the beats) -> Dan Kennedy demo Fri Dec 4.
+
 ## 2026-12-03 (v1.3.2) — Demo rehearsal: the prod-path bug chain (pi lane)
 
 **Full-chain rehearsal in PRODUCTION mode killed a six-bug stack that would have broken the Dec-4 demo live.** All fixed and pushed (aicrm 334242a):
+
 1. client fetch('/api/...') 404s under basePath '/aicrm' (Next never rewrites raw fetch) — FetchBasePathShim at bundle-eval time (NOT in an effect: children fetch before parent effects).
 2. API shape: GET /api/contacts returns {contacts:[…]} — normalized in the SWR fetcher.
 3+4. tags are join rows {tag:{name}} — parseTags normalized (was: React key crash + raw JSON blobs in rows).
-5. **Prisma schema drift in the NL executors**: contact.brokerageId (Contact is tenant-scoped now) + removed isLead field — summarize/list 500d in prod only. Fixed with tenantIdFor() + stage/source.
-6. **MOCK_TENANT_ID split universe**: contacts API hardcoded a zero-GUID tenant vs the engine's session tenant — UI said 10, engine said 5. Contacts route now session-scoped; verified UI 15 == engine 15.
+3. **Prisma schema drift in the NL executors**: contact.brokerageId (Contact is tenant-scoped now) + removed isLead field — summarize/list 500d in prod only. Fixed with tenantIdFor() + stage/source.
+4. **MOCK_TENANT_ID split universe**: contacts API hardcoded a zero-GUID tenant vs the engine's session tenant — UI said 10, engine said 5. Contacts route now session-scoped; verified UI 15 == engine 15.
 
 **Ops lesson**: backgrounded `npx` servers ORPHAN on kill-by-pid (the npm wrapper dies, node lives). A stale orphan served old builds and masqueraded as an unfixed bug. Always kill by PORT before trusting a build reload.
 
