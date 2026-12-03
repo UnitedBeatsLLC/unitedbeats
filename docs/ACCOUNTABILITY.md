@@ -11,8 +11,7 @@ the platform. **Effort split:** ~60% AngelAgent pilot path · 20% RealEstateCRM 
 
 **Price book of record** (Robert-confirmed Nov 22–25; Lum's tiers hold final say):
 $150 consult · $500 / $950 / $1,900 one-time setups · $59 / $99 per seat/mo ·
-Founding Pilot: $500 setup + $500/mo. *The $5,000 order form is NOT approved — off the
-ready list until Robert rules.*
+Founding Pilot: $500 setup + $500/mo. *The $5,000 pilot order form is **APPROVED** (Robert, 2026-12-02): fixed fee $5,000 — 50% on signature, 50% on acceptance-test pass; no recurring fees, no auto-renewal. No money-back term exists in any Robert decision — keep it out of any personalized form.*
 
 ## Tier 1 — gets the 60 (pilot path)
 
