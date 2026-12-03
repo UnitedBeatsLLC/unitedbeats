@@ -49,8 +49,7 @@ business → the moment being handled → the number that improves.**
 - [x] **Masked faults RESOLVED with evidence (2026-12-02)**: CORS — disproven, 3/3 probes pass on the deployed surface (tools/cors-probe.mjs). MCP stdio pipe-closed — manual repro passes on the rebuilt kernel exe (2026-12-03 01:28 build, initialize handled, exit 0); the demo path never touches stdio anyway (aicrm MCP is HTTP POST /api/mcp). Recovery if any console hiccups: fall back to slides, never debug live.
 - [x] **Demo data seeded** (2026-12-02, `aicrm/scripts/seed-demo.mjs`): 10 believable NJ brokerage contacts + 12 dated tasks; old test junk purged (exact-match deletes). Re-runnable: run it on the demo machine before doors open for a known-good reset.
 - [ ] Dashboard opens clean on the demo machine (1.18s cold root was verified 2026-12-02)
-- [ ] **Fallback slide** ready if the live path hiccups (screenshots of beats 2–5; one
-      recovery procedure in hand)
+- [x] **Fallback deck captured from the REAL system** (`docs/demo-fallback/` + `tools/demo-screenshots.mjs`): login, Model Manager/BYOK console, and the full seeded contacts pipeline — verified pixel-by-pixel, which is how four stacked UI bugs got found and fixed before Friday (basePath fetch 404, API shape mismatch, React key crash on object tags, join-object tags rendering raw JSON).
 - [ ] The one-page offer printed/handout-ready
 - [ ] Nothing on screen shows internal names (lane codenames, repo names, model names)
 
