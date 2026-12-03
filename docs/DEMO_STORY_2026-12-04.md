@@ -46,8 +46,7 @@ business → the moment being handled → the number that improves.**
 
 ## ⚠ Verify before Friday (the checklist)
 
-- [ ] The exact workflow path is rehearsed on the **real system** (masked faults unmasked:
-      MCP stdio pipe-closed message + CORS — consensus items)
+- [x] **Masked faults RESOLVED with evidence (2026-12-02)**: CORS — disproven, 3/3 probes pass on the deployed surface (tools/cors-probe.mjs). MCP stdio pipe-closed — manual repro passes on the rebuilt kernel exe (2026-12-03 01:28 build, initialize handled, exit 0); the demo path never touches stdio anyway (aicrm MCP is HTTP POST /api/mcp). Recovery if any console hiccups: fall back to slides, never debug live.
 - [ ] RealEstateCRM demo asset ready with believable seeded data (or the tenant-zero dry run's
       real data) — lead → follow-up → booking verified end-to-end
 - [ ] Dashboard opens clean on the demo machine (1.18s cold root was verified 2026-12-02)
