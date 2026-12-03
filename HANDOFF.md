@@ -1,5 +1,20 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-03 (v1.3.2) — Demo rehearsal: the prod-path bug chain (pi lane)
+
+**Full-chain rehearsal in PRODUCTION mode killed a six-bug stack that would have broken the Dec-4 demo live.** All fixed and pushed (aicrm 334242a):
+1. client fetch('/api/...') 404s under basePath '/aicrm' (Next never rewrites raw fetch) — FetchBasePathShim at bundle-eval time (NOT in an effect: children fetch before parent effects).
+2. API shape: GET /api/contacts returns {contacts:[…]} — normalized in the SWR fetcher.
+3+4. tags are join rows {tag:{name}} — parseTags normalized (was: React key crash + raw JSON blobs in rows).
+5. **Prisma schema drift in the NL executors**: contact.brokerageId (Contact is tenant-scoped now) + removed isLead field — summarize/list 500d in prod only. Fixed with tenantIdFor() + stage/source.
+6. **MOCK_TENANT_ID split universe**: contacts API hardcoded a zero-GUID tenant vs the engine's session tenant — UI said 10, engine said 5. Contacts route now session-scoped; verified UI 15 == engine 15.
+
+**Ops lesson**: backgrounded `npx` servers ORPHAN on kill-by-pid (the npm wrapper dies, node lives). A stale orphan served old builds and masqueraded as an unfixed bug. Always kill by PORT before trusting a build reload.
+
+**Demo assets final**: DEMO_STORY (7 beats) + DEMO_RUNBOOK (pre-flight/recovery ladder) + OFFER_ONE_PAGER + docs/demo-fallback deck (01 login, 02 console/BYOK, 03 contacts-15, 04 Agentic Automation Engine hero shot) + aicrm/scripts/seed-demo.mjs (idempotent, junk-purge). Full chain timed in prod: lead 368ms, NL task 88ms, verify 60ms, summarize 118ms, list 45ms — numbers consistent everywhere (16 = 16 after the rehearsal lead).
+
+**Next**: tutoring session with Robert (pick workflow, walk beats, drill failure, rehearse the ask) → Friday demo. Council round still parked on muse thread 46f358df (CDP read hiccuped last attempt; fold when it reads clean).
+
 ## 2026-12-02 (v1.3.1) — Tenant-isolation proof pack + accountability cards (pi lane, mimo-v2.6-pro per owner)
 
 - **Proof pack landed** (CONSENSUS_2026-12-02 build (b)): boundary matrix + 8 adversarial negative tests against the REAL AngelAgent server — auth wall, unknown-tenant rejection, notifyEmployees governance gate, per-tenant rule/workspace/meter/export separation all hold. 3 gap markers (GAP-1 caller-asserted tenant attribution, GAP-2 demo fallback, GAP-5 manifest 500) turn green one fix at a time. AngelAgent 70/70, full gate ALL GREEN.
