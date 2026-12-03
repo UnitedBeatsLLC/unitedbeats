@@ -30,4 +30,13 @@ AngelAgent :4173, MasterBeat :4174, HyperBeat :4175, DANCE :4176 — all HTTP 20
 
 **By design / not bugs:** DANCE camera path needs network+camera at runtime (core tested offline) · MCP stdio bridge reports pipe-closed while kernel REST is healthy (HyperNexus lane's surface).
 
+## Portfolio health sweep (2026-12-03, far-off projects)
+
+20 workspace repos swept (fetch + behind/dirty/last-commit): **all behind=0** — nothing
+stale vs origin anywhere. Highlights: `beatoraja` actively developed (last commit 2h,
+in-flight work + build artifacts in tree — other lane), `bobsgameweb` healthy on main.
+Long-dormant but clean: GWEN/OpenMBU/ADSFileSystem/DataStreamBrowser (4–5 months),
+WebAI-to-API/OmniRoute/CLIProxyAPIPlus (6 months, small uncommitted leftovers).
+Action taken: none needed — keep-green posture holds across the fleet.
+
 *Next audit: `node tools/verify-all.mjs` (pins + all four suites in one command) + `gh run list` per repo.*
