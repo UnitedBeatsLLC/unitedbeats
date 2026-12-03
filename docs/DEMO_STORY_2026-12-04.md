@@ -35,6 +35,15 @@ business → the moment being handled → the number that improves.**
 - One page. Signable. No money-back language (never a Robert decision — keep it out).
 - Consult ($150) as the smallest yes for anyone not ready for the pilot.
 
+## The stage — VERIFIED 2026-12-02 (aicrm / RealEstateCRM, the demo asset)
+
+- **Entry: `http://<host>/aicrm/login`** — auth-gated console (API returns clean 401 JSON). Login page verified rendering (form + password field).
+- **Demo login exists**: `demo@aicrm.com` / `demo-password` (aicrm HANDOFF). 
+- **Boots in ~5.6s, SQLite zero-config** (no Postgres needed for the demo machine).
+- **Beat map (the one workflow)**: beat 2 = create the lead in the console · beat 3 = type the natural-language command in the HyperNexus tab ("create a task to call John about the offer") and watch it execute · beat 4 = task + pipeline stage move · beat 5 = `summarize_brokerage` + pipeline view · beat 6 = the same actions in the activity log.
+- **⚠ GOTCHA (costs 2 minutes if unknown): the app lives under `/aicrm/`** (basePath behind nginx). A demo URL without the prefix 404s — the demo machine bookmark must be the full path.
+- NL orchestration + MCP tools (`list_contacts`, `update_lead_stage`, `create_task`, `summarize_brokerage`…) are the substance behind the "it just did that by itself" moment.
+
 ## ⚠ Verify before Friday (the checklist)
 
 - [ ] The exact workflow path is rehearsed on the **real system** (masked faults unmasked:
