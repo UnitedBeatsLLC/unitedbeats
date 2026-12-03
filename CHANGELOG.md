@@ -1,5 +1,13 @@
 # Changelog — unitedbeats
 
+## 1.3.1 - 2026-12-02 (tenant-isolation proof pack; owner rulings)
+
+- **Owner rulings 2026-12-02**: Dan Kennedy demo Dec 4 **CONFIRMED** (Robert attending) · $5,000 pilot order form **APPROVED and ready** (50/50 signature/acceptance; no money-back term exists — keep it out of personalized forms) · Google sign-in approved (Gemini CLI v0.43.0 awaits its one-time interactive browser auth) · Lum brokerage names **PENDING** (only open owner item).
+- **Tenant-isolation negative-test proof pack** (CONSENSUS_2026-12-02 build (b), the "only existential engineering item"): `docs/TENANT-BOUNDARY-MATRIX.md` (resource × actor matrix, 4 named gaps) + `AngelAgent/backend/test/tenant-isolation.test.js` (8 adversarial tests vs the real server — auth wall, unknown-tenant rejection, notifyEmployees governance gate, per-tenant rule/workspace/meter/export separation). AngelAgent 70/70. GAP-5 found: `/api/workspace/manifest` 500s on unknown tenants (fix rides the lane that owns server.js's in-flight edits).
+- **Pin chain bumped** (AngelAgent `c33ec8d` → unitedcore `84a7d6a` → workspace + umbrella; check-pins green on both pairs).
+- **Product accountability cards** (`docs/ACCOUNTABILITY.md`): customer/buyer/problem/price/measurable objective per component; Tier-1 = AngelAgent pilot + RealEstateCRM demo asset; games feature-frozen.
+- **muse dispatcher rebuilt** (`tools/muse-cdp.mjs`): the old muse-call.mjs was uncommitted tooling swept in the workspace extension rename, and the product moved freebuff.com/chat → muse.ai/thread.
+
 ## 1.3.0 - 2026-12-01 (IronBeat -> AngelAgent rename completed; no-cross-domain-forwards)
 
 - **Structural rename completed across the chain** (sibling lane `chore!` commits + pin refresh): the platform repo `robertpelloni/ironbeat` is now `UnitedBeatsLLC/AngelAgent` — direct + nested pins equal at `e2316d6b7`; `tools/check-pins.mjs` green on both pairs (AngelAgent, HyperNexus).

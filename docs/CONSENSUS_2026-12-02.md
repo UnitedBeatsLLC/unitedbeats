@@ -4,6 +4,8 @@
 
 ## Coordinator fact-check (adopted — briefs had drifted)
 
+**UPDATE 2026-12-02 (Robert, direct):** the $5,000 pilot order form is **APPROVED and ready** — $5k fixed (50% signature / 50% acceptance-test pass), no recurring, no auto-renewal. Fact-check #1 below is superseded on this point; the other fact-checks stand.
+
 1. **The $5,000 order form is NOT approved.** Robert-confirmed canon: $150 consult, $500/$950/$1,900 setups, $59/$99 seat/mo, Founding Pilot $500 + $500/mo. No $5k fixed form, no money-back term exists in any Robert decision. It is off the "ready" list pending a fresh Robert ruling. *"A lane calling it ready is how an unapproved price reaches a prospect."*
 2. **Mercury payouts are live** — Stripe→Mercury linked Nov 29, automatic payouts. The only open rail item is **Robert's $1 test charge** (settlement timing proof).
 3. **Pricing was confirmed Nov 22–25** (Lum's tiers hold final say by Robert's delegation) — "pricing confirmation" is not an open owner item.
