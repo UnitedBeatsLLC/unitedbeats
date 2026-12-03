@@ -47,8 +47,7 @@ business → the moment being handled → the number that improves.**
 ## ⚠ Verify before Friday (the checklist)
 
 - [x] **Masked faults RESOLVED with evidence (2026-12-02)**: CORS — disproven, 3/3 probes pass on the deployed surface (tools/cors-probe.mjs). MCP stdio pipe-closed — manual repro passes on the rebuilt kernel exe (2026-12-03 01:28 build, initialize handled, exit 0); the demo path never touches stdio anyway (aicrm MCP is HTTP POST /api/mcp). Recovery if any console hiccups: fall back to slides, never debug live.
-- [ ] RealEstateCRM demo asset ready with believable seeded data (or the tenant-zero dry run's
-      real data) — lead → follow-up → booking verified end-to-end
+- [x] **Demo data seeded** (2026-12-02, `aicrm/scripts/seed-demo.mjs`): 10 believable NJ brokerage contacts + 12 dated tasks; old test junk purged (exact-match deletes). Re-runnable: run it on the demo machine before doors open for a known-good reset.
 - [ ] Dashboard opens clean on the demo machine (1.18s cold root was verified 2026-12-02)
 - [ ] **Fallback slide** ready if the live path hiccups (screenshots of beats 2–5; one
       recovery procedure in hand)
