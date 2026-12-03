@@ -1,5 +1,12 @@
 # Changelog — unitedbeats
 
+## 1.3.2 - 2026-12-03 (demo rehearsal: prod-path bug chain killed)
+
+- **aicrm demo rehearsal in production mode** found and fixed a stacked bug chain that would have broken the Dec-4 demo live: basePath fetch 404 (all 20+ client call sites, FetchBasePathShim), API shape mismatch, React key crash on object tags, join-object tags rendering JSON, **Prisma schema drift in the NL executors** (tenant scoping + removed isLead field — summarize/list commands 500d in prod), and a **MOCK_TENANT_ID split universe** (UI vs engine disagreed on the same data; contacts route now session-scoped, verified UI 15 == engine 15).
+- **Prod-mode verification**: all demo commands 200 in 24–69ms (vs 3.6s dev); fallback deck recaptured from the production build (docs/demo-fallback/).
+- **Ops lesson recorded**: backgrounded `npx` servers orphan on kill-by-pid — kill by PORT before trusting a build reload (a stale orphan served old code and masqueraded as an unfixed bug).
+- Demo seeder (aicrm/scripts/seed-demo.mjs) idempotent + junk-purge: 15 believable contacts, 22 pending tasks, 5 properties.
+
 ## 1.3.1 - 2026-12-02 (tenant-isolation proof pack; owner rulings)
 
 - **Owner rulings 2026-12-02**: Dan Kennedy demo Dec 4 **CONFIRMED** (Robert attending) · $5,000 pilot order form **APPROVED and ready** (50/50 signature/acceptance; no money-back term exists — keep it out of personalized forms) · Google sign-in approved (Gemini CLI v0.43.0 awaits its one-time interactive browser auth) · Lum brokerage names **PENDING** (only open owner item).
