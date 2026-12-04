@@ -40,3 +40,10 @@ Living notes for every lane and successor model. Newest last. Facts only — dec
 - Sell ONE narrow workflow at ONE fixed price with a binary acceptance test and a money-back line (`unitedcore/agreements/pilot-order-form.md`).
 - Feature work is frozen during the signature sprint except pilot blockers, delivery defects, and security. Games = brand arm on maintenance.
 - Robert-reserved: pricing, prospects/outreach execution, spending, credentials, signatures, legal, launch authorization. Agents prepare; Robert decides and sends.
+
+## Session 2026-12-03/04 (pi — demo-readiness sprint, Section 6 update)
+
+- **Reviewed:** aicrm end-to-end (next.config basePath contract, instrumentation.client fetch shim, src/middleware.ts, workflows migrated to Prisma relations + e2e-proven, NLHyperNexusCommandDialog keyless path), umbrella docs (DEMO_STORY/RUNBOOK/PLAYBOOK/DEMO_SCRIPT), masterbeat-suite + unitedcore-submodules workflows, repo graphs + open workflows fleet-wide.
+- **Key commits:** aicrm `1451ca8→e35871f` (seed-demo, prewarm GO/NO-GO, middleware BASE_PATH redirect fix, workflow e2e + types, DEPLOY reality) · masterbeat-suite `2344873→73fa038` (workflow security hardening) · unitedcore-submodules `6b8fc3a→b9f04d3` (4 workflows decommissioned + branch-policy migrate) · unitedbeats `06bc542→ac56829+` (DEMO_* docs, STATUS sweep, demo-fallback evidence).
+- **Verified:** verify-all ALL GREEN (146 tests + pins) after every change; all 5 demo beats through real UI+API; prewarm 7/7; logged-out redirect fixed and proven.
+- **What remains (unchanged gates):** Robert's $1 test charge · first-client signature (Dan Kennedy demo Fri Dec 4) · HyperNexus 3-tier pricing · Lum brokerage names (chase) · UB_SUBMODULE_TOKEN secret · AngelAgent Actions allocation · Muse GitHub App access · print the binder · WSL kvm group · beatoraja timing diff (Java toolchain) · saber/knob modes · tenant-isolation proof pack. Muse close-out post queued (app didn't hydrate late 12-03).
