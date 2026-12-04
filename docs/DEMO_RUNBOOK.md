@@ -6,12 +6,15 @@ thing that goes wrong. Target: 10 minutes of setup before guests arrive.*
 
 ## T-60min: pre-flight (the demo machine)
 
-1. **Start the CRM (production build, not dev):**
+1. **Start the CRM (production build, not dev) and run the pre-flight:**
    ```bash
    cd workspace/unitedcore/aicrm
    npx next build            # ~60s; if it fails, see "recovery" (step 3)
    npx next start -p 3010    # ready in ~3s
+   node scripts/demo-prewarm.mjs    # ONE command: resets data, warms routes, checks the beats
    ```
+   The prewarm ends in a verdict: **GO (7/7)** or **NO-GO with a fix list**. Treat
+   anything less than GO as "start the failure drill now, not mid-demo".
    ⚠ **Build once on a quiet machine.** Concurrent builds in this checkout race
    webpack's cache and corrupt `.next` (seen 2026-12-03: missing route chunks,
    phantom 500s). If anything about the build output looks odd, archive `.next`
@@ -21,11 +24,9 @@ thing that goes wrong. Target: 10 minutes of setup before guests arrive.*
    ```bash
    netstat -ano | grep ":3010" | grep LISTENING   # then taskkill /PID <pid> /F
    ```
-2. **Reset the demo data to known-good** (idempotent; purges test junk):
-   ```bash
-   node scripts/seed-demo.mjs http://localhost:3010/aicrm
-   ```
-   Expect: `contacts: … (idempotent)` and `VERIFY: contacts now: 15`.
+2. **Reset is already done by the prewarm** (idempotent seeder inside it). If you want
+   to run it alone: `node scripts/seed-demo.mjs http://localhost:3010/aicrm` — expect
+   `VERIFY: contacts now: 17`.
 3. **Pre-warm the routes** (kill first-compile cold latency): open
    `http://localhost:3010/aicrm/login` in the demo browser, log in
    (`demo@aicrm.com` / `demo-password`), and click through Contacts once.
