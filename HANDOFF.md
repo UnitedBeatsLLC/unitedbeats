@@ -1,5 +1,15 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-04 (demo-day tooling + final verification, pi lane)
+
+- **Demo tooling shipped (aicrm):** `scripts/seed-demo.mjs` (idempotent data reset, 17 contacts), `scripts/demo-prewarm.mjs` (T-60 pre-flight as ONE GO/NO-GO command — validated 7/7), `scripts/demo-screenshots.mjs` + 6 deck evidence captures (browser CLI down all session; CDP-in-Edge is the working route, tool `unitedbeats/.hypernexus/muse-cdp.mjs`-pattern).
+- **Middleware basePath bug fixed (aicrm):** `new URL('/login', …)` skipped `/aicrm` — logged-out pages 404'd instead of showing login. Both redirect sites now carry `BASE_PATH`; verified (307 → /aicrm/login → 200; bad token → login + cookie cleared). Found by prewarm's first run.
+- **Beat-2 UI verified** through the real New Contact form (fill → Create → row lands, 16→17 contacts) — every demo beat now verified in UI + API.
+- **All green after every change:** verify-all (146 tests + pins), prewarm 7/7, MCP survey 18/18, 20-repo fleet behind=0 (sweep in STATUS.md).
+- **Docs current:** aicrm DEPLOY.md gained a validated "Production Reality" section (basePath contract, DB seeding, demo tooling, build races); aicrm IDEAS.md gained the post-demo idea set; MEMORY.md Section 6 updated.
+- **Still failing on purpose:** muse close-out post (app won't hydrate; queued). Browser automation stack = broken; plan around CDP.
+- **Next agent:** the demo is READY — do not rework the story. If Friday's demo is past, resume the blocked list in MEMORY.md (signature sprint items).
+
 ## 2026-12-03 (v1.3.3) — aicrm tsc debt 58 -> 0 + workflow engine migrated (pi lane)
 
 - **Schema-drift sweep app-wide** (14 files): CSV export silently exported nothing (tenantId filtered by session.brokerageId), leads/[id] cross-tenant guard was a dead include (cross-tenant read possible), assistant matchProperties had a dangling `tid`, CSV import wrote a pre-split contact shape, campaigns/social/communications on dead fields. Repo tsc is now **0 errors** (was 58).
