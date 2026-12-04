@@ -1,6 +1,6 @@
 # United Beats LLC — Umbrella & Authoritative Docs Hub
 
-**Version:** [1.0.0](VERSION.md) · **Entity:** United Beats LLC (Michigan #900307241) · **Repo:** `UnitedBeatsLLC/unitedbeats` (private)
+**Version:** [1.3.3](VERSION.md) · **Entity:** United Beats LLC (Michigan #900307241) · **Repo:** `UnitedBeatsLLC/unitedbeats` (private)
 
 This repo is the one place for United Beats LLC: the overall business, every project, our ideas, and the presentation/sales assets — as nicely written, versioned, authoritative documents, with the code repos nested as submodules in the same hierarchy the business uses.
 
@@ -36,7 +36,7 @@ RealEstateCRM stays an independent repo (pilot-ready vertical) — referenced in
 
 ```bash
 git clone --recurse-submodules https://github.com/UnitedBeatsLLC/unitedbeats.git
-# or, lighter: git clone <url> && git submodule update --init shiftbeat   # only what you need
+# or, lighter: git clone <url> && git submodule update --init unitedcore   # only what you need
 ```
 
 Edit a project in its own repo and push, then bump its pin upward (project → parent → here → workspace) in the same session. Docs in `docs/` are versioned: bump the doc version + this repo's [VERSION.md](VERSION.md)/[CHANGELOG.md](CHANGELOG.md) together. Session handoffs go in [HANDOFF.md](HANDOFF.md).
