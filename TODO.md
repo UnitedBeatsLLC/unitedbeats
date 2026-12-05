@@ -4,7 +4,7 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 
 ## P0 — this week (corrected map: Hank is off the table; Dan Kennedy demo + Lum's names are the gates)
 
-- [ ] Robert: **Dan Kennedy demo readiness for Fri Dec 4** — demo kit rehearsed; nearest real prospect event
+- [ ] Robert: **Dan Kennedy demo (was Fri Dec 4) — debrief pending** — demo kit was verified end-to-end (all 5 beats via real UI+API, prewarm GO 7/7, fallback deck ready). Outcome unknown to agents: Robert reports how it went; follow-ups depend on it.
 - [ ] Lum: **brokerage names** — the replacement pipeline (zero names = zero prospects)
 - [ ] Robert/Lum: pricing = confirm Lum's Nov 24 tiers against the docs (not a fresh ruling) → price book in `unitedcore/docs/`
 - [ ] Robert: **$1 test charge on a funded card** (the only open rail item — Stripe→Mercury payout link completed Nov 29, payouts work automatically; per coordinator fact-check 2026-12-02)
