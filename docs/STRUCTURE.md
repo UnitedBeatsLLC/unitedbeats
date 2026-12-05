@@ -1,6 +1,6 @@
 # Repository Structure & Submodule Map v1.0.0
 
-Authoritative map of how United Beats LLC's repos nest, as of 2026-11-24 (Robert-directed restructure superseding the 2026-11-24 core-only layout).
+Authoritative map of how United Beats LLC's repos nest, as of 2026-12-05 (added personal/tooling repos; Robert-directed restructure superseding the 2026-11-24 core-only layout).
 
 ## Nesting (the hierarchy, as code)
 
@@ -21,6 +21,15 @@ unitedbeats/                                UnitedBeatsLLC/unitedbeats (this rep
     ├── fwber/                              robertpelloni/fwber (fwber.online dating SaaS)
     └── bobsgameweb/                        robertpelloni/bobsgameweb (bobsgame.com)
 ```
+
+### Personal / tooling repos (workspace level, robertpelloni)
+
+```
+unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm (30-day GTM plan — also nested above)
+├── educational_video_pipeline/         robertpelloni/educational_video_pipeline (v0.3.0 — AI educational videos -> YouTube/TikTok/IG/X; feature branches all merged into main as of Dec 5 2026)
+```
+
+Also remote-only (not cloned locally yet): `robertpelloni/mcp-video-editor-plugins` — Top-20 MCP video editor collection (Bobbi lane, 6-part series begun Dec 2026; `main` only, no feature branches).
 
 The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `unitedcore/`, `AngelAgent/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
 
