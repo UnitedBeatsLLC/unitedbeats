@@ -1,5 +1,13 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-05 (verify-gate fix + branch reconciliation, pi lane)
+
+- **Node 22 -> 24 broke the AngelAgent verify gate**: the unchanged parser expected classic TAP (# tests 70) but v24 non-TTY emits spec (U+2139 tests 70) -> blind FAIL on 70/70-passing suites. Fixed format-agnostically (AngelAgent b1ae1e2, on top of the lane test overhaul 34c7af0). verify-all ALL GREEN restored (RELEASE.md gate).
+- **Executive Protocol STEP 2 branch reconciliation (complete)**: unitedbeats/aicrm/fwber feature branches all 0-ahead (redundant); multimousergy netmux branch delta = only deleting .hypernexus session docs (directive keeps those tracked) with feature already in main -> not merged forward; superdawmcp branch = 0-line delta (pure lineage); hermes-agent heads/upstream/* = upstream (ignored per protocol); HyperNexus2old = do-not-touch ruling respected. **No unique progress exists outside main anywhere.**
+- **fwber security work closed**: revocation (de6c55d3e) + password policy (absorbed in lane commit afc9c64d6) verified 6/6 policy + 56 suites / 252 tests at tip.
+- **Gotcha banked**: spawned subagent sessions share an orphaned sandbox (phantom success statuses) — verify claimed work against real artifacts (git refs), never job status.
+
+
 ## 2026-12-04 (demo-day tooling + final verification, pi lane)
 
 - **Demo tooling shipped (aicrm):** `scripts/seed-demo.mjs` (idempotent data reset, 17 contacts), `scripts/demo-prewarm.mjs` (T-60 pre-flight as ONE GO/NO-GO command — validated 7/7), `scripts/demo-screenshots.mjs` + 6 deck evidence captures (browser CLI down all session; CDP-in-Edge is the working route, tool `unitedbeats/.hypernexus/muse-cdp.mjs`-pattern).
