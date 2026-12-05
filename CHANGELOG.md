@@ -1,5 +1,12 @@
 # Changelog — unitedbeats
 
+## 1.3.4 - 2026-12-05 (demo kit complete; docs governance; Node-24 verify-gate fix)
+
+- **Demo kit complete**: DEMO_STORY/RUNBOOK/PLAYBOOK + prewarm GO/NO-GO tool + canonical fallback deck (15-contact reset, story-consistent — Greg Patterson lands live at 4:00:28, so he is purged from the seed), all five beats verified through real UI and API.
+- **Docs governance**: README (dead shiftbeat submodule command, stale version header), DEPLOY.md production realities (basePath contract, DB seeding, build races), STRUCTURE diagram completed (hyperbeat/dance added), MEMORY/HANDOFF session records, STATUS portfolio sweep, IDEAS post-demo set.
+- **AngelAgent verify gate**: Node 22 -> 24 changed the non-TTY test reporter format (TAP # -> spec U+2139) and the parser blind-failed on 70/70-passing suites; fixed format-agnostically (AngelAgent b1ae1e2). verify-all ALL GREEN.
+- **Branch reconciliation (Executive Protocol)**: all feature branches fully absorbed; no unique progress exists outside main anywhere in the portfolio.
+
 ## 1.3.3 - 2026-12-03 (aicrm TypeScript debt 58 -> 0; workflow engine migrated)
 
 - **Schema-drift sweep app-wide**: 58 tsc errors -> **0** across 14 files. Highlights: CSV export silently exported nothing (tenantId filtered by session.brokerageId), leads/[id] cross-tenant guard was a dead include, assistant matchProperties had a dangling `tid`, CSV import wrote a pre-split contact shape. All on the current schema now.
