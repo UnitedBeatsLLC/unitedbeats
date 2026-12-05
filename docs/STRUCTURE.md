@@ -10,6 +10,8 @@ unitedbeats/                                UnitedBeatsLLC/unitedbeats (this rep
 │   └── AngelAgent/                           UnitedBeatsLLC/AngelAgent (our agentic hierarchy / platform)
 │       └── HyperNexus/                     HyperNexusLLC/HyperNexus (governance engine)
 ├── masterbeat/                             UnitedBeatsLLC/masterbeat (IIDX-inspired piano BMS game; engines beatoraja/ksm-v2/supersaber/etc. nested under its engines/)
+├── hyperbeat/                              UnitedBeatsLLC/hyperbeat (fitness dance; engines fcdm/planet-fitness/stepmania/itgmania/SM5/arrowvortex/ddc/ffr)
+├── dance/                                  UnitedBeatsLLC/dance (TV camera multiplayer; pose core in-repo, no engines)
 ├── AngelAgent/                               direct reference (same repo as unitedcore/AngelAgent)
 ├── HyperNexus/                             direct reference (same repo as unitedcore/AngelAgent/HyperNexus)
 ├── unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm (30-day GTM plan)
