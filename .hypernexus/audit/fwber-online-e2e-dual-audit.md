@@ -14,6 +14,9 @@
 | register form | not exercised | FAIL | form never renders — validation untestable |
 | robots.txt /sitemap.xml | PASS | — | |
 
+## Phase 2 Full Route Sweep (supersedes the sample table above)
+Manifest extracted from fwber-frontend/app router: **161 static routes** (+ dynamic [id]/[slug]/[token] variants covered via parents). Document-level sweep (curl, parallel x10): **131 x 200**, **27 x 307**, **0 x true 404** (3 apparent 404s were Next.js route-group (protected) path extraction artifacts; corrected paths: /audio-rooms 200, /burner 200, /settings/matching 307). 307 classes: (a) protected routes -> /login (matches Bobbis narrowing: the gate is a redirect; the defect is the blank pre-redirect moment + the never-settling hydration gate on non-redirecting pages), (b) deliberate aliases (/discover -> /recommendations, /journals -> /journal, /date-ideas -> /wingman/date-ideas). Route surface is ~149 named pages incl. wingman suite, merchant/venue portals, federation settings, premium, safety — all serve; client-side hydration failures remain the only route-level failure class (see P0).
+
 ## Root-Cause Synthesis (cross-verified)
 1. **P0 — app-shell hydration gate never resolves for fresh sessions.** Both independent browsers show: HTML shell + version footer render; ALL app content behind the loading/auth gate hangs forever with no error, timeout, or retry. Registration form never appears. (/premium, /search definite; /safety partial.)
 2. **P0/P1 — document response latency is wildly inconsistent.** curl (no cookies, identical headers incl. full browser Accept/Sec-Fetch/br-zstd) = 200 in 0.3-0.6s every time; browsers observed 8.9s / >50s / >2min for the same URLs. Not cookies (jar empty), not compression, not headers. Likely SSR/proxy behavior under real browser connection patterns (h2/keep-alive) or intermittent backend blocking. Needs server-log correlation (fwber lane has ssh).
