@@ -1,5 +1,23 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-06 (E2E recovery: node_modules damage chain + orphaned-server trap, pi lane)
+
+**What happened:** a full dual-agent E2E audit of the aicrm demo target (`localhost:3010/aicrm` — the documented demo topology per DEMO_RUNBOOK) uncovered a badly damaged `unitedcore/aicrm/node_modules` — five distinct casualties, all healed from workspace donors since registry TLS is broken on this machine (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION` to npmjs + font CDNs; github.com unaffected):
+
+1. `next/dist/compiled/webpack/bundle5.js` missing → restored via `npm install` from cache (archive-damage pattern: `mv node_modules/next node_modules/next.stale-*` then reinstall).
+2. `typescript` hollow (package.json present, lib gone) → grafted 5.9.3 from `HyperNexus/node_modules/typescript` (satisfies `^5`).
+3. `@next/swc-win32-x64-msvc` pruned → **exact 15.5.27** grafted from `realestatecrm/apps/aicrm/node_modules` (fwber's 15.0.5 and the 16.x copies are ABI-incompatible).
+4. Prisma toolchain gutted (`prisma/cli.js` + `.prisma/client` wasm payload) → grafted `prisma` + `@prisma/*` + `.prisma` from `realestatecrm/apps/aicrm` (identical schemas verified by diff, version 7.9.1 both sides), then `npx prisma generate`.
+5. `.next/standalone/node_modules/.prisma/client` shadow copy lacked `query_compiler_fast_bg.wasm-base64.js` (`output: 'standalone'` in next.config.ts keeps a stale node_modules snapshot) → healed copy placed there too.
+
+**The trap that masked the fix:** `Stop-Process` on the `cmd /c npx next start` wrapper kills cmd but orphans the node child. The orphan kept port 3010; every "restart" died silently on EADDRINUSE and the OLD broken process kept answering. ~4 wasted cycles. Always `netstat -ano | grep :3010` and kill the LISTENING pid (`taskkill //PID <pid> //F`). Stored as a gotcha fact (failure:orphaned-process).
+
+**Verified end state:** seed-demo authenticates `demo@aicrm.com` (15 contacts in demo tenant), login API 200, route sweep clean (auth pages 200 / protected 307 / basePath 308 / API 401 unauthenticated), demo-screenshots recaptured (01-login 26KB, 02-console 73KB, 03-contacts 65KB — healthy renders). Server runs BelowNormal per the throttle rule; pid file at `$TEMP/aicrm-e2e.pid` (wrapper 78392, node 30808).
+
+**Also this session:** STRUCTURE.md live pin table (all 15 pins, `5a1c33b`), branch sweep across 10 repos (0 mergeable — all candidates 0 unique commits), root pin sync (`a0abfb765`), tray.ps1 verified (7 paths valid, controls complete), verify-all ALL GREEN, pi-lens phantom-cache gotcha recorded (failure:lens-phantom-cache — ground-truth every substantive finding; they've all been false this session).
+
+**Open for owner:** demo debrief (Kennedy ask), root `.gitignore` vs memory-tracking rule tension (uncommitted, other lane's work), Lum's 3 brokerages, $1 Mercury test charge, `UB_SUBMODULE_TOKEN`.
+
 ## 2026-12-05 (verify-gate fix + branch reconciliation, pi lane)
 
 - **Node 22 -> 24 broke the AngelAgent verify gate**: the unchanged parser expected classic TAP (# tests 70) but v24 non-TTY emits spec (U+2139 tests 70) -> blind FAIL on 70/70-passing suites. Fixed format-agnostically (AngelAgent b1ae1e2, on top of the lane test overhaul 34c7af0). verify-all ALL GREEN restored (RELEASE.md gate).
