@@ -5,6 +5,7 @@
 // unitedcore/ and AngelAgent/ submodules initialized (post-rename paths; shiftbeat -> unitedcore Nov 2026) (depth 1 is enough).
 // Exit 0 = equal, 1 = drift (with a human-readable diff), 2 = setup error.
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 
 function gitlink(cwd, path) {
 	try {
@@ -59,22 +60,33 @@ for (const p of pairs) {
 // does not fail the gate. Paths are enumerated from .gitmodules so new
 // submodules are covered without editing this file.
 function checkoutHead(path) {
+	// Walk-up guard: git rev-parse in a plain subdirectory silently climbs to the
+	// nearest parent repo and returns ITS HEAD, which made nested drift lines
+	// report phantom "checkout" shas (caught live: unitedcore/aicrm showed
+	// unitedcore's own HEAD). A real checkout always has .git in its root (a dir,
+	// or the gitfile submodules use), so require it before trusting rev-parse.
+	if (!existsSync(`${path}/.git`)) return null;
 	try {
 		return execFileSync("git", ["-C", path, "rev-parse", "HEAD"], {
 			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
 		}).trim();
 	} catch {
 		return null;
 	}
 }
 
-function currencySweep(label, repoDir) {
+function currencySweep(label, repoDir, depth = 0) {
+	// Depth cap: the known nesting is workspace -> unitedbeats -> unitedcore ->
+	// AngelAgent (4 levels of labels); anything deeper is pathological (vendored
+	// trees like jdk/llvm have no submodules, so recursion usually stops at 2).
+	if (depth > 3) return;
 	let names;
 	try {
 		const out = execFileSync(
 			"git",
 			["-C", repoDir, "config", "-f", ".gitmodules", "--get-regexp", "submodule.*.path"],
-			{ encoding: "utf8" },
+			{ encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
 		).trim();
 		names = out.split("\n").filter(Boolean).map((l) => l.split(/\s+/)[1]);
 	} catch {
@@ -109,6 +121,10 @@ function currencySweep(label, repoDir) {
 				`SYNC ${label}/${name}: checkout=${head.slice(0, 9)} != pin=${pin.slice(0, 9)} - ${origin}.`,
 			);
 		}
+		// Submodules inside submodules drift the same way and were invisible to
+		// the two-level sweep; recurse whenever the child has its own .gitmodules
+		// (currencySweep returns silently when it does not).
+		currencySweep(`${label}/${name}`, `${repoDir}/${name}`, depth + 1);
 	}
 }
 
