@@ -2,7 +2,7 @@
 // Pin-equality check (docs/STRUCTURE.md rule 1): the nested pin and the direct
 // pin for the same repo must record the same commit, or the two checkout paths
 // silently test different code. Run from the unitedbeats repo root; requires
-// shiftbeat/ and AngelAgent/ submodules initialized (depth 1 is enough).
+// unitedcore/ and AngelAgent/ submodules initialized (post-rename paths; shiftbeat -> unitedcore Nov 2026) (depth 1 is enough).
 // Exit 0 = equal, 1 = drift (with a human-readable diff), 2 = setup error.
 import { execFileSync } from "node:child_process";
 
