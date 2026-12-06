@@ -18,6 +18,8 @@
 
 **Open for owner:** demo debrief (Kennedy ask), root `.gitignore` vs memory-tracking rule tension (uncommitted, other lane's work), Lum's 3 brokerages, $1 Mercury test charge, `UB_SUBMODULE_TOKEN`.
 
+**Retention hazard (2026-12-06 late, Tier-3 sweep):** an estate-wide UNSTAGED deletion sweep is in flight — bobsgameweb (56 files incl. `.tormentnexus/agent_memory/memories.json`, imported sessions, `data/maps/*`), aimoneymachine_site (`orchestrator/hustle.db`), workspace root earlier (Hetzner SQL backup, hymnmania DBs). All blobs intact in HEAD (verified) — safe ONLY while the deletions stay unstaged. **Do NOT `git add .` in these repos.** If the sweep is intentional sanitization, the right mechanism is `git rm --cached` + .gitignore (its own Protocol #378 comment acknowledges gitignore alone doesn't untrack). Left untouched (non-interference); owner ruling needed.
+
 ## 2026-12-05 (verify-gate fix + branch reconciliation, pi lane)
 
 - **Node 22 -> 24 broke the AngelAgent verify gate**: the unchanged parser expected classic TAP (# tests 70) but v24 non-TTY emits spec (U+2139 tests 70) -> blind FAIL on 70/70-passing suites. Fixed format-agnostically (AngelAgent b1ae1e2, on top of the lane test overhaul 34c7af0). verify-all ALL GREEN restored (RELEASE.md gate).
