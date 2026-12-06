@@ -29,7 +29,7 @@ unitedbeats_hypernexus_gtm/             robertpelloni/unitedbeats_hypernexus_gtm
 ├── educational_video_pipeline/         robertpelloni/educational_video_pipeline (v0.3.0 — AI educational videos -> YouTube/TikTok/IG/X; feature branches all merged into main as of Dec 5 2026)
 ```
 
-Also remote-only (not cloned locally yet): `robertpelloni/mcp-video-editor-plugins` — Top-20 MCP video editor collection (Bobbi lane, 6-part series begun Dec 2026; `main` only, no feature branches).
+├── mcp-video-editor-plugins/           robertpelloni/mcp-video-editor-plugins (Top-20 MCP video editor collection — series 6/6 landed Dec 6; 20 submodules: base/ = kajisho5/ffmpeg-skill vendored + 19 reference repos; cloned to workspace Dec 6 2026)
 
 The same projects are also direct submodules of `robertpelloni/workspace` (`unitedbeats/`, `unitedcore/`, `AngelAgent/`, `HyperNexus/`, plus the websites) so any lane can reach any level without a recursive clone.
 
