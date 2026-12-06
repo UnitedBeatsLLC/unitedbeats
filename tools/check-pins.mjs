@@ -50,4 +50,55 @@ for (const p of pairs) {
 		);
 	}
 }
+
+// Checkout-currency sweep (added 2026-12-06): rule 1 keeps the two PINS equal,
+// but nothing was watching pin vs the actual checkout, which is where this
+// session's real drift appeared (and where root-level pins lagged behind pushed
+// work). WARN-only on purpose: a submodule checkout legitimately differs from
+// its pin while a lane is mid-work; the signal says "bump when verified", it
+// does not fail the gate. Paths are enumerated from .gitmodules so new
+// submodules are covered without editing this file.
+function checkoutHead(path) {
+	try {
+		return execFileSync("git", ["-C", path, "rev-parse", "HEAD"], {
+			encoding: "utf8",
+		}).trim();
+	} catch {
+		return null;
+	}
+}
+
+function currencySweep(label, repoDir) {
+	let names;
+	try {
+		const out = execFileSync(
+			"git",
+			["-C", repoDir, "config", "-f", ".gitmodules", "--get-regexp", "submodule.*.path"],
+			{ encoding: "utf8" },
+		).trim();
+		names = out.split("\n").filter(Boolean).map((l) => l.split(/\s+/)[1]);
+	} catch {
+		return; // no .gitmodules at this level - skip silently (e.g. deep clones)
+	}
+	for (const name of names) {
+		const pin = gitlink(repoDir, name);
+		const head = checkoutHead(`${repoDir}/${name}`);
+		if (!pin) continue;
+		if (!head) {
+			console.log(`SYNC ${label}/${name}: pin=${pin.slice(0, 9)} (checkout not initialized)`);
+		} else if (head !== pin) {
+			console.log(
+				`SYNC ${label}/${name}: checkout=${head.slice(0, 9)} != pin=${pin.slice(0, 9)} - bump the pin once verified (or the pin legitimately holds a remote tip when local history is push-blocked, cf. HyperNexus).`,
+			);
+		}
+	}
+}
+
+currencySweep("unitedbeats", ".");
+// Parent workspace level (robertpelloni/workspace) - only when we are nested
+// inside it; keeps the tool working when unitedbeats is cloned standalone.
+if (checkoutHead("..") && gitlink("..", "unitedbeats")) {
+	currencySweep("workspace", "..");
+}
+
 process.exit(failed ? 1 : 0);
