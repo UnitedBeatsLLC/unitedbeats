@@ -17,6 +17,8 @@ node tools/check-pins.mjs        # MUST print OK for every pair (nested == direc
 Plus, when touching the corresponding code:
 
 ```bash
+node tools/check-tests.mjs                        # runs ALL game suites + parses results (use this)
+# fallback, per repo by hand:
 node --test --prefix masterbeat/game        # or: cd masterbeat/game && npm test
 cd hyperbeat/game && npm test
 cd dance/game && npm test
