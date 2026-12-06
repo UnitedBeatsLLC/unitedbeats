@@ -87,8 +87,26 @@ function currencySweep(label, repoDir) {
 		if (!head) {
 			console.log(`SYNC ${label}/${name}: pin=${pin.slice(0, 9)} (checkout not initialized)`);
 		} else if (head !== pin) {
+			// Classify the drift before advising: a checkout whose HEAD is contained
+			// in SOME remote-tracking ref is pushed work (pin bump is reproducible);
+			// one with no remote ref containing it is local-only history - pinning
+			// that would break clones (the HyperNexus push-blocked trap). Purely
+			// uncommitted work never reaches rev-parse HEAD anyway.
+			let origin = "LOCAL-ONLY - do not pin; push first (or the pin legitimately holds the remote tip, cf. HyperNexus)";
+			try {
+				const refs = execFileSync(
+					"git",
+					["-C", `${repoDir}/${name}`, "for-each-ref", "--contains", head, "refs/remotes/"],
+					{ encoding: "utf8" },
+				).trim();
+				if (refs) {
+					origin = `pushed (on ${refs.split("\n")[0].split(/\s+/).pop()}) - pin bump safe once verified`;
+				}
+			} catch {
+				/* keep LOCAL-ONLY verdict */
+			}
 			console.log(
-				`SYNC ${label}/${name}: checkout=${head.slice(0, 9)} != pin=${pin.slice(0, 9)} - bump the pin once verified (or the pin legitimately holds a remote tip when local history is push-blocked, cf. HyperNexus).`,
+				`SYNC ${label}/${name}: checkout=${head.slice(0, 9)} != pin=${pin.slice(0, 9)} - ${origin}.`,
 			);
 		}
 	}
