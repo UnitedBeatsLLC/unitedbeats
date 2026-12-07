@@ -160,3 +160,6 @@ robertpelloni/ddc remote tip was wiped to README-only by the Protocol #277 sync 
 
 ## Simply-Love recovery ref (2026-12-07, pi lane)
 Branch `recovery/pre-protocol-336` pushed to robertpelloni/Simply-Love-SM5 (= a2096df0, the rich pre-wipe state: theme + docs snapshot) — the recovery path regardless of whether the Protocol #336 wipe was deliberate. **Heal decision still open with Robert**: if glitch, restore from that ref (ddc-style); if deliberate, the empty `itgmania-release` tip stays as-is. bobmani nested checkout (9-vs-62 flag) still absent — re-evaluates when restored.
+
+## Simply-Love wipe RESOLVED (2026-12-07, pi lane)
+Glitch confirmed by parent topology (the Protocol #261 "track docs/config (1153 files)" commit is an EMPTY TREE; #336 merged it over the theme) and **healed**: `14b2209e` on `itgmania-release` (tree restored from 06a56f5f, wipe preserved at 1d16f8d8). Correct recovery ref: **recovery/pre-wipe-theme** -> 06a56f5f. Caveat: `recovery/pre-protocol-336` is MISLABELED (points at the empty a2096df0; force-push to fix was policy-blocked). Broader lesson: Protocol track steps can commit EMPTY trees while reporting file counts — tree-check any Protocol sync merge before import (check-pins.mjs treeHealth does this automatically now).
