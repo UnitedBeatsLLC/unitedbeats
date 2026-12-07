@@ -76,6 +76,62 @@ function checkoutHead(path) {
 	}
 }
 
+function treeHealth(label, path) {
+	// Wipe detector (learned from the ddc 88ec337 incident, 2026-12-07): a sync
+	// automation deleted a repo's whole remote tree down to a README stub.
+	// Signature: the remote's default-branch tree carries a fraction of the
+	// entries the common ancestor had. Comparing against the MERGE-BASE (not
+	// local HEAD) is deliberate: a remote that is merely behind unpushed local
+	// work is healthy and must not alarm, while a wiped tip drops most of the
+	// ancestor's entries and must. WARN semantics - verify, don't fail.
+	if (!existsSync(`${path}/.git`)) return;
+	let ref = null;
+	try {
+		ref = execFileSync("git", ["-C", path, "symbolic-ref", "refs/remotes/origin/HEAD"], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		}).trim();
+	} catch {
+		/* fall through to conventional names */
+	}
+	if (!ref) {
+		for (const fb of ["refs/remotes/origin/main", "refs/remotes/origin/master"]) {
+			try {
+				execFileSync("git", ["-C", path, "rev-parse", "--verify", "--quiet", fb], {
+					stdio: ["ignore", "ignore", "ignore"],
+				});
+				ref = fb;
+				break;
+			} catch {
+				/* try next */
+			}
+		}
+	}
+	if (!ref) return;
+	const count = (rev) =>
+		execFileSync("git", ["-C", path, "ls-tree", rev, "--name-only"], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		})
+			.trim()
+			.split("\n").filter(Boolean).length;
+	try {
+		const base = execFileSync("git", ["-C", path, "merge-base", "HEAD", ref], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		}).trim();
+		const baseN = count(base);
+		const remoteN = count(ref);
+		if (baseN >= 4 && remoteN * 2 < baseN) {
+			console.log(
+				`WIPE-SUSPECT ${label}: ${ref.replace("refs/remotes/", "")} tree has ${remoteN} top-level entries vs ${baseN} at the common ancestor - do not merge; verify the remote first (cf. ddc 88ec337, healed e4bcdc7).`,
+			);
+		}
+	} catch {
+		/* no common history or unreadable tree - skip silently */
+	}
+}
+
 function currencySweep(label, repoDir, depth = 0) {
 	// Depth cap: the known nesting is workspace -> unitedbeats -> unitedcore ->
 	// AngelAgent (4 levels of labels); anything deeper is pathological (vendored
@@ -121,18 +177,22 @@ function currencySweep(label, repoDir, depth = 0) {
 				`SYNC ${label}/${name}: checkout=${head.slice(0, 9)} != pin=${pin.slice(0, 9)} - ${origin}.`,
 			);
 		}
-		// Submodules inside submodules drift the same way and were invisible to
-		// the two-level sweep; recurse whenever the child has its own .gitmodules
-		// (currencySweep returns silently when it does not).
+		// Wipe-signature check per checkout (see treeHealth) + recurse into
+		// submodules inside submodules, which drift the same way and were
+		// invisible to the two-level sweep (currencySweep returns silently
+		// when the child has no .gitmodules).
+		if (head) treeHealth(`${label}/${name}`, `${repoDir}/${name}`);
 		currencySweep(`${label}/${name}`, `${repoDir}/${name}`, depth + 1);
 	}
 }
 
 currencySweep("unitedbeats", ".");
+treeHealth("unitedbeats", ".");
 // Parent workspace level (robertpelloni/workspace) - only when we are nested
 // inside it; keeps the tool working when unitedbeats is cloned standalone.
 if (checkoutHead("..") && gitlink("..", "unitedbeats")) {
 	currencySweep("workspace", "..");
+	treeHealth("workspace", "..");
 }
 
 process.exit(failed ? 1 : 0);
