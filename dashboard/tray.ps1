@@ -18,8 +18,31 @@ $Apps = @(
 )
 $script:Running = @{}  # name -> Process
 
+# Windows env quirk: when both 'Home' and 'HOME' exist (user-scope 'HOME' set via
+# setx while another tool defines 'Home'), Start-Process throws
+# "Item has already been added. Key in dictionary: 'Home' Key being added: 'HOME'".
+# Dedupe once at startup - caught live 2026-12-06 when relaunching the services
+# by hand; the tray's own Start-App would hit the same wall.
+if ((Test-Path Env:Home) -and (Test-Path Env:HOME)) { Remove-Item Env:HOME -ErrorAction SilentlyContinue }
+
 function Start-App($app) {
   if ($script:Running.ContainsKey($app.Name) -and -not $script:Running[$app.Name].HasExited) { return }
+  # Port-first reality check: services started outside the tray (session
+  # restarts, manual launches) own the port but are invisible to
+  # $script:Running - starting a second copy would only fail to bind. ADOPT
+  # the live listener so per-app Stop / Stop All manage it like our own child.
+  $ownerPid = $null
+  try {
+    $ownerPid = (Get-NetTCPConnection -LocalPort $app.Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess
+  } catch {}
+  if ($ownerPid) {
+    $ext = Get-Process -Id $ownerPid -ErrorAction SilentlyContinue
+    if ($ext) {
+      $script:Running[$app.Name] = $ext
+      Write-Host "ADOPTED $($app.Name) pid=$($ext.Id) (already listening on :$($app.Port) from outside the tray - Stop now manages it)"
+      return
+    }
+  }
   if (-not (Test-Path $app.Work)) { Write-Host "MISSING: $($app.Work)"; return }
   $out = Join-Path $LogDir ("{0}.out.log" -f ($app.Name -replace ' ', '_'))
   $err = Join-Path $LogDir ("{0}.err.log" -f ($app.Name -replace ' ', '_'))
@@ -34,6 +57,19 @@ function Stop-App($app) {
   $p = $script:Running[$app.Name]
   if ($p -and -not $p.HasExited) { $p.Kill(); $p.WaitForExit(3000) | Out-Null }
   $script:Running.Remove($app.Name)
+  # Fallback to the port owner: if we tracked nothing (or our child died while
+  # an external process took the port), stop whatever still listens so
+  # "Stop All" genuinely frees the ports. The ports ARE the app identity here
+  # (4173-4176), so port ownership is the correct kill target.
+  $ownerPid = $null
+  try {
+    $ownerPid = (Get-NetTCPConnection -LocalPort $app.Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess
+  } catch {}
+  if ($ownerPid) {
+    Stop-Process -Id $ownerPid -Force -ErrorAction SilentlyContinue
+    Write-Host "STOPPED $($app.Name) (external pid=$ownerPid on :$($app.Port))"
+    return
+  }
   Write-Host "STOPPED $($app.Name)"
 }
 function Stop-All { foreach ($a in $Apps) { Stop-App $a } }
