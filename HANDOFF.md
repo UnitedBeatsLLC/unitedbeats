@@ -175,3 +175,6 @@ Old `master` line of robertpelloni/bobmani went 8,960 files -> 46 -> branch dele
 
 ## bobmani recovery search EXHAUSTED (2026-12-07, pi lane)
 Full sweep completed - do not repeat: checked workspace/bobmani, MilkDrop3/bobmani, bobsaver/geiss/bobmani (all clean scaffold-era histories), .git/modules/{,MilkDrop3/,MilkDrop3_fix/}modules/bobmani stores (clean), bobsaver/MilkDrop3/bobmani + bobsaver_fix/MilkDrop3/bobmani + geiss/bobmani (EMPTY placeholder dirs), fsck unreachable (nothing), CHANGELOG/scaffold docs (no recorded shas). The 8,960-file old-master tree is gone from every local source. **Remaining routes if Robert wants it back: (a) GitHub support request for the deleted `master` branch of robertpelloni/bobmani (backend may still hold it), (b) the vanished nested checkout `MilkDrop3/bobmani/bobmani` returning via lane churn.** Otherwise treat the re-scaffold as deliberate and close.
+
+## Tray lifecycle fixed (2026-12-07, pi lane)
+tray.ps1: env-dedupe (the Home/HOME Start-Process crash), port-adoption (externally-started services become Stoppable), port-owner fallback in Stop-App. Old tray had exited on its own; patched tray relaunched as PID 61848. Note: adoption happens on Start-All/per-app Start clicks (menu-driven), so the four hand-started services become tracked on first menu use.
