@@ -123,9 +123,30 @@ function treeHealth(label, path) {
 		const baseN = count(base);
 		const remoteN = count(ref);
 		if (baseN >= 4 && remoteN * 2 < baseN) {
-			console.log(
-				`WIPE-SUSPECT ${label}: ${ref.replace("refs/remotes/", "")} tree has ${remoteN} top-level entries vs ${baseN} at the common ancestor - do not merge; verify the remote first (cf. ddc 88ec337, healed e4bcdc7).`,
-			);
+			// Tiebreaker: top-level shrink alone cannot tell a wipe from a
+			// restructure (litellm collapsed 69 dirs into 13 with every file
+			// still present). A wipe deletes the FILES; a restructure keeps them
+			// under fewer directories. Compare recursive entry counts to split
+			// the two before alarming.
+			const rcount = (rev) =>
+				execFileSync("git", ["-C", path, "ls-tree", "-r", rev, "--name-only"], {
+					encoding: "utf8",
+					stdio: ["ignore", "pipe", "ignore"],
+				})
+					.trim()
+					.split("\n").filter(Boolean).length;
+			const baseR = rcount(base);
+			const remoteR = rcount(ref);
+			const who = ref.replace("refs/remotes/", "");
+			if (remoteR * 2 < baseR) {
+				console.log(
+					`WIPE-SUSPECT ${label}: ${who} has ${remoteN} top-level entries vs ${baseN} at the common ancestor AND files dropped ${remoteR} vs ${baseR} - do not merge; verify the remote first (cf. ddc 88ec337, healed e4bcdc7).`,
+				);
+			} else {
+				console.log(
+					`RESTRUCTURE-NOTE ${label}: ${who} collapsed top-level dirs (${remoteN} vs ${baseN}) but files survive (${remoteR} vs ${baseR}) - reorganization, not a wipe.`,
+				);
+			}
 		}
 	} catch {
 		/* no common history or unreadable tree - skip silently */
