@@ -1,5 +1,9 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-08 (rename lane health check: ALIVE and shipping — gate holds)
+
+- **The `aicrm -> coreconsole` operation is NOT stalled** — it is a multi-day dual-name transition with active development inside it. Evidence 2026-12-08 evening: coreconsole shipped `v0.14.22` (5 handlers migrated to `requireBrokerageSession`) + `v0.14.23` (auth `sessionTenantId` dedupe); aicrm merged `upstream/main` (ort strategy) + a QA fix verified 66/66. Checkouts advanced again (`ab431de74`, `30ed8b0f4`). The staged rename in UnitedCore is the lane's working layout, not a half-finished commit. **Hands-off and the absorption gate both remain correct** — do not interrupt live security/auth work to add submodules; re-check for settle, or for the lane to announce completion.
+
 ## 2026-12-07 (intake archives done; corruption family = 3rd incident)
 
 - **Absorption intake executed** (ruling #1, duplicates -> archive refs): all 9 duplicate sets classified + preserved — 6 archive branches pushed across bobsaver/bobfilez/bg/bob_and_lum_sitcom remotes (see the Intake-results table in `docs/ABSORPTION-PLAN-2026-12-07.md`). Highlights: `bg_fix/bobsgameonlinejava`'s unpushed HEAD `d111f7f` is now published; `HyperNexus/bob_and_lum_sitcom` was an UNTRACKED twin (`??`) preserved as a snapshot.
