@@ -1,5 +1,10 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-07 (later: Live-Lane guardrail landed; L2 fact-write path degraded)
+
+- **Live-Lane Operation Guardrail added** (workspace `AGENTS.md`, `7709a668e`): check-pins' "pin drift - pin bump safe once verified" is a HYPOTHESIS, not authorization — `git status` the submodule AND superproject before any pin bump or pull; staged renames / modified `.gitmodules` / moving checkouts across checks = an active lane, HANDS OFF. Born from 3+ cycles of correctly standing down from the UnitedCore `aicrm -> coreconsole` rename while its chain kept advancing.
+- **Kernel-side finding (open, for the kernel lane): L2 fact writes time out even with Ollama UP.** Ollama was down again (its absence blocks the embedding-gated write path — the recorded gotcha); restarted it (probe `HTTP=200`). But `hypernexus_add_fact` still timed out 3× and memory search verified each time that nothing landed. Reads are fine; the write path has a **second bottleneck beyond backend-down** — suspects: the kernel's write-path budget vs. cold embedding-model load after an Ollama restart, or a stale connection pool. Nothing lost (the lesson is in git + here), but `add_fact` writes need kernel-lane investigation.
+
 ## 2026-12-07 (STEP-2 branch sweep triaged: one live lane found, two non-issues confirmed)
 
 The Executive-Protocol STEP-2 freshness sweep (branches with commits not on main, all repos) produced three findings — only one needed action, and it was *standing down*:
