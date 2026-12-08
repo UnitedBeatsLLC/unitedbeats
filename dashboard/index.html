@@ -36,7 +36,7 @@
   <h1>UNITED <span>BEATS</span> — CONTROL CENTER</h1>
   <div class="sub">One page for the whole company, ordered by value: revenue line first, then production, games, the scoreboard that actually matters, ops, and docs.
   Hover anything <span class="tip" title="Dotted underline = an explanation is attached to this exact element.">underlined</span> for detail.
-  Local servers start from the tray (<span class="tip" title="powershell -ExecutionPolicy Bypass -File dashboard\tray.ps1 — Windows tray icon: Start All / Stop All / per-app Start-Stop-Open / Open Dashboard / Quit (stops every server this tray started, then exits). Servers run at BelowNormal priority with watchable logs in %TEMP%\ub_logs.">tray.ps1</span>) or the buttons on each card.</div>
+  Local servers start from the tray (<span class="tip" title="powershell -ExecutionPolicy Bypass -File dashboard\tray.ps1 — Windows tray icon: Start All / Stop All / per-app Start-Stop-Open / Open Dashboard / Quit. Stop and Quit free the app ports entirely (4173-4176): the tray adopts services started elsewhere (agent sessions, manual launches) and stops whatever holds a port, not just its own children. Servers run at BelowNormal priority with watchable logs in %TEMP%\ub_logs.">tray.ps1</span>) or the buttons on each card.</div>
 </header>
 
 <nav>
@@ -150,6 +150,7 @@
     <ul class="feat">
       <li>AngelAgent API <span class="st" data-health="http://localhost:4173/api/health">4173</span> · logs in <code>%TEMP%\ub_logs</code></li>
       <li>MasterBeat <span class="st" data-health="http://localhost:4174/">4174</span> · HyperBeat <span class="st" data-health="http://localhost:4175/">4175</span> · DANCE <span class="st" data-health="http://localhost:4176/">4176</span></li>
+      <li><span class="tip" title="node tools/check-pins.mjs (from the unitedbeats repo root) — three estate checks in one pass: pin-pair equality, checkout drift classified pushed-vs-local-only, and the remote tree-health wipe detector (merge-base comparison + file-count tiebreaker). WARN-only; exit 1 = pin drift. Run it after any submodule work.">Estate gate</span> — pin drift · checkout sync · wipe detector</li>
       <li>HyperNexus kernel <span class="st" data-health="http://localhost:7778/health">7778</span> · LiteLLM sidecar <span class="st" data-health="http://localhost:4000/">4000</span></li>
       <li>Edge CDP <span class="st" id="cdp-status">9222 checking…</span> <span class="tip" title="Live-probed at http://localhost:9222/json/version. msedge must run with --remote-debugging-port=9222 for the muse.ai/Gemini/ChatGPT browser lanes to attach. Without it this shows down — never a false green.">what this is</span></li>
     </ul>
