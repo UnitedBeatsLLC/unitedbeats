@@ -1,5 +1,7 @@
 # Version
 
+**1.3.8** - 2026-12-07 (night). Estate consolidation arc: absorption plan approved (15 repos -> games/apps/websites/media groups; 3 owner rulings), TormentNexus legacy recovered (HyperNexus `recovery/tormentnexus-legacy-2026-12-07`, 8,575 files), intake archives executed (6 archive branches + L: copy; corruption survivor double-preserved), 3rd corruption incident bounded (bobsaver_fix object store; 10/10 core clones clean). See CHANGELOG.md.
+
 **1.3.7** - 2026-12-07 (later). Infra hardening & doctrine: Live-Lane Operation Guardrail (AGENTS.md `7709a668e`), L2 memory-write budget fix (HyperNexus `7bb818f2b7` — writes were on the 2.5s hot-path budget), STEP-2 sweep triaged (live rename lane protected), Ollama restart + check-first gotcha, debrief-derived IDEAS rows. See CHANGELOG.md.
 
 **1.3.6** - 2026-12-07. Recovery & resilience day: bobmani fully recovered (L: archive 10,523 files + GitHub `recovery/pre-rescaffold-tree` = 4fa13b15), the deletion-staged C-cleanup profile snapshot preserved + inventoried, pi-addon memory timeout fix (f9fe8f7f) + split-remote gotcha, kernel degradation cluster root-caused (Ollama down), demo debrief recorded + kit gains the beat-0 fear-rebuttal rule. See CHANGELOG.md.
