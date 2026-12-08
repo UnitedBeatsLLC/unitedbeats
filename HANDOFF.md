@@ -1,5 +1,13 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-07 (STEP-2 branch sweep triaged: one live lane found, two non-issues confirmed)
+
+The Executive-Protocol STEP-2 freshness sweep (branches with commits not on main, all repos) produced three findings — only one needed action, and it was *standing down*:
+
+1. **`workspace/coreconsole` + `workspace/aicrm` "pin drift" is an active lane's in-flight rename, NOT drift.** UnitedCore's working tree holds a staged `aicrm -> coreconsole` (.gitmodules) and its local `main` sits 90 behind pushed lane work (AngelAgent pin advances, v1.12.34 release, 869-line dashboard/tooling batch). The check-pins verdicts ("pin bump safe once verified") are superseded by this verification: **do not pull UnitedCore or bump those pins while the rename is in flight** — re-check once its `git status` is clean, then fast-forward and let the pin chain follow.
+2. **HyperNexus's 24 non-main branches are preserved history, not unmerged features**: `github/hn2old-merge` (3,849 = the old rewrite lineage), `tmp/sync-*` (402/401/1 unique commits but ZERO unique file content — sync scaffolding, exactly the empty-merge pattern the AGENTS.md guardrail names), `github/archive/cloud-dashboard-mcp-sse-*` (archived experiment), and the split-remote `default-placeholder` refs. Nothing there belongs in `main`.
+3. **unitedbeats / AngelAgent / bobmani fully absorbed** (0 non-main branches, 0 unique commits).
+
 ## 2026-12-06 (E2E recovery: node_modules damage chain + orphaned-server trap, pi lane)
 
 **What happened:** a full dual-agent E2E audit of the aicrm demo target (`localhost:3010/aicrm` — the documented demo topology per DEMO_RUNBOOK) uncovered a badly damaged `unitedcore/aicrm/node_modules` — five distinct casualties, all healed from workspace donors since registry TLS is broken on this machine (`ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION` to npmjs + font CDNs; github.com unaffected):
