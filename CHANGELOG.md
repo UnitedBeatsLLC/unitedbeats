@@ -1,5 +1,13 @@
 # Changelog — unitedbeats
 
+## 1.3.5 - 2026-12-06 (estate-safety pass: tray lifecycle, triple gate, protocol guards, wipes healed)
+
+- **Tray lifecycle fixed** (`dashboard/tray.ps1`): Stop/Quit no longer orphan services started outside the tray — the tray now adopts processes by port and frees all four app ports (4173-4176), not just its own children. All services are sourced only via tray/start-local (CWD fixes killed the orphaned postinstall drainers); watchers restarted on the recovered ports 3010/3011; 5-user FFA stress on 4173 passed clean.
+- **check-pins tripled** (`tools/check-pins.mjs`): checkout-drift detection classified pushed vs LOCAL-ONLY (each repo ends classified, never a mystery), the remote tree-health wipe detector (merge-base comparison + file-count tiebreaker against spurious empty-tree commits on shared remotes), and a recursive currencySweep to depth 3.
+- **Protocol guardrails**: `patch_protocol_merge_guard.py` (blocks empty/shrunk merge sources) + `patch_protocol_push_guard.py` (blocks pushes of shrunken trees) wired into both sync_protocol scripts; AGENTS.md carries the doctrine; sync_protocol_cleanup.py deletes no bundles; full bundle provenance preserved.
+- **Two remote wipes healed**: ddc (Protocol #277 deleted 5397 files — heal-forward merge, full tree restored, wiped state reachable at 88ec337) and Simply-Love-SM5 (glitchtip branch — healed plus `refs/keep/recovery-unitedbeats-wipe-fix` recovery ref; whole-repo release bundles regenerated as the portable backup). bobmani's wipe root-caused to a pre-fleet autonomous session; its tree is unrecoverable locally (GitHub Support ticket is the remaining option) and the incident is documented in AGENTS.md.
+- **Estate hygiene**: `.bashrc` deduped to one guarded mamba block (backup kept); 6× delivery-history duplicates archived from the council directory; detection parity (find-new-commits-fixes uses the shim + mcp-wrapped memory_store); jdk hygiene commits pushed (d912683f3); dashboard audit (tray tooltip corrected to real semantics, estate gate surfaced on the ops card).
+
 ## 1.3.4 - 2026-12-05 (demo kit complete; docs governance; Node-24 verify-gate fix)
 
 - **Demo kit complete**: DEMO_STORY/RUNBOOK/PLAYBOOK + prewarm GO/NO-GO tool + canonical fallback deck (15-contact reset, story-consistent — Greg Patterson lands live at 4:00:28, so he is purged from the seed), all five beats verified through real UI and API.
