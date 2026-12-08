@@ -24,6 +24,9 @@ Every company idea in one place, with its status. Authoritative for *what exists
 | Gods'-eye-view course | $20k premium cohort (strategy doc Tier 1) | PARKED in current plan |
 | Rhythm-game arm (bobmani et al.) | Brand/community; unified music-game platform someday | PARKED — hygiene until playable demos |
 | MasterBeat | IIDX-inspired piano BMS game (7K+scratch) above the engine repos (beatoraja/KSM/SuperSaber/etc.) | BUILDING — v0.1.0 playable web core shipped 2026-11-24 (`masterbeat/` submodule) |
+| Fear-rebuttal onboarding surface | Every AI artifact carries a plain-language provenance note + visible human-approval gate — turns the demo's beat-0 rule into product UX | IDEA — from the Dec-4 debrief: the wall was fear, not features |
+| "Prove it on your own data" trial | 7-day supervised pilot on THEIR leads; every output waits for their approval — answers "do I need this?" with their own numbers | IDEA — outcome-language offer, no feature tour |
+| Holiday-timing drip | The graceful "after the holidays" door made automatic: 3-touch January re-engagement for timing-objecting prospects | IDEA — the objection was timing, so give timing a landing |
 
 ## Reviewer proposals (not adopted — Robert decides)
 
