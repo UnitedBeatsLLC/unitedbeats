@@ -19,6 +19,22 @@ workspace AGENTS.md — do not restructure mid-flight).
 4. **Naming:** path under the umbrella uses the repo name as-is; brand-vs-repo-name goes in
    STRUCTURE.md per the established rename convention.
 
+## Intake results (2026-12-07 — ruling #1 executed)
+
+Every duplicate set classified and preserved; nothing deleted:
+
+| Set | State | Archive ref |
+|---|---|---|
+| bobsaver_fix | workdir object store DESTROYED (37,735 bad pointers; even HEAD's tree unreadable) | `archive/bobsaver_fix-workdir-2026-12-07` (519M root-commit snapshot, 42,707 files) + `L:\_archive\bobsaver_fix-WORKDIR-PRESERVED-2026-12-07` (655M) |
+| bobfilez_fix | healthy clone, 7 uncommitted | `archive/bobfilez_fix-workdir-2026-12-07` |
+| bg_fix | healthy clone, 2 uncommitted | `archive/bg_fix-workdir-2026-12-07` |
+| bg_fix/bobsgameweb | healthy, 58 uncommitted | `archive/bobsgameweb-twin-workdir-2026-12-07` |
+| bg_fix/bobsgameonlinejava | healthy, 3 uncommitted + unpushed HEAD | `archive/bobsgameonlinejava-twin-workdir-2026-12-07` (publishes d111f7f) |
+| HyperNexus/bob_and_lum_sitcom | UNTRACKED twin in HyperNexus (48 diffs) | `archive/bob_and_lum_twin-2026-12-07` |
+| HyperNexus/{newz,dao,bobfilez} | tracked in HyperNexus git — safe in history | (diff-reconcile at batch time) |
+| bobsaver_light | ghost clone (566M objects, zero commits, same remote as bobsaver) | nothing at risk — cleanup note only |
+| workspace-temp/superdawmcp | empty husk (0 bytes) | nothing to preserve |
+
 ## Groups & targets
 
 ### 1. `games/` — bobsgame family (the `bg` line; siblings of the recovered bobmani tree)
