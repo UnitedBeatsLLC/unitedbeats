@@ -1,0 +1,83 @@
+# Absorption Plan — workspace → unitedbeats umbrella (2026-12-07)
+
+Robert's directive: bring the named workspace projects under the umbrella. All are real git
+repos on `github.com/robertpelloni/*` with active version-tagged histories. This plan is ready
+to execute **the moment the `aicrm -> coreconsole` rename lands** (live-lane guardrail in
+workspace AGENTS.md — do not restructure mid-flight).
+
+## Intake rules (apply to every repo)
+
+1. **Source of truth = the workspace-level repo whose `origin` matches the GitHub remote.** The
+   `*_fix` copies (`bobsaver_fix`, `bobfilez_fix`, `bg_fix`), nested twins (`HyperNexus/newz`,
+   `HyperNexus/dao`, `HyperNexus/bobfilez`, `HyperNexus/bob_and_lum_sitcom`), temp copies
+   (`workspace-temp/superdawmcp`) and second checkouts (`bobsaver_light` shares bobsaver's
+   remote) are DIFF-ED against the truth copy first. Any unique content is preserved as an
+   archive branch or `refs/keep/` ref. Archive, never delete.
+2. **Push before pinning.** A pin may only ever hold a pushed commit (published-only pins).
+3. **Pin order:** repo push → add gitlink in umbrella (group dir) → bump umbrella pin in the
+   workspace superproject. One commit per parent. Direct == nested equality via check-pins.
+4. **Naming:** path under the umbrella uses the repo name as-is; brand-vs-repo-name goes in
+   STRUCTURE.md per the established rename convention.
+
+## Groups & targets
+
+### 1. `games/` — bobsgame family (the `bg` line; siblings of the recovered bobmani tree)
+
+| Repo | Source (truth) | Target | Notes |
+|---|---|---|---|
+| bg | `workspace/bg` (origin `robertpelloni/bg`) | `games/bg` | bobsgameonlinejava — the family flagship. `bg_fix` diffed on intake |
+| bobsaver | `workspace/bobsaver` | `games/bobsaver` | v1.0.93 (VoC preset bridge). `bobsaver_light` = 2nd checkout of same remote; `bobsaver_fix` diffed |
+| bobble | `workspace/bobble` | `games/bobble` | "omnicore" engine/ui/mobile — confirm scope on intake |
+| bobcoin | `workspace/bobcoin` | `games/bobcoin` | + `bobcoin-consensus` subproject |
+| bobtorrent | `workspace/bobtorrent` | `games/bobtorrent` | supernode line |
+| bobfilez | `workspace/bobfilez` | `games/bobfilez` | v6.5.165 benchmark line. `bobfilez_fix` diffed; `HyperNexus/bobfilez` twin diffed |
+
+masterbeat / hyperbeat / dance stay at umbrella root for now (moving them churns every pin for
+cosmetics — optional later pass).
+
+### 2. `websites/` — web properties (existing group)
+
+| Repo | Source | Target | Notes |
+|---|---|---|---|
+| hyperporn | `workspace/hyperporn` | `websites/hyperporn` | confirm site-vs-app on intake |
+| realestatecrm | `workspace/realestatecrm` | `websites/realestatecrm`? or root | the aicrm donor/upstream; decide root (business chain) vs websites with Robert on intake |
+
+Already in: `websites/fwber`, `websites/aimoneymachine_site`, `websites/unitedbeats_site`,
+`websites/bobsgameweb` — no action.
+
+### 3. `apps/` — product/tool apps (new group)
+
+| Repo | Source | Target | Notes |
+|---|---|---|---|
+| hyperharness | `workspace/hyperharness` | `apps/hyperharness` | reusable CDP audit harness — directly useful to estate tooling |
+| superdawmcp | `workspace/superdawmcp` | `apps/superdawmcp` | v3.32.0; `workspace-temp` copy diffed |
+| multimousergy | `workspace/multimousergy` | `apps/multimousergy` | v0.1.113-alpha |
+| newz | `workspace/newz` | `apps/newz` | v1.0.16 Tauri/NSIS; `HyperNexus/newz` twin diffed |
+| dao | `workspace/dao` | `apps/dao` | v1.1.130; `HyperNexus/dao` twin diffed |
+
+### 4. `media/` — generation pipelines (new group)
+
+| Repo | Source | Target | Notes |
+|---|---|---|---|
+| bob_and_lum_sitcom | `workspace/bob_and_lum_sitcom` | `media/bob_and_lum_sitcom` | v1.8.14 gen_queue + whisper pipeline; `HyperNexus/` twin diffed |
+
+### 5. Business chain — already governed (no structural action)
+
+- **angelagent** (`AngelAgent/`) and **hypernexus** (`HyperNexus/`) are already umbrella
+  submodules at root. ✅
+- **aicrm / coreconsole** live under UnitedCore via the rename in flight — settle first.
+- **tormentnexus**: loose tree only (preserved inside `.hn-merge-tmp` / `.tmp-hypernexus-push`
+  archives). It is the HyperNexus lineage (the kernel's `TN_*` naming). NOT submodule-able as-is;
+  if wanted as a repo, extract history to a branch first (same pattern as
+  `recovery/pre-rescaffold-tree`). Default: leave as preserved history.
+
+## Execution order (after the rename gate opens)
+
+1. Rename lands → verify UnitedCore `git status` clean → fast-forward → pin chain re-equalizes.
+2. Intake sweeps (diff every `_fix`/twin/temp copy against its truth copy; preserve unique bits).
+3. Add groups + submodules in the order: `games/` (6) → `apps/` (5) → `websites/hyperporn` →
+   `media/` (1) → realestatecrm decision → tormentnexus extraction decision.
+4. Each batch: push repo → gitlink commit in umbrella → workspace pin bump → `node
+   tools/check-pins.mjs` green → `node tools/verify-all.mjs` green.
+5. STRUCTURE.md map + README + VERSION/CHANGELOG (this is a minor version bump: pin-set growth).
+6. Final push chain: repos → umbrella → workspace.
