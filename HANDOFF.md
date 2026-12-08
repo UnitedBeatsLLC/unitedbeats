@@ -1,5 +1,9 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-07 (absorption plan approved; tormentnexus recovered; rulings locked)
+
+- **Robert approved the workspace→umbrella absorption plan** (`docs/ABSORPTION-PLAN-2026-12-07.md`) for 15 repos (bobsaver/bobble/bobcoin/bobtorrent/bobfilez/bg → `games/`; hyperharness/superdawmcp/multimousergy/newz/dao → `apps/`; hyperporn + realestatecrm → `websites/`; bob_and_lum_sitcom → `media/`). All are live `github.com/robertpelloni/*` repos with version-tagged histories. **Rulings:** (1) duplicate copies (`_fix` dirs, HyperNexus/ twins, temp copies, shared-remote checkouts) → diffed against the truth copy, uniques preserved as archive refs, never deleted; (2) tormentnexus → recovery branch — **DONE this cycle**: `recovery/tormentnexus-legacy-2026-12-07` on HyperNexus (`361e415`, 8,575 files, both differing merge-temp trees preserved whole + PROVENANCE.md). (3) Execution gate unchanged: absorption batches fire only after the `aicrm -> coreconsole` rename lands (still in flight as of this entry; hands-off per the Live-Lane guardrail).
+
 ## 2026-12-07 (later: Live-Lane guardrail landed; L2 fact-write path degraded)
 
 - **Live-Lane Operation Guardrail added** (workspace `AGENTS.md`, `7709a668e`): check-pins' "pin drift - pin bump safe once verified" is a HYPOTHESIS, not authorization — `git status` the submodule AND superproject before any pin bump or pull; staged renames / modified `.gitmodules` / moving checkouts across checks = an active lane, HANDS OFF. Born from 3+ cycles of correctly standing down from the UnitedCore `aicrm -> coreconsole` rename while its chain kept advancing.

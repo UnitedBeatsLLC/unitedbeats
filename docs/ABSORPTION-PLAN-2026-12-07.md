@@ -66,10 +66,13 @@ Already in: `websites/fwber`, `websites/aimoneymachine_site`, `websites/unitedbe
 - **angelagent** (`AngelAgent/`) and **hypernexus** (`HyperNexus/`) are already umbrella
   submodules at root. ✅
 - **aicrm / coreconsole** live under UnitedCore via the rename in flight — settle first.
-- **tormentnexus**: loose tree only (preserved inside `.hn-merge-tmp` / `.tmp-hypernexus-push`
-  archives). It is the HyperNexus lineage (the kernel's `TN_*` naming). NOT submodule-able as-is;
-  if wanted as a repo, extract history to a branch first (same pattern as
-  `recovery/pre-rescaffold-tree`). Default: leave as preserved history.
+- **tormentnexus**: EXECUTED 2026-12-07 per Robert's ruling — preserved whole on HyperNexus
+  branch **`recovery/tormentnexus-legacy-2026-12-07`** (`361e415`, 8,575 files: the ~15-harness
+  adapter suite, `.tormentnexus` runtime dirs incl. `skills.db` + `data/tormentnexus.db`, the
+  compiled `tormentnexus-linux-amd64` kernel, the site landing, archives, ATLAS/MASTER_INDEX
+  docs). Both merge-temp trees preserved as separate subtrees (they DIFFER — adapters'
+  package.json diverge, `landing/tormentnexus.site` 117K vs 21M) per the archive-refs ruling:
+  never delete. PROVENANCE.md ships on the branch. Never merge into main; never delete.
 
 ## Execution order (after the rename gate opens)
 
