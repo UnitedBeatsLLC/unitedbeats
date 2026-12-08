@@ -68,6 +68,7 @@ thing that goes wrong. Target: 10 minutes of setup before guests arrive.*
 
 ## Post-demo (30 min, still warm)
 
+- **Debrief 2026-12-07 (logged):** outcome MIXED; room = Dan Kennedy, Sherry, Robert, Lum. The wall was AI fear ("don't understand AI, scared of it") + "do I need this?" + timing — price never surfaced. **Standing rule for the next demo: open with the fear-rebuttal (beat 0) before anything technical appears.** Full debrief + offer-gating note in `DEMO_STORY_2026-12-04.md`.
 - Note every stumble + what the room reacted to → back into DEMO_STORY for the next one.
 - If a name/lead came up: put it in the CRM live in front of them (the best possible demo).
 - Log the outcome (signature / follow-up date / no) in the pipeline — the December

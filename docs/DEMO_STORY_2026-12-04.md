@@ -74,3 +74,10 @@ The story is the product; the screen is the illustration.
 
 A principal says: *"Wait — it just did that by itself?"* — and then hears the price without
 flinching. Everything above exists to engineer those two moments.
+
+## Debrief — what actually happened (recorded 2026-12-07)
+
+- **Outcome: MIXED.** Room: **Dan Kennedy, Sherry, Robert, Lum** (+ prospects). One follow-up is expected and owed — the message is drafted and awaiting Robert's word to send.
+- **The wall was fear, not money.** Objections in the room's own words: **"do I need this?", "don't understand AI", "scared of it"**, plus timing. Price never came up. The audience-read above called "allergic to AI as a buzzword" — reality was stronger: genuine apprehension. Allergic can be won with a clever line; scared must be won with safety.
+- **Standing lesson for the next demo (BEAT 0):** open with the fear-rebuttal BEFORE any feature appears — "nothing to understand, nothing to be scared of; you never touch the AI, you just see the work already done." Then the pain beat, then the beats. Address "do I need this" in outcome language only (busywork handled, leads answered), never in feature language.
+- **Offer gating (post-debrief):** the $5,000 pilot form stays in the pocket until the room feels safe — reassurance first, the ask only after the fear is down. Timing objection gets a graceful "after the holidays" door that keeps the thread alive.
