@@ -4,13 +4,13 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 
 ## P0 — this week (corrected map: Hank is off the table; Dan Kennedy demo + Lum's names are the gates)
 
-- [ ] Robert: **Dan Kennedy demo (was Fri Dec 4) — debrief pending** — demo kit was verified end-to-end (all 5 beats via real UI+API, prewarm GO 7/7, fallback deck ready). Outcome unknown to agents: Robert reports how it went; follow-ups depend on it.
+- [x] Robert: **Dan Kennedy demo (Fri Dec 4) — debrief RECEIVED 2026-12-07 (MIXED)** — the wall was AI fear ("don't understand AI", "scared of it", "do I need this?") + a timing objection; price never surfaced. Kit updated with the beat-0 fear-rebuttal rule + offer gating. **NEW GATE: the Dan & Sherry follow-up — drafted and HELD for Robert's word (and channel: email vs text).**
 - [ ] Lum: **brokerage names** — the replacement pipeline (zero names = zero prospects)
 - [ ] Robert/Lum: pricing = confirm Lum's Nov 24 tiers against the docs (not a fresh ruling) → price book in `unitedcore/docs/`
 - [ ] Robert: **$1 test charge on a funded card** (the only open rail item — Stripe→Mercury payout link completed Nov 29, payouts work automatically; per coordinator fact-check 2026-12-02)
 - [x] Owner queue as ONE doc (docs/ACCOUNTABILITY.md + docs/CONSENSUS_2026-12-02.md hold the decisions; demo checklist = DEPLOY.md + onboarding runbook) (demo readiness + names + T1 keys + ContentPlanner decision + pricing confirmation)
 
-## P1 — pilot delivery readiness (demo Dec 4 CONFIRMED — 2 days out) (code-shaped, unblocked)
+## P1 — pilot delivery readiness (demo done Dec 4; follow-up wave gated on Robert's word) (code-shaped, unblocked)
 
 - [ ] **Tenant-zero dry run** (IN FLIGHT by the AngelAgent lane: deploy/tenant-zero.mjs + preflight harness landed in unitedcore v1.12.11) of the pilot workflow against prod — timed, written breakage list (consensus #1: first-yes-survivable work). *Demo-surface probe done 2026-12-02 (unitedbeats.net): root 200 (1.18s cold), `/api/health` 200 (v0.35.0 — deployed is ahead of the v0.34.0 checkout), `/api/auth/status` = gateway-token required; `/login` `/health` `/app` `/console` `/dashboard` all 404 — there is no web entry a demo guest can find (the console is the from-disk `dashboard/index.html`). Breakage list items: (a) no discoverable login/demo entry → the demo-magic-link item below is the fix; (b) root 1.18s cold start — pre-warm before the demo; (c) CORS echo in `server.js:61` **RESOLVED 2026-12-02 with evidence** (`tools/cors-probe.mjs` vs deployed surface): foreign-origin echo correct, Vary: Origin present, dashboard (Origin: null) preflight 204 — no CORS fault exists on the deployed surface; the masked-fault claim is disproven.*
 - [x] Tenant-isolation negative-test proof pack (boundary matrix + adversarial suite: docs/TENANT-BOUNDARY-MATRIX.md) — all GAPs 1–5 closed by the AngelAgent lane and pinned by tests (90/90). Remaining for the parity phase: Postgres RLS + separate pgvector collections + audit export demo
