@@ -20,6 +20,22 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 - [ ] Demo "magic link" (read-only live workflow walkthrough for closing calls) — small and disposable, not a product surface
 - [ ] Pilot workspace checklist wired to the onboarding runbook's exit checks
 
+## P1 — estate consolidation (absorption arc, 2026-12-07→09)
+
+- [ ] **Absorption batches 1–4** (games/ apps/ websites/ media/) — GATED on the rename-lane settle
+      trigger (lane announces completion OR 24h quiet on its gitlink state; no self-authorization
+      on partial quiet). Intake rules + Live-Lane guardrail bind every step; batches pin batch-time
+      tips (11/14 targets advanced within a day — those repos host active autonomous lanes).
+- [ ] Workspace pin bump — QUEUED on a quiet window (workspace-tooling lane mid-flight in the
+      superproject: `RESET_WORKSPACE.*`, `full_sync.sh`, `SUBMODULES.md`, `tools/`). Then
+      pathspec-limited `git commit unitedbeats` + push + check-pins re-verify.
+- [ ] `realestatecrm` disposition: root (business chain) vs `websites/` — decide on intake (the
+      aicrm donor/upstream).
+- [ ] Three uninitialized `HyperNexus2old-rewritten` vendor checkouts — archive or register
+      (never delete).
+- [ ] Standing rule (2026-12-08 loss incident): every archive wave ends with a recorded
+      `ls-remote` verification — a job's "pushed" report is a hypothesis.
+
 ## P2 — housekeeping & process
 
 - [ ] Pins CI secret `UB_SUBMODULE_TOKEN` (Robert) → pins workflow stops skipping private submodules
