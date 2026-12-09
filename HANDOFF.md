@@ -1,5 +1,26 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-09 (editor-reference checkpoint family repaired; 18 restored, 12 dangling pins documented)
+
+- **The `LOCAL-ONLY - do not pin` family is understood**: ~30 editor-reference submodules under
+  `MilkDrop3/bg/references/editors/` carry 1-2 `chore: auto checkpoint before sync` commits each
+  — raw captures of mid-sync states by automation (tiled: +4,442 upstream lines mid-sync;
+  piskel: workdir EMPTIED mid-sync, 707 files). Not work product; the good states live in the
+  pins and upstream. Origins are upstream VENDOR repos (mapeditor/tiled etc.) — "push first"
+  guidance is inapplicable; nothing is pushable there.
+- **18 checkouts RESTORED to their pinned commits** (checkout = pin now holds): GrowTools,
+  PixiEditor, Simple-Sprite-Tile-2D, Tile-Studio, aseprite-guide, aseprite, blockbench,
+  bottled-up-tilemap, goxel, grafx2-dos, piskel (emptied workdir rebuilt), raster-master,
+  sprite-studio-64, stipple-effect, tactile, tiled, tilemap-studio, voidsprite. Checkpoint
+  commits remain in local history (nothing deleted).
+- **12 dangling pins documented (left in place — re-pointing would fabricate history)**: Cytopia
+  (`b67e255d3`), DTile (`22a977f4e`), OgmoEditor3-CE (`b2a52159e`), Pixelorama (`6bba90664`),
+  PyxleOS (`624359cff`), Raylib-Examples (`abe00d9bc`), SpeedEd (`0be20dca3`), csprite
+  (`11eca9014`), grafx2 (`94b1babf1`), retro-game-editor (`2a9378121`), rx (`1bcbe9052`),
+  tilemap-editor (`758cdbb30`) — pinned commits unreachable locally AND on origin (upstream
+  history rewrites); their checkouts sit at sync checkpoints; content = current upstream. These
+  are the same profile as the earlier grafx2-dos dangling pin (that one healed; these can't).
+
 ## 2026-12-09 (verify-all diagnostic arc: core EQUAL; periphery breakage named)
 
 - **CORRECTION to this entry (same day, later):** the "f5c66dc5 lost everywhere" claim was
