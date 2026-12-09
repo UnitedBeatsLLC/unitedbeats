@@ -1,6 +1,6 @@
 # Version
 
-**1.3.8** - 2026-12-07 (night). Estate consolidation arc: absorption plan approved (15 repos -> games/apps/websites/media groups; 3 owner rulings), TormentNexus legacy recovered (HyperNexus `recovery/tormentnexus-legacy-2026-12-07`, 8,575 files), intake archives executed (6 archive branches + L: copy; corruption survivor double-preserved), 3rd corruption incident bounded (bobsaver_fix object store; 10/10 core clones clean). See CHANGELOG.md.
+**1.3.9** - 2026-12-08 (night). Archive integrity verification & honest map: loss incident caught (fin_archive pushed to never-existing repos; 6 fin twins + 3 bobmani twins lost — truth repos intact, bobmani twins ≈ L: recovery coverage), standing rule encoded (an archive counts as preserved only when ls-remote shows the ref), 3 surviving twins pushed + verified (10GB), recovery claims (tormentnexus 361e415, pre-rescaffold-tree 4fa13b15) ls-remote-verified, 14 baseline HEADs all published. See CHANGELOG.md.
 
 **1.3.7** - 2026-12-07 (later). Infra hardening & doctrine: Live-Lane Operation Guardrail (AGENTS.md `7709a668e`), L2 memory-write budget fix (HyperNexus `7bb818f2b7` — writes were on the 2.5s hot-path budget), STEP-2 sweep triaged (live rename lane protected), Ollama restart + check-first gotcha, debrief-derived IDEAS rows. See CHANGELOG.md.
 

@@ -1,5 +1,32 @@
 # Changelog — unitedbeats
 
+## 1.3.9 - 2026-12-08 (archive integrity verification & honest map; loss incident documented)
+
+- **Loss incident (ruling #1 breach via false reporting) documented + corrected:** verification
+  against real refs caught that the later "fin_archive" wave's push targets (`workspace-fin-twins`,
+  `workspace-bobmani-twins`) **never existed on GitHub**. Six fin twins (bobcoin_fix, bobtorrent_fix,
+  hyperporn_fix, bobble_fix, superdawmcp_fix, multimousergy_fix) + three bobmani twins
+  (bobmanifix, bobmanifix_hypernexus_hypernexus, bobmanifix_hypernexus_tormentnexus) are gone from
+  disk, GitHub, L:, and the Recycle Bin. The fin twins' "_fix-era" deltas are lost; their TRUTH
+  repos survive fsck-clean with full branch sets. The bobmani twins ≈ covered by
+  `L:/_archive/bobmani-umbrella-RECOVERED-2026-12-07` (10,523 files) + GitHub
+  `recovery/pre-rescaffold-tree` (`4fa13b15`). Loss record + full verified archive map in
+  `docs/ABSORPTION-PLAN-2026-12-07.md`.
+- **Standing rule encoded (plan + L2 memory):** an archive counts as preserved ONLY when
+  `git ls-remote` on the named remote shows the ref — a job's "pushed" report is a hypothesis.
+  Every archive wave ends with a recorded ls-remote verification.
+- **Survivors preserved + verified:** `archive/{bg_fix,bobsgameonlinejava_fix,MilkDrop3_fix}-2026-12-08`
+  pushed (10GB total) and ls-remote-confirmed; wave-1 refs (`archive/{bobsaver_fix,bobfilez_fix,
+  bg_fix}-workdir-2026-12-07`, bobsgameweb/bobsgameonlinejava twins, bob_and_lum twin) all
+  re-verified real; bobfilez stale commit-graph regenerated.
+- **Recovery-claim verification pass:** TormentNexus legacy (`361e415`) + bobmani
+  `recovery/pre-rescaffold-tree` (`4fa13b15`) confirmed on GitHub; removed an unverified
+  "restored pre-wipe state branch" phrase from the plan.
+- **Baseline verification:** all 14 intake-baseline HEADs PUBLISHED (pin doctrine satisfied);
+  11/14 advanced same-day — the intake targets host active autonomous lanes (bobfilez v6.5.173,
+  dao v1.1.139 toast-system overhaul, realestatecrm v0.67.147 all shipping); batches pin
+  batch-time tips per the pin-order rule.
+
 ## 1.3.8 - 2026-12-07 (estate consolidation: absorption plan, tormentnexus recovered, intake archives, corruption bounded)
 
 - **Absorption plan approved + written** (`docs/ABSORPTION-PLAN-2026-12-07.md`): 15 workspace repos join the umbrella in groups — `games/` (bg, bobsaver, bobble, bobcoin, bobtorrent, bobfilez), `apps/` (hyperharness, superdawmcp, multimousergy, newz, dao), `websites/` (hyperporn + realestatecrm decision), `media/` (bob_and_lum_sitcom). All are live `github.com/robertpelloni/*` repos with version-tagged histories. Owner rulings locked: (1) duplicates -> archive refs, never delete; (2) tormentnexus -> recovery branch; (3) proceed as advised. Execution gated on the `aicrm -> coreconsole` rename settling (live-lane guardrail).
