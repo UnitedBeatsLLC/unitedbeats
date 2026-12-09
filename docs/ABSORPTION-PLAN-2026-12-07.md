@@ -35,6 +35,36 @@ Every duplicate set classified and preserved; nothing deleted:
 | bobsaver_light | ghost clone (566M objects, zero commits, same remote as bobsaver) | nothing at risk — cleanup note only |
 | workspace-temp/superdawmcp | empty husk (0 bytes) | nothing to preserve |
 
+## Intake baseline (2026-12-08 — truth-copy SHAs at capture)
+
+| Repo | HEAD | Branch | Workdir |
+|---|---|---|---|
+| bg | `99ea61fe1` | master | clean |
+| bobsaver | `6c3d17eda` | main | 3 uncommitted |
+| bobble | `bc9494e2f` | main | clean |
+| bobcoin | `e6ee20bd2` | main | 1 uncommitted |
+| bobtorrent | `814915623` | master | 4 uncommitted |
+| bobfilez | `f9615b403` | main | **170 uncommitted** |
+| hyperharness | `1cf61235b` | main | 3 uncommitted |
+| superdawmcp | `44b38f4ad` | main | 3 uncommitted |
+| multimousergy | `7682a1a57` | main | clean |
+| newz | `ec02142d6` | main | clean |
+| dao | `108335a03` | main | 5 uncommitted |
+| hyperporn | `aba2fab9a` | main | 7 uncommitted |
+| realestatecrm | `d39133d45` | main | 2 uncommitted |
+| bob_and_lum_sitcom | `d779e9346` | main | clean |
+
+**Batch-time rule (new):** pins record PUBLISHED commits only, and uncommitted workdir files
+do not ride a gitlink — every dirty truth copy above needs its workdir committed-and-pushed or
+archived (ruling #1 style) BEFORE its pin goes in, or that work is silently left behind.
+
+**Gate trigger refined (2026-12-08):** after the lane health check, the rename is a long-lived
+dual-name transition (its lane ships inside it daily — v0.14.22/23 on coreconsole, upstream
+merges on aicrm). "Settle" therefore = the lane announces completion, OR the UnitedCore /
+workspace aicrm-coreconsole gitlink state stops moving for 24h. Do NOT self-authorize batch
+execution on partial quiet — batches fire only on the defined trigger, and the intake rules +
+Live-Lane guardrail still bind every step.
+
 ## Groups & targets
 
 ### 1. `games/` — bobsgame family (the `bg` line; siblings of the recovered bobmani tree)
