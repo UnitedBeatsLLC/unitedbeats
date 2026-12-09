@@ -28,6 +28,26 @@ Every company idea in one place, with its status. Authoritative for *what exists
 | "Prove it on your own data" trial | 7-day supervised pilot on THEIR leads; every output waits for their approval — answers "do I need this?" with their own numbers | IDEA — outcome-language offer, no feature tour |
 | Holiday-timing drip | The graceful "after the holidays" door made automatic: 3-touch January re-engagement for timing-objecting prospects | IDEA — the objection was timing, so give timing a landing |
 
+### basilisk-iii (active hardware product — APEX $57,999, Wave 1 inquiry-only)
+
+Discovered 2026-12-09 in the repo audit: full launch package (BUILD/CAMPAIGN/DESIGN/PARTS/
+SCHEMATICS/SOFTWARE/WEBSITE/GOOGLE-SHOPPING-SETUP docs), Stripe checkout + Merchant Center feed
+live as of Dec 5, order-triggered procurement, Indiegogo decoupled, "honest Christmas language"
+positioning. Ideas (parking lot — execution behind the revenue gate as always):
+
+1. **Wave-1 inquiry funnel automation**: apply the outreach-lane patterns (psytrance outreach
+   agent, sales bot) to APEX inquiries — qualification questionnaire -> calendar booking — and
+   cross-pollinate the Kennedy-demo lesson: beat-0 fear-rebuttal for bewildered hardware buyers.
+2. **Merchant Center as demand-signal radar**: instrument the existing Google Shopping feed —
+   search-term reports drive product-doc SEO; SCHEMATICS.md/PARTS.md are trust surfaces for a
+   $58k considered purchase (crawlable proof-of-seriousness content marketing).
+3. **Order-triggered procurement as a real state machine**: CAMPAIGN.md already names it —
+   order -> BOM expansion -> supplier POs -> build-slot scheduling on the SAME triggers/actions
+   machinery the workflow engine (coreconsole) uses. Reuse the business chain, don't rebuild.
+4. **Anti-hype as brand**: "honest Christmas language" + decoupled crowdfunding is a positioning
+   asset — a content series from the founding transcript (preserved in-repo): the machine that
+   doesn't oversell itself.
+
 ## Reviewer proposals (not adopted — Robert decides)
 
 - Gemini: flip the spearhead — RealEstateCRM + ShiftBeat cash first, HyperNexus B2B third as upsell; reprice HyperNexus flagship up ($2,500 + $1,250/mo); kill "AI Money Machine" as a public brand.
