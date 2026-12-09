@@ -68,6 +68,13 @@ verification step whose output is recorded in this file.
 
 ## Intake baseline (2026-12-08 — truth-copy SHAs at capture)
 
+> **Baseline verification (2026-12-08, same day):** all 14 baseline HEADs were PUBLISHED at
+> capture (HEAD = remote branch tip; pin doctrine satisfied). However, 11/14 have already
+> advanced (bobsaver, bobble, bobcoin, bobtorrent, bobfilez, hyperharness, multimousergy, newz,
+> dao, realestatecrm, bob_and_lum_sitcom all moved to newer pushed commits) — the intake targets
+> are being actively committed to. This table is a SNAPSHOT reference; the batches pin batch-time
+> verified tips per the pin-order rule, not these SHAs.
+
 | Repo | HEAD | Branch | Workdir |
 |---|---|---|---|
 | bg | `99ea61fe1` | master | clean |
