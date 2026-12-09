@@ -58,6 +58,16 @@ Every duplicate set classified and preserved; nothing deleted:
 do not ride a gitlink — every dirty truth copy above needs its workdir committed-and-pushed or
 archived (ruling #1 style) BEFORE its pin goes in, or that work is silently left behind.
 
+**Baseline resolution (2026-12-08, later the same day):** composition triage of the dirt showed
+bobfilez's "170" = 165 nested-submodule pin drifts + 4 system/build artifacts (`.hypernexus/`,
+`.pi/tasks/`, `compile_commands.json`, `pwned.txt`) — pin bookkeeping, not work at risk. The
+GENUINE unrecorded work was 7 paths in 3 repos and is now archived (zero-touch snapshots):
+`dao` → `archive/dao-workdir-2026-12-08` (logRotation feature: `src/utils/logRotation.ts` +
+3 modified files), `realestatecrm` → `archive/realestatecrm-workdir-2026-12-08` (version API
+route + auth-batch test), `hyperharness` → `archive/hyperharness-workdir-2026-12-08`
+(DEFINITIVE_HARNESS_CATALOG.md). All 9 dirty repos fsck-clean (0 corruption); `superdawmcp`'s
+dirt vanished mid-cycle (lane activity — zero-touch methods throughout were correct).
+
 **Gate trigger refined (2026-12-08):** after the lane health check, the rename is a long-lived
 dual-name transition (its lane ships inside it daily — v0.14.22/23 on coreconsole, upstream
 merges on aicrm). "Settle" therefore = the lane announces completion, OR the UnitedCore /
