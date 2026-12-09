@@ -2,6 +2,18 @@
 
 ## 2026-12-09 (verify-all diagnostic arc: core EQUAL; periphery breakage named)
 
+- **CORRECTION to this entry (same day, later):** the "f5c66dc5 lost everywhere" claim was
+  WRONG methodology (`ls-remote | grep <sha>` only proves a SHA is not a REF TIP, not that it is
+  unreachable). A fresh `git clone --bare` proves basilisk-iii's REMOTE history is fully healthy:
+  f5c66dc + all three "lost" renders are present, and remote HEAD (`528c524`, Web bundle Dec 5 —
+  active product work: APEX repriced $57,999, Stripe checkout, Merchant Center) is FRESHER than
+  the local checkout (`c201cbef`). Nothing is lost; the local checkout is stale + partially
+  broken. Repair (re-clone the checkout) deferred to a quiet window / the workspace-tooling lane.
+  `a648223e` attribution SOLVED: a ghost commit in basilisk-iii's destroyed LOCAL history (its
+  `ls-tree` reproduces check-pins' exact error pair; stale commit-graph fits). Archive ref
+  `archive/basilisk-iii-workdir-2026-12-09` (`429cb653`, ls-remote verified) kept as the local
+  workdir fallback copy.
+
 - **Ran `tools/verify-all.mjs` (full + --fast) and `tools/check-pins.mjs` directly.** Business
   chain: **EQUAL and healthy** (AngelAgent + HyperNexus direct==nested; every umbrella submodule
   reads clean at HEAD). verify-all exceeds cycle timeouts on this machine (even --fast > 250s) —
