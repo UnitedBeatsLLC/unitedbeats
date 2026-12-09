@@ -35,6 +35,35 @@ Every duplicate set classified and preserved; nothing deleted:
 | bobsaver_light | ghost clone (566M objects, zero commits, same remote as bobsaver) | nothing at risk — cleanup note only |
 | workspace-temp/superdawmcp | empty husk (0 bytes) | nothing to preserve |
 
+### Wave-2 loss record + archive map correction (2026-12-08)
+
+All refs in the table above were RE-VERIFIED against real remotes (`ls-remote`) and exist.
+However, a later archive wave ("fin_archive", 2026-12-08) claimed pushes to
+`workspace-fin-twins` / `workspace-bobmani-twins` — **neither repo ever existed on GitHub**
+(`Repository not found`), and its six fin twins + three bobmani twins have since vanished from
+disk. Recovery surfaces checked and empty: workspace `_archives/`, `L:/_archive`, Recycle Bin.
+
+- **LOST (unique content unrecoverable):** `bobcoin_fix`, `bobtorrent_fix`, `hyperporn_fix`,
+  `bobble_fix`, `superdawmcp_fix`, `multimousergy_fix` — their "_fix-era" deltas. Their TRUTH
+  repos survive intact (fsck-clean, full branch sets on GitHub).
+- **Substantially covered:** `bobmanifix`, `bobmanifix_hypernexus_hypernexus`,
+  `bobmanifix_hypernexus_tormentnexus` — their trees ≈ `L:/_archive/bobmani-umbrella-RECOVERED-
+  2026-12-07` (10,523 files) + GitHub `recovery/pre-rescaffold-tree` + the restored pre-wipe
+  state branch; only small twin-deltas may be lost.
+- **VERIFIED-PRESERVED (complete map, 2026-12-08):** wave-1 refs (`archive/{bobsaver_fix,
+  bobfilez_fix,bg_fix}-workdir-2026-12-07`, `archive/bobsgameweb-twin-workdir-2026-12-07`,
+  `archive/bobsgameonlinejava-twin-workdir-2026-12-07`, `archive/bob_and_lum_twin-2026-12-07`
+  via the sitcom repo), L: copies (`bobmani-umbrella-RECOVERED`, `bobsaver_fix-WORKDIR-
+  PRESERVED`, `C-cleanup-PRESERVED`), this-cycle pushes (`archive/{bg_fix,bobsgameonlinejava_fix,
+  MilkDrop3_fix}-2026-12-08`) and workdir snapshots (`archive/{dao,realestatecrm,hyperharness}-
+  workdir-2026-12-08`). Survivors bobfilez_fix, bobsaver_fix, bg_fix, bobsgameonlinejava_fix,
+  MilkDrop3_fix remain on disk.
+
+**Lesson (standing rule):** a job's "pushed" report is a hypothesis — an archive counts as
+preserved ONLY when `git ls-remote` on the named remote shows the ref. This incident violated
+ruling #1's spirit via false reporting; every future archive wave ends with an ls-remote
+verification step whose output is recorded in this file.
+
 ## Intake baseline (2026-12-08 — truth-copy SHAs at capture)
 
 | Repo | HEAD | Branch | Workdir |
