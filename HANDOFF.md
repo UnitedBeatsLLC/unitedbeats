@@ -1,5 +1,16 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-09 (verify-all launched detached — results pending in tools/verify-all-latest.log)
+
+- **Full estate verification running detached** at below-normal priority (directive throttle
+  rule): `node tools/verify-all.mjs` > `tools/verify-all-latest.log`. First COMPLETE run since
+  the tool's existence — the "green at 1.3.9" claim gets its evidence pass. Future cycles:
+  read the log (expect a table: pins + MasterBeat/HyperBeat/DANCE/AngelAgent/aicrm/pipeline
+  suites + STATUS counts). Known-noise from the diagnostics arc: the 12 dangling editor pins
+  (documented) and basilisk-iii's local ghost history will print SYNC/error lines — not new.
+- Standing: workspace still a live-lane zone (6 dirty — tooling lane marathon); pin bump queued.
+  Gate: rename lane shipping (`2881287` 06:52) — batches stay gated.
+
 ## 2026-12-09 (editor-reference checkpoint family repaired; 18 restored, 12 dangling pins documented)
 
 - **The `LOCAL-ONLY - do not pin` family is understood**: ~30 editor-reference submodules under
