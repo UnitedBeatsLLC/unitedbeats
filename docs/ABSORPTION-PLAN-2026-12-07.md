@@ -48,8 +48,10 @@ disk. Recovery surfaces checked and empty: workspace `_archives/`, `L:/_archive`
   repos survive intact (fsck-clean, full branch sets on GitHub).
 - **Substantially covered:** `bobmanifix`, `bobmanifix_hypernexus_hypernexus`,
   `bobmanifix_hypernexus_tormentnexus` — their trees ≈ `L:/_archive/bobmani-umbrella-RECOVERED-
-  2026-12-07` (10,523 files) + GitHub `recovery/pre-rescaffold-tree` + the restored pre-wipe
-  state branch; only small twin-deltas may be lost.
+  2026-12-07` (10,523 files) + GitHub `recovery/pre-rescaffold-tree` (`4fa13b15`, ls-remote
+  verified 2026-12-08); only small twin-deltas may be lost. (An earlier draft of this note also
+  credited a "restored pre-wipe state branch" — no such branch exists on bobmani's remote;
+  removed to keep this map strictly verified.)
 - **VERIFIED-PRESERVED (complete map, 2026-12-08):** wave-1 refs (`archive/{bobsaver_fix,
   bobfilez_fix,bg_fix}-workdir-2026-12-07`, `archive/bobsgameweb-twin-workdir-2026-12-07`,
   `archive/bobsgameonlinejava-twin-workdir-2026-12-07`, `archive/bob_and_lum_twin-2026-12-07`
