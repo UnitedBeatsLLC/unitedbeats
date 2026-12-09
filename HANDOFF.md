@@ -1,5 +1,18 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-09 (pre-dawn: pin-lag deferred — workspace is a live-lane zone)
+
+- **Workspace pin is STALE**: workspace pins unitedbeats `400e152cb` vs umbrella tip `fb2d2b78b`
+  (1.3.8 + 1.3.9 + doc commits unbumped). Bump DEFERRED by the Live-Lane guardrail: the workspace
+  workdir carries another lane's uncommitted work (modified `RESET_WORKSPACE.bat`, `full_sync.sh`,
+  `SUBMODULES.md`; new `RESET_WORKSPACE.ps1`, `tools/` — a workspace-tooling lane active). Next
+  quiet window: `git status` workspace + umbrella, then pathspec-limited `git commit unitedbeats`
+  + push + check-pins re-verify.
+- **Gate**: rename lane still shipping (`30c0cdd` handoff 2026-12-09 00:53) — 24h-quiet trigger
+  not met; absorption batches stay gated as designed.
+- Release **1.3.9** cut earlier this night (archive-integrity arc + loss incident into release
+  history); archive map fully ls-remote-verified per the new standing rule.
+
 ## 2026-12-08 (rename lane health check: ALIVE and shipping — gate holds)
 
 - **The `aicrm -> coreconsole` operation is NOT stalled** — it is a multi-day dual-name transition with active development inside it. Evidence 2026-12-08 evening: coreconsole shipped `v0.14.22` (5 handlers migrated to `requireBrokerageSession`) + `v0.14.23` (auth `sessionTenantId` dedupe); aicrm merged `upstream/main` (ort strategy) + a QA fix verified 66/66. Checkouts advanced again (`ab431de74`, `30ed8b0f4`). The staged rename in UnitedCore is the lane's working layout, not a half-finished commit. **Hands-off and the absorption gate both remain correct** — do not interrupt live security/auth work to add submodules; re-check for settle, or for the lane to announce completion.
