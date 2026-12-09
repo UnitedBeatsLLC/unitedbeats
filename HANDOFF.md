@@ -1,5 +1,30 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-09 (verify-all diagnostic arc: core EQUAL; periphery breakage named)
+
+- **Ran `tools/verify-all.mjs` (full + --fast) and `tools/check-pins.mjs` directly.** Business
+  chain: **EQUAL and healthy** (AngelAgent + HyperNexus direct==nested; every umbrella submodule
+  reads clean at HEAD). verify-all exceeds cycle timeouts on this machine (even --fast > 250s) —
+  run it detached at release cuts, not inline.
+- **check-pins errors are real but BOUNDED to the twin-era periphery**: the `MilkDrop3/bg/
+  references/editors/*` local-only editor-submodule family has repos with unreadable objects:
+  `Tile-Studio` (`d0f5d2e0`), `Simple-Sprite-Tile-2D` (`c5ba692d`), `grafx2-dos` (pin `4258bdd7`
+  is itself the unreadable object — dangling gitlink). One more missing object `a648223e` is
+  referenced somewhere in the deep walk (not in any store, workspace/umbrella HEAD trees clean,
+  not in the named three) — open thread; the walk also logs 3x stale commit-graph warnings from
+  that family. Corruption family remains PERIPHERAL-ONLY.
+- **check-pins drift (workspace level, deferred by guardrail)**: auto_dj_script, fwber,
+  realestatecrm, multimousergy, superdawmcp checkouts != pins (all pushed; "bump safe once
+  verified" = hypothesis, not authorization). Workspace still a live-lane zone → pin bump
+  stays queued. The `LOCAL-ONLY - do not pin` family (editors/*) is correctly excluded.
+- **Workspace `.git/modules/` structural breakage found (documented, not touched)**: 5 broken
+  gitdirs (bobmani, bobzilla, hymnmania, makemoney, superbobbyball = "not a git repository") +
+  13 orphaned core.worktree pointers (CLIProxyAPI, brokeragentworkflow, fil-c.bak,
+  forclosureworkflow, freellm, p2p_service_marketplace, re-agent-workflow-media-1,
+  realestateleadcaller, realestateprototype, socialmediacontentplanner, techno_platform_detroit,
+  theta-data-api, tormentnexus) — cleanup candidates for the workspace-tooling lane's reset work,
+  archive-never-delete applies.
+
 ## 2026-12-09 (pre-dawn: pin-lag deferred — workspace is a live-lane zone)
 
 - **Workspace pin is STALE**: workspace pins unitedbeats `400e152cb` vs umbrella tip `fb2d2b78b`
