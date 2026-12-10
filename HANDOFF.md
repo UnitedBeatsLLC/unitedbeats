@@ -1,5 +1,33 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-09 (later: local E2E sweep COMPLETE — P1 mangled-URL reclassified, CRM routes all PASS)
+
+- **Local Edge CDP half of the dual-agent E2E audit is DONE.** Edge/CDP :9222 was back up
+  (Edg 158). All five previously PENDING RealEstateCRM routes now PASS under
+  `tools/audit-probe.mjs` (target-scoped): `/dashboard/deals` (pipeline stages),
+  `/dashboard/campaigns` (Smart Plans), `/dashboard/contracts` (E-Signatures),
+  `/dashboard/calculators` (House/Numbers/Records/MLS), `/dashboard/settings` (Unified
+  Settings Console). Only benign AudioContext warnings. **Probe gotcha:** authed CRM routes
+  need ≥8s settle — a 6s settle shows the sign-in wall and is a false red.
+- **P1 mangled-URL RECLASSIFIED as a tooling artifact, not a CRM nav bug.** Target-scoped
+  href-integrity dump across 8 live CRM surfaces found **0** app-authored mangled hrefs
+  (all `/dashboard/...` clean). The `excellegacyrealtygroup.sitec/Program%20Files/Git/...`
+  shape is exactly `origin + "C:\Program Files\Git\dashboard\settings"` — the MSYS/Git-Bash
+  `/dashboard/settings` → `C:\Program Files\Git\...` conversion string-concatenated onto an
+  origin (host parses as `…sitec` with empty port). Consistent with the shared-daemon tab
+  race already documented in the same report. Closed unless a captured DOM href reappears.
+- **fwber invitations-401 family FIXED and live-verified:** `/register` console is clean.
+  `EventInvitationsList` is token-gated. Residual P2 on `/login` only: one
+  `api/auth/login` 401 ("Invalid credentials") on load — stale-session restore, distinct
+  family. fwber geolocation P1 is in source (`577d746f`) but still needs a deploy.
+- **HyperNexus hung health-checks bounded:** they are the external-CLI detector
+  (`go/internal/controlplane/detector.go` runs `interpreter --version` / `qwen --version` /
+  `smithery --version`) against CLIs not installed here — probes hang instead of failing
+  fast. Fix direction = exec timeout + "not installed". `/dashboard/billing` 307 still open.
+- Full living report: `docs/AUDIT-E2E-2026-12-09.md`. Still open (not local-CDP): Omnifeed
+  deeper tool sweep, Core Console Automate/Admin deep exercise, Muse.ai cross-agent half
+  (blocked on Robert's sign-in).
+
 ## 2026-12-09 (verify-all: ALL GREEN with evidence; CDP audit paused — Edge closed)
 
 - **`tools/verify-all-latest.log` COMPLETED: `RESULT: ALL GREEN`** — MasterBeat/HyperBeat/DANCE
