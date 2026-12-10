@@ -1,5 +1,28 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-10 (loop tick: docs pushed + Omnifeed deeper tool sweep DONE)
+
+- **Committed & pushed** `2bd1817` `docs(audit)`: local E2E sweep COMPLETE (P1 mangled-URL
+  reclassified tooling artifact; CRM routes all PASS; fwber invitations-401 live-verified;
+  HyperNexus CLI-detector bounded). Path-limited commit, origin/main clean at that ref.
+- **Omnifeed deeper tool sweep is DONE** (was the last open local-CDP WARN besides Core
+  Console). Real surface is **`http://127.0.0.1:3001/` + `127.0.0.1:8000`** (v1.0.39,
+  219 topics / 386 articles). All tool panels exercised non-destructively: Feeds (7 sources,
+  ⚠️ 1), Parity↔Advanced toggle **works**, Export menu (5 live actions), Keys help, Today,
+  Cache offline-vault info (25/25/7/172.3 KB). Console CLEAN, 0 failed. Full table in
+  `docs/AUDIT-E2E-2026-12-09.md` §"Omnifeed deeper tool sweep".
+- **Port-identity finding (live, matches `newz` MEMORY.md class):** `localhost:8000` answers
+  as **Go SuperTorrent** (`supertorrent.exe` bobmani/bobcoin); `127.0.0.1:8000` is Omnifeed
+  uvicorn. `localhost:3000` is a **ghost** (stale PWA SW + 401s + ERR_FAILED scripts; hard
+  reload = connection refused). SuperTorrent is another lane's process — **not killed**.
+  Port ownership decision is Robert's.
+- **New probe tools** (target-scoped, non-destructive): `tools/audit-omnifeed-tools.mjs`,
+  `tools/audit-omnifeed-deep.mjs`, `tools/audit-omnifeed-feedwarn.mjs`.
+- **Residual Omnifeed P2s:** Feeds `⚠️ 1` source not attributed (two Reddit sources at 0
+  articles); Read Later view-switch not isolated (Export menu overlap) — P3 re-check.
+- **Next slice:** Core Console unitedbeats.net Automate/Admin deep exercise (last open
+  local-CDP WARN). Muse.ai cross-agent half stays blocked on Robert's sign-in.
+
 ## 2026-12-09 (later: local E2E sweep COMPLETE — P1 mangled-URL reclassified, CRM routes all PASS)
 
 - **Local Edge CDP half of the dual-agent E2E audit is DONE.** Edge/CDP :9222 was back up
