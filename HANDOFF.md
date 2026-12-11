@@ -1,6 +1,40 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-10 (loop 22dfe70f: fwber login 401 + billing 307 DIAGNOSED)
+
+- **fwber `/login` "stale-credentials 401" — DIAGNOSED, and the old label is wrong.**
+  `tools/audit-fwber-login401.mjs` (read-only) on `https://fwber.online/login`:
+  `/api/auth/me` is **200** (session is valid) yet the client **POSTs `/api/auth/login`
+  with empty body `{}` on load, three times**, each landing on the client's generic
+  "Invalid credentials" string. The server actually returned **400 validation** (Zod:
+  email/password expected strings), not 401. So it is a **spurious empty-credential login
+  attempt**, not a stale-password restore. Fix direction for the fwber lane (no edit —
+  `websites/fwber` dirty/active): don't POST login on load; skip when `/me` is 200;
+  distinguish 400 from 401 in the error path; de-dupe the triple retry.
+- **HyperNexus `/dashboard/billing` 307 — redirect target CONFIRMED and it is by design.**
+  `Location: /dashboard?tab=page-a`. Source: `HyperNexus/apps/web/src/middleware.ts` maps
+  the legacy subpath family (`/dashboard/billing|runtime|observability|…`) onto the
+  consolidated dashboard tabs (CHANGELOG 1807 "Unified Dashboard Middleware Redirects").
+  **Not a defect in the redirect map.** Residual = the live `:7779` build is stale
+  (CDP snapshot of `?tab=page-a` shows Kernel Console / Memory / GraphRAG — **no billing
+  section**), which HyperNexus `HANDOFF.md:182` already flags as owner-gated (PID 51940
+  elevated, needs rebuild/restart; source vitest 160/160). Optional P3: preserve a
+  `#governance-billing` fragment in the redirect.
+- **New probe:** `tools/audit-fwber-login401.mjs`.
+- **Open actionable P2s remaining (portfolio):**
+  - fwber `/login` empty-credential login-on-load (diagnosed above; fwber lane owns the fix).
+  - Geolocation denial error-log level (re-check after fwber `577d746f` deploy).
+  - HyperNexus CLI-detector probe timeouts (`detector.go` — lane dirty, direction-only).
+  - fwber register-page payment install banner review.
+  - Omnifeed Feeds `⚠️` source-naming gap (P3; newz lane dirty — coordinate).
+  - HyperNexus `:7779` stale dashboard rebuild (owner-gated; billing section missing there).
+- **Next tick candidates:** (a) fwber register-page payment-banner scope (read-only);
+  (b) HyperNexus CLI-detector fail-fast direction write-up (lane dirty — no edit);
+  (c) geolocation error-log level re-check after `577d746f` deploy. Live-Lane guardrail
+  still binds.
+
 ## 2026-12-10 (loop 22dfe70f: Omnifeed residual P2s closed/diagnosed + docs hygiene)
+
 
 - **Omnifeed residual P2s re-verified live** (`http://127.0.0.1:3001/`, target
   `141D3E6C4C9D74CF52D24E1B38F0A6F8`) with the consolidated probe
