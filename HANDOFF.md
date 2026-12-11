@@ -1,6 +1,38 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-10 (loop 22dfe70f: Core Console health-panel P2 CLOSED on live v0.44.44)
+
+- **Health-panel P2 is CLOSED.** Live re-verify against deployed `angelagent v0.44.44`
+  (origin/main `dbd0f81`) with `tools/audit-coreconsole-healthpanel.mjs` on target
+  `10AC60E106C17DE0DB738ACD24E97507`:
+  - Full reload `?view=admin` → `#systemStatus` + `#aggregates` populated, `loadingCount=0`.
+    `/api/health` reports `version: 0.44.44`.
+  - In-app nav Console → Admin → both panels populated at 2.5s and 6.5s; `stillLoading=false`.
+  - Fetch instrumentation across a wrapped Console→Admin nav proves `loadSystem()` **does**
+    fire on the route change: `/api/health`, `/api/kernel`, `/api/kernel/tools`,
+    `/api/sandbox`, `/api/prompt`, `/api/tools`, `/api/meter`, `/api/aggregates` (+ tenant
+    brand/persona/roles/uiMode, workspace files, flow-rules, connectors). Zero failed network.
+  - The earlier "boot-only fetch" hypothesis is **superseded**. The v0.44.42-era repro was
+    a settle/race that the upstream "prefer `.nav[data-view].active` + bounded nav/panel
+    agree poll" stamps address. **No source edit made** — AngelAgent is an active lane
+    (local checkout still detached at `5d5dcc8`; origin is `dbd0f81` / v0.44.44).
+- **Evidence:** `docs/AUDIT-E2E-2026-12-09.md` § "Health-panel P2 — CLOSED". Coverage
+  matrix row updated; Prioritized Fix Plan item struck through.
+- **Open actionable P2s remaining (portfolio):**
+  - fwber `/login` stale-credentials 401 on load.
+  - Geolocation denial error-log level (re-check after fwber `577d746f` deploy).
+  - HyperNexus CLI-detector probe timeouts (`detector.go` — lane dirty, direction-only).
+  - `/dashboard/billing` 307 (confirm redirect target).
+  - fwber register-page payment install banner review.
+  - Omnifeed Feeds `⚠️ 1` attribution + Read Later view-switch (newz lane has 3 dirty
+    files — coordinate, don't edit if mid-lane).
+- **Next tick candidates:** (a) Omnifeed residual P2s if newz lane is quiet; (b) docs hygiene
+  on TODO/ROADMAP; (c) `/dashboard/billing` 307 read-only investigation; (d) HyperNexus
+  CLI-detector fail-fast direction write-up (lane dirty — no edit). Live-Lane guardrail
+  still binds.
+
 ## 2026-12-10 (loop 22dfe70f: Core Console Automate/Admin deep exercise DONE)
+
 
 - **Loop rescheduled:** previous non-durable job was gone on this session; new job
   **`22dfe70f`** at `*/30 * * * *` (rounded 29m → 30m). Cancel with `/loops cancel 22dfe70f`.
