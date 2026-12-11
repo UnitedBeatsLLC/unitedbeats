@@ -1,5 +1,32 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-10 (loop 22dfe70f: Core Console Automate/Admin deep exercise DONE)
+
+- **Loop rescheduled:** previous non-durable job was gone on this session; new job
+  **`22dfe70f`** at `*/30 * * * *` (rounded 29m → 30m). Cancel with `/loops cancel 22dfe70f`.
+- **Core Console Automate/Admin deep exercise is DONE** (last open local-CDP WARN besides
+  Muse.ai). Target `https://unitedbeats.net/?tenant=demo`. All 6 nav sections navigate
+  (`signup`/`console`/`automate`/`memory`/`admin`; Approvals is a panel inside Console).
+  Automate: Sandbox & VMs, Tasks & scheduler, Spaces, Objectives — every control live.
+  Admin: 13 modules (Interface mode Parity/**Show enhanced**, Backend stack, Owner
+  aggregates, Audit log, Tenants, Whitelabel, Roles, Workspace config, Flow rules,
+  Connectors, Data export/import, Push, Gateway token). Console CLEAN; every admin API 200.
+- **Health identity (full reload):** `angelagent v0.44.42` ok, frontend bundle v0.44.42,
+  TormentNexus `hypernexus-go v1.0.13` on `127.0.0.1:7778`, 42 kernel MCP tools, Sandbox VM
+  available. `ui_mode.js` is **200** now (AngelAgent's earlier production 404 is closed).
+- **New P2 (concrete, reproducible):** Admin **Backend stack** and **Owner aggregates** stay
+  on "Loading..." after in-app nav (no failed network). Full `Page.navigate` to
+  `?view=admin` populates both from the same 200 APIs (`/api/health`, `/api/aggregates`).
+  Hypothesis: those loads run only in the boot path, not the Admin route-change handler.
+  Fix direction = fire them on Admin mount. Tools: `tools/audit-coreconsole-{sections,admin,net}.mjs`.
+- **Local E2E status:** Omnifeed deep tools DONE · Core Console Automate/Admin DONE ·
+  Muse.ai cross-agent half still blocked on Robert's sign-in.
+- **Next tick candidates:** (a) hunt/fix the Core Console health-panel mount bug in
+  AngelAgent source if the lane is quiet; (b) Omnifeed residual P2s (Feeds ⚠️ attribution,
+  Read Later); (c) HyperNexus CLI-detector fail-fast if that lane is open; (d) docs hygiene
+  pass on TODO/ROADMAP. Live-Lane guardrail still binds — no pin bumps, no touch on dirty
+  submodules (`HyperNexus`, `unitedcore`, `websites/*`).
+
 ## 2026-12-10 (loop tick: docs pushed + Omnifeed deeper tool sweep DONE)
 
 - **Committed & pushed** `2bd1817` `docs(audit)`: local E2E sweep COMPLETE (P1 mangled-URL
