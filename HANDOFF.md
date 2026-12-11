@@ -1,6 +1,45 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-10 (loop 22dfe70f: Omnifeed residual P2s closed/diagnosed + docs hygiene)
+
+- **Omnifeed residual P2s re-verified live** (`http://127.0.0.1:3001/`, target
+  `141D3E6C4C9D74CF52D24E1B38F0A6F8`) with the consolidated probe
+  `tools/audit-omnifeed-residual.mjs` (newz lane is dirty — 3 layout files — so **no
+  source edit**):
+  - **Read Later view-switch — CLOSED.** It works. Prior "unconfirmed / Export-menu
+    overlap" was a **click-target artifact**: the inner `SPAN` is not the control; the
+    ancestor `BUTTON` carries `onclick`. BUTTON click flips active state
+    (`text-slate-300` ↔ `bg-slate-800 text-white font-semibold`) and the main pane
+    switches to `FILTER TAGS` + empty state *"No bookmarked topics found matching current
+    filters (All). Bookmark topics to read offline anytime!"* (★ Bookmarks 0).
+  - **Feeds `⚠️ 1` — DIAGNOSED, attribution gap remains (P3).** Badge `title` =
+    **"1 feed(s) unreachable or degraded"**; Feeds button `title` =
+    "Manage RSS/Atom feeds (7 active) - Uptime: 75%". **No per-source row is flagged** —
+    the count is button-level and never names the feed. Two Reddit sources at 0 articles
+    remain the leading suspects. Not a functional blocker.
+- **CDP probe lessons encoded** (also in `MEMORY.md` Session 2026-12-10): click the control
+  not its label; close full-viewport modals before nav hit-targets (the Feeds panel is
+  `fixed inset-0 z-50` and covers the sidebar — that was the real "overlap"); instrument
+  `window.fetch` instead of inferring mount behavior; `Emulation.setFocusEmulationEnabled`
+  before reading possibly-occluded tabs.
+- **Docs hygiene done:** `docs/AUDIT-E2E-2026-12-09.md` (coverage matrix + Prioritized Fix
+  Plan + Omnifeed residual section updated), `TODO.md` P2 (E2E wave marked done + remaining
+  open list), `MEMORY.md` (Session 2026-12-10 lessons + lane state). Umbrella `VERSION.md`
+  stays **1.3.9** (audit/tooling does not bump it).
+- **Open actionable P2s remaining (portfolio):**
+  - fwber `/login` stale-credentials 401 on load.
+  - Geolocation denial error-log level (re-check after fwber `577d746f` deploy).
+  - HyperNexus CLI-detector probe timeouts (`detector.go` — lane dirty, direction-only).
+  - `/dashboard/billing` 307 (confirm redirect target).
+  - fwber register-page payment install banner review.
+  - Omnifeed Feeds `⚠️` source-naming gap (P3; newz lane dirty — coordinate).
+- **Next tick candidates:** (a) `/dashboard/billing` 307 read-only investigation;
+  (b) HyperNexus CLI-detector fail-fast direction write-up (lane dirty — no edit);
+  (c) fwber `/login` stale-credentials 401 repro (read-only) to scope the fix for the
+  fwber lane. Live-Lane guardrail still binds.
+
 ## 2026-12-10 (loop 22dfe70f: Core Console health-panel P2 CLOSED on live v0.44.44)
+
 
 - **Health-panel P2 is CLOSED.** Live re-verify against deployed `angelagent v0.44.44`
   (origin/main `dbd0f81`) with `tools/audit-coreconsole-healthpanel.mjs` on target

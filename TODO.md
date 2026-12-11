@@ -38,6 +38,13 @@ Short-term tasks across the umbrella. Structural milestones: `ROADMAP.md`. Per-p
 
 ## P2 — housekeeping & process
 
+- [x] **Local E2E deep-exercise wave (2026-12-10 loop `22dfe70f`) — DONE.** Omnifeed tool
+      sweep + Core Console Automate/Admin deep + health-panel re-verify all closed on live
+      surfaces. Living report: `docs/AUDIT-E2E-2026-12-09.md`. Remaining open P2s from that
+      sweep are listed there (fwber `/login` stale-credentials 401, geolocation error-log
+      level after `577d746f` deploy, HyperNexus CLI-detector fail-fast, `/dashboard/billing`
+      307, fwber register-page payment banner, Omnifeed Feeds `⚠️` source naming). Owner-gated
+      items below stay with Robert.
 - [ ] Pins CI secret `UB_SUBMODULE_TOKEN` (Robert) → pins workflow stops skipping private submodules
 - [ ] AngelAgent GitHub Actions allocation (account-level `startup_failure`, Robert)
 - [ ] Muse GitHub App access for Bobbi's lane (private org repos 404 lane-side)

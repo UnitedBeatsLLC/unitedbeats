@@ -54,3 +54,36 @@ Living notes for every lane and successor model. Newest last. Facts only — dec
 - **check-pins verdicts are hypotheses, never authorization:** before any pin bump or pull, `git status` the submodule AND superproject — a staged rename (UnitedCore `aicrm -> coreconsole`, in flight 2026-12-07 across many cycles), modified `.gitmodules`, or checkouts moving between checks = an active lane, hands off. Doctrine: workspace `AGENTS.md` "Live-Lane Operation Guardrail" (`7709a668e`).
 - **HyperNexus remote-direction footgun:** `origin` can fetch from a placeholder (gitlab) while pushing to the real repo (github) — cloning `origin` then looks exactly like a remote wipe and is NOT one. Verify remote fetch/push directions before trusting any "remote wiped" appearance (workspace clone now shows `github` for both).
 - **Gates refresh (supersedes the 2026-12-03/04 list above):** Dan Kennedy demo **DONE** — debrief received 2026-12-07 (MIXED: AI-fear wall + timing; price never surfaced); follow-up drafted, HELD for Robert's word + channel. Remaining owner gates unchanged: $1 test charge · Lum brokerage names · HyperNexus pricing · UB_SUBMODULE_TOKEN · Actions allocation · Muse GitHub App · binder · WSL kvm · beatoraja timing. (bobmani recovery COMPLETE: `L:\_archive\bobmani-umbrella-RECOVERED-2026-12-07` + GitHub `recovery/pre-rescaffold-tree`.)
+
+## Session 2026-12-10 (pi — local E2E deep-exercise wave, loop `22dfe70f`)
+
+- **CDP false-red/false-green footguns, now encoded in the probes themselves:**
+  1. **Click the control, not its label.** Omnifeed "Read Later" is a `BUTTON` whose inner
+     `SPAN` also reads "Read Later". Clicking the SPAN is a silent no-op and looks exactly
+     like a broken view-switch. Click the element with `onclick` / `cursor-pointer`.
+  2. **Close full-viewport modals before nav hit-targets.** Omnifeed's Feeds panel is
+     `fixed inset-0 z-50` and covers the whole sidebar; `elementFromPoint` on a nav item
+     then returns the overlay and reports "blocked" — that was the earlier "Export menu
+     overlap" story, and it was wrong.
+  3. **Instrument fetch, don't infer mount behavior.** The Core Console "boot-only fetch"
+     hypothesis for the Admin health-panel P2 was wrong. Wrapping `window.fetch` across a
+     Console→Admin nav on live `angelagent v0.44.44` showed `loadSystem()` firing the full
+     `/api/health` … `/api/aggregates` set on the route change. The v0.44.42-era "Loading…"
+     repro was a settle race; upstream's "prefer `.nav[data-view].active` + bounded
+     nav/panel agree poll" stamps closed it. **No AngelAgent source edit** (active lane).
+  4. **Settle still matters.** Authed RealEstateCRM routes need ≥8s; 6s shows a false red
+     sign-in wall. Always `Emulation.setFocusEmulationEnabled` before reading a tab that
+     may be occluded.
+- **Umbrella version stays 1.3.9** (`VERSION.md`) — audit/tooling work does not bump it.
+  App version strings come from the apps (`/api/health` → `angelagent v0.44.44`,
+  Omnifeed `1.0.39`), never hardcoded in umbrella docs beyond "as observed".
+- **Remaining open P2s from this wave** (all in `docs/AUDIT-E2E-2026-12-09.md`):
+  fwber `/login` stale-credentials 401 · geolocation error-log level (post-`577d746f`
+  deploy) · HyperNexus CLI-detector fail-fast (`detector.go`, lane dirty — direction only) ·
+  `/dashboard/billing` 307 · fwber register-page payment banner · Omnifeed Feeds `⚠️ 1`
+  source-naming gap (badge `title` says "1 feed(s) unreachable or degraded" but no row is
+  flagged; two Reddit sources at 0 articles are the suspects; newz lane dirty).
+- **Lane state this wave:** AngelAgent detached `5d5dcc8` vs origin `dbd0f81`/v0.44.44 —
+  active, hands off. newz has 3 dirty layout files (`globals.css`, `LayoutSwitcher.tsx`,
+  `layoutMode.ts`) — active, hands off. HyperNexus / unitedcore / websites/* dirty — hands
+  off.
