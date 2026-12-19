@@ -1,5 +1,29 @@
 # Handoff — United Beats LLC umbrella
 
+## 2026-12-13 (fleet cycle: implementable P2s closed T0)
+
+- **fwber `/login` empty-credential login-on-load — FIXED (T0, uncommitted).**
+  `fwber-frontend/lib/auth-context.tsx`: `login()` refuses empty email/password before any
+  POST; `loginFailureMessage()` distinguishes 400 Zod validation from 401/422 "Invalid
+  credentials" (the old path dressed schema failures as bad-password); in-flight ref +
+  1.5s cooldown collapses the ×3 burst. `app/login/page.tsx` `handleSubmit` bails when
+  `isAuthenticated` (skip POST when `/auth/me` is already 200) and when fields are empty.
+- **Geolocation denial log + toast level — FIXED (T0, uncommitted).**
+  `lib/logger.ts` `logLocation.geolocationFailed()` (code 1 → warn "Location permission
+  denied", else error) across 8 call sites. UI: `SafeWalkTracker.tsx`, `app/safety/page.tsx`,
+  `app/marketplace/page.tsx` treat denial as non-destructive "Location permission needed";
+  marketplace also stops mislabeling API failures as "Location Error". **Needs deploy** to
+  reach fwber.online (re-check after `577d746f`).
+- **HyperNexus CLI-detector hang — FIXED (T0, uncommitted).** `detector.go` `WaitDelay=200ms`
+  (tuned from 500ms) + 2s timeout + `commandCtx.Err()` timeout classify; `cmd/nexus/main.go`
+  detector budget 2s. `go test ./internal/controlplane/` green.
+- **Register-page payment install banner — FIXED (T0, uncommitted).** `PWAInstallPrompt.tsx`
+  retitled "Install fwber", pre-auth route gate, softened copy, `preventDefault()`.
+- **Remaining / blocked:** Omnifeed Feeds `⚠️ 1` source-naming gap (P3) — `C:\Users\hyper\workspace\newz`
+  is outside the umbrella and its lane is dirty (no source edits). Geo log re-verify after
+  deploy. Everything else on the audit P2 list is diagnosed/closed/owner-gated.
+- **T1/T2 not attempted.** No push/deploy this cycle. PAUSED-T1/T2 absent.
+
 ## 2026-12-10 (loop 22dfe70f: fwber login 401 + billing 307 DIAGNOSED)
 
 - **fwber `/login` "stale-credentials 401" — DIAGNOSED, and the old label is wrong.**

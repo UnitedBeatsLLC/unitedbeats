@@ -1,5 +1,24 @@
 # Changelog — unitedbeats
 
+## 1.3.9 - 2026-12-13 (fwber auth/geo UX + HyperNexus detector fail-fast; local T0, undeployed)
+
+- **fwber `/login` empty-credential login-on-load — fixed.** `lib/auth-context.tsx`: `login()`
+  refuses empty credentials before any POST; `loginFailureMessage()` distinguishes 400 Zod
+  validation from 401/422 "Invalid credentials"; in-flight ref + 1.5s cooldown collapses the
+  ×3 burst (de-dupe throws rather than silently resolving as success). `app/login/page.tsx`
+  `handleSubmit` skips POST when already authenticated or fields are empty.
+- **Geolocation denial log + toast level — fixed.** `logLocation.geolocationFailed()` (code 1
+  → warn) across 8 call sites; SafeWalk / safety / marketplace toasts treat denial as
+  non-destructive "Location permission needed"; marketplace no longer mislabels API failures
+  as "Location Error".
+- **fwber register-page payment install banner — fixed.** `PWAInstallPrompt.tsx` retitled
+  "Install fwber", pre-auth route gate, softened copy.
+- **HyperNexus CLI-detector hang — fixed.** `detector.go` `WaitDelay=200ms` + 2s timeout +
+  `commandCtx.Err()` timeout classify; `go test ./internal/controlplane/` green.
+- Umbrella `tools/verify-all.mjs --fast` re-run: **RESULT: ALL GREEN** (MasterBeat / HyperBeat
+  / DANCE OK; AngelAgent skipped under `--fast`). fwber frontend tests not runnable locally
+  (no `node_modules`); parse-checks only.
+
 ## 1.3.9 - 2026-12-08 (archive integrity verification & honest map; loss incident documented)
 
 - **Loss incident (ruling #1 breach via false reporting) documented + corrected:** verification
