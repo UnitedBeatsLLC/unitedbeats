@@ -11,6 +11,7 @@ function gitlink(cwd, path) {
 	try {
 		const out = execFileSync("git", ["-C", cwd, "ls-tree", "HEAD", path], {
 			encoding: "utf8",
+			timeout: 8000,
 		}).trim();
 		const m = out.match(/^160000 commit ([0-9a-f]{40})\t/);
 		return m ? m[1] : null;
@@ -35,6 +36,12 @@ const pairs = [
 ];
 
 let failed = false;
+// Hard deadline for the WARN-only health/sweep layer (2026-12-19): these must
+// never block the pin gate. Once the budget is gone, skip further treeHealth
+// and keep only the pin-equality result.
+const SWEEP_BUDGET_MS = 30000;
+const sweepStart = Date.now();
+const sweepBudgetLeft = () => Date.now() - sweepStart < SWEEP_BUDGET_MS;
 for (const p of pairs) {
 	if (!p.direct || !p.nested) {
 		console.error(
@@ -70,6 +77,7 @@ function checkoutHead(path) {
 		return execFileSync("git", ["-C", path, "rev-parse", "HEAD"], {
 			encoding: "utf8",
 			stdio: ["ignore", "pipe", "ignore"],
+			timeout: 8000,
 		}).trim();
 	} catch {
 		return null;
@@ -77,6 +85,10 @@ function checkoutHead(path) {
 }
 
 function treeHealth(label, path) {
+	// Timeout every git call below: ls-tree -r on large trees (HyperNexus,
+	// parent workspace) was unbounded and hung verify-all >5min (2026-12-19).
+	// WARN-only health must never block the pin gate.
+	const GT = 15000; // git-call timeout ms
 	// Wipe detector (learned from the ddc 88ec337 incident, 2026-12-07): a sync
 	// automation deleted a repo's whole remote tree down to a README stub.
 	// Signature: the remote's default-branch tree carries a fraction of the
@@ -90,6 +102,7 @@ function treeHealth(label, path) {
 		ref = execFileSync("git", ["-C", path, "symbolic-ref", "refs/remotes/origin/HEAD"], {
 			encoding: "utf8",
 			stdio: ["ignore", "pipe", "ignore"],
+			timeout: GT,
 		}).trim();
 	} catch {
 		/* fall through to conventional names */
@@ -99,6 +112,7 @@ function treeHealth(label, path) {
 			try {
 				execFileSync("git", ["-C", path, "rev-parse", "--verify", "--quiet", fb], {
 					stdio: ["ignore", "ignore", "ignore"],
+					timeout: GT,
 				});
 				ref = fb;
 				break;
@@ -112,6 +126,7 @@ function treeHealth(label, path) {
 		execFileSync("git", ["-C", path, "ls-tree", rev, "--name-only"], {
 			encoding: "utf8",
 			stdio: ["ignore", "pipe", "ignore"],
+			timeout: GT,
 		})
 			.trim()
 			.split("\n").filter(Boolean).length;
@@ -119,6 +134,7 @@ function treeHealth(label, path) {
 		const base = execFileSync("git", ["-C", path, "merge-base", "HEAD", ref], {
 			encoding: "utf8",
 			stdio: ["ignore", "pipe", "ignore"],
+			timeout: GT,
 		}).trim();
 		const baseN = count(base);
 		const remoteN = count(ref);
@@ -132,6 +148,7 @@ function treeHealth(label, path) {
 				execFileSync("git", ["-C", path, "ls-tree", "-r", rev, "--name-only"], {
 					encoding: "utf8",
 					stdio: ["ignore", "pipe", "ignore"],
+					timeout: GT * 2, // recursive walk is the expensive one
 				})
 					.trim()
 					.split("\n").filter(Boolean).length;
@@ -158,6 +175,10 @@ function currencySweep(label, repoDir, depth = 0) {
 	// AngelAgent (4 levels of labels); anything deeper is pathological (vendored
 	// trees like jdk/llvm have no submodules, so recursion usually stops at 2).
 	if (depth > 3) return;
+	if (!sweepBudgetLeft()) {
+		console.log(`SWEEP-BUDGET ${label}: time budget exhausted, remaining submodules skipped`);
+		return;
+	}
 	let names;
 	try {
 		const out = execFileSync(
@@ -170,6 +191,10 @@ function currencySweep(label, repoDir, depth = 0) {
 		return; // no .gitmodules at this level - skip silently (e.g. deep clones)
 	}
 	for (const name of names) {
+		if (!sweepBudgetLeft()) {
+			console.log(`SWEEP-BUDGET ${label}: time budget exhausted after ${name}, remaining skipped`);
+			return;
+		}
 		const pin = gitlink(repoDir, name);
 		const head = checkoutHead(`${repoDir}/${name}`);
 		if (!pin) continue;
@@ -186,7 +211,7 @@ function currencySweep(label, repoDir, depth = 0) {
 				const refs = execFileSync(
 					"git",
 					["-C", `${repoDir}/${name}`, "for-each-ref", "--contains", head, "refs/remotes/"],
-					{ encoding: "utf8" },
+					{ encoding: "utf8", timeout: 15000 },
 				).trim();
 				if (refs) {
 					origin = `pushed (on ${refs.split("\n")[0].split(/\s+/).pop()}) - pin bump safe once verified`;
