@@ -4,7 +4,7 @@
 > as directed by Robert (Dec 18, 2026). The canonical text is **prompts.txt**
 > (13,170 bytes, SHA-256 eadb1ac0258f0b376a914ef4eb6907750c9671f63719e8f0fcd9b472d3c14e04)
 > — the current canonical edition, adopted by Robert on Dec 18, 2026 ("adopt
-> new prompt"), superseding the 10,181-byte first edition of the same day. It
+> new prompt"), superseding both the 10,181-byte first edition and the 13,170-byte v2 (eadb1ac0); now v3, One UI by Default (Robert Dec 18 FINAL 22:41). It
 > is placed verbatim in the slot below; the same text sits in this repo's root
 > as `prompts.txt`, the standard file.
 
